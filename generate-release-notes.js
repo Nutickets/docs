@@ -828,6 +828,10 @@ const TICKET_RUN = `${TICKET_REFERENCE}(?:\\s+${TICKET_REFERENCE})*`;
 const LINKED_TICKET = String.raw`\[\s*[A-Z]{2,}-\d+\s*\]\(https?:\/\/linear\.app\/[^)\s]*\)`;
 const LINKED_TICKET_RUN = new RegExp(String.raw`\\?\[\s*(${LINKED_TICKET}(?:${TICKET_SEPARATOR}${LINKED_TICKET})*)\s*\\?\]`, 'g');
 
+// A ticket reference whose brackets the author linked as a whole, so they sit inside the link
+// text: "[[NG-12881]](https://linear.app/…/NG-12881/slug)" (brackets may arrive escaped).
+const LINKED_BRACKETED_TICKETS = new RegExp(String.raw`\[\s*\\?\[\s*(${TICKET_IDS})\s*\\?\]\s*\]\(https?:\/\/linear\.app\/[^)\s]*\)`, 'g');
+
 // A change's text that opens with a ticket reference run, followed by its description.
 const LEADING_TICKETS = new RegExp(`^(${TICKET_RUN})\\s+(\\S.*)$`);
 
@@ -874,11 +878,13 @@ function normalizeTicketRun(run) {
  * @returns {string}
  */
 function unlinkTicketReferences(text) {
-    return text.replace(LINKED_TICKET_RUN, (match, run) => {
-        // Read ids from the link text only — the URL repeats the id in its path.
-        const ids = [...run.matchAll(/\[\s*([A-Z]{2,}-\d+)\s*\]\(/g)].map(id => id[1]);
-        return `[${ids.join(' & ')}]`;
-    });
+    return text
+        .replace(LINKED_TICKET_RUN, (match, run) => {
+            // Read ids from the link text only — the URL repeats the id in its path.
+            const ids = [...run.matchAll(/\[\s*([A-Z]{2,}-\d+)\s*\]\(/g)].map(id => id[1]);
+            return `[${ids.join(' & ')}]`;
+        })
+        .replace(LINKED_BRACKETED_TICKETS, (match, ids) => `[${ids.split(new RegExp(TICKET_SEPARATOR)).join(' & ')}]`);
 }
 
 /**
