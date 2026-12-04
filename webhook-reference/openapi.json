@@ -67,6 +67,8 @@
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "processingFee": 10,
@@ -77,14 +79,20 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       },
                       {
                         "id": 102,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "XO5PZZGE1N",
                         "processingFee": 10,
@@ -95,16 +103,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event B",
-                        "name": "jane@example.com"
+                        "name": "jane@example.com",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "seasonTickets": [
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "processingFee": 10,
@@ -115,16 +129,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "products": [
                       {
                         "id": 55,
                         "saleItemId": 2,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "BO5PZZGE1N",
                         "processingFee": 10,
@@ -135,16 +155,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "donations": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -155,16 +181,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "fees": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -175,16 +207,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": null,
                         "eventName": null,
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "fulfilmentFees": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -195,10 +233,14 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": null,
                         "eventName": null,
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "dataCapture": [
@@ -590,50 +632,62 @@
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "price": 110,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       },
                       {
                         "id": 102,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "XO5PZZGE1N",
                         "price": 110,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event B",
-                        "name": "jane@example.com"
+                        "name": "jane@example.com",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "products": [
                       {
                         "id": 55,
                         "saleItemId": 2,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "BO5PZZGE1N",
                         "price": 0,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "donations": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "price": 110,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "dataCapture": [
@@ -728,6 +782,8 @@
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "processingFee": 10,
@@ -738,14 +794,20 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       },
                       {
                         "id": 102,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "XO5PZZGE1N",
                         "processingFee": 10,
@@ -756,16 +818,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event B",
-                        "name": "jane@example.com"
+                        "name": "jane@example.com",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "seasonTickets": [
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "processingFee": 10,
@@ -776,16 +844,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "products": [
                       {
                         "id": 55,
                         "saleItemId": 2,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "BO5PZZGE1N",
                         "processingFee": 10,
@@ -796,16 +870,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "donations": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -816,16 +896,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "fees": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -836,16 +922,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": null,
                         "eventName": null,
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "fulfilmentFees": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -856,10 +948,14 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": null,
                         "eventName": null,
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "dataCapture": [
@@ -954,6 +1050,8 @@
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "processingFee": 10,
@@ -964,14 +1062,20 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       },
                       {
                         "id": 102,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "XO5PZZGE1N",
                         "processingFee": 10,
@@ -982,16 +1086,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event B",
-                        "name": "jane@example.com"
+                        "name": "jane@example.com",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "seasonTickets": [
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "processingFee": 10,
@@ -1002,16 +1112,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "products": [
                       {
                         "id": 55,
                         "saleItemId": 2,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "BO5PZZGE1N",
                         "processingFee": 10,
@@ -1022,16 +1138,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "donations": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -1042,16 +1164,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "fees": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -1062,16 +1190,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": null,
                         "eventName": null,
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "fulfilmentFees": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -1082,10 +1216,14 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": null,
                         "eventName": null,
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "dataCapture": [
@@ -1180,6 +1318,8 @@
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "processingFee": 10,
@@ -1190,14 +1330,20 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       },
                       {
                         "id": 102,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "XO5PZZGE1N",
                         "processingFee": 10,
@@ -1208,16 +1354,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event B",
-                        "name": "jane@example.com"
+                        "name": "jane@example.com",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "seasonTickets": [
                       {
                         "id": 101,
                         "saleItemId": 1,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "AO5PZZGE1N",
                         "processingFee": 10,
@@ -1228,16 +1380,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "products": [
                       {
                         "id": 55,
                         "saleItemId": 2,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "BO5PZZGE1N",
                         "processingFee": 10,
@@ -1248,16 +1406,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "donations": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -1268,16 +1432,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": 12,
                         "eventName": "Test Event A",
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "fees": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -1288,16 +1458,22 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": null,
                         "eventName": null,
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "fulfilmentFees": [
                       {
                         "id": 12,
                         "saleItemId": 3,
+                        "saleItemExternalId": null,
+                        "itemExternalId": null,
                         "customerId": 101,
                         "barcode": "CO5PZZGE1N",
                         "processingFee": 10,
@@ -1308,10 +1484,14 @@
                         "customerResellerFee": 10,
                         "price": 110,
                         "tax": 21,
+                        "taxBandId": 1,
+                        "taxBandName": "Standard Rate",
+                        "taxRate": 20,
                         "refunded": 0,
                         "eventId": null,
                         "eventName": null,
-                        "name": "John Example"
+                        "name": "John Example",
+                        "szamlazzOptOut": false
                       }
                     ],
                     "dataCapture": [
@@ -1472,6 +1652,66 @@
                       "resale_order_item_id": 1234,
                       "resale_order_item_base_price": 9565
                     }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationError"
+          },
+          "403": {
+            "$ref": "#/components/responses/AuthorizationError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/loyalty-tier-changed": {
+      "get": {
+        "summary": "Loyalty Tier Changed",
+        "description": "Sent when a customer is added to or removed from a loyalty tier. Moving between tiers sends one for each.",
+        "operationId": "340f035c6c4ebc06c3302dbfa7ae360e",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "Customer ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "company": {
+                      "id": 1,
+                      "name": "ACME"
+                    },
+                    "customer": {
+                      "id": 101,
+                      "name": "John Doe",
+                      "email": "john@example.com"
+                    },
+                    "tier": {
+                      "id": 3,
+                      "name": "Gold"
+                    },
+                    "change": "added"
                   }
                 }
               }

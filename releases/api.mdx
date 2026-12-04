@@ -6,6 +6,83 @@ description: "Latest updates and changes to the API"
 Changes to the API will be documented below in reverse chronological order. Refer to the official release notes for the wider system updates (and API changes pre-2022).
 
 
+<Update label="9th Dec 2026" description="">
+
+- Fixed an issue where [POST /events/update](/api-reference/events/update-event) could copy the event's `externalId` to other events through `massUpdates`. `externalId` is now only saved on the event being updated, even when `massUpdates.fields.generic.externalId` is `true`.
+
+</Update>
+
+<Update label="2nd Dec 2026" description="">
+
+- **Breaking:** Cross-origin browser requests to `/v1` and `/v1/*` no longer support cookies or other browser credentials. Use `credentials: 'omit'` with fetch or `withCredentials: false` with Axios. Authentication using an `Authorization: Bearer` header remains supported.
+
+</Update>
+
+<Update label="30th Nov 2026" description="">
+
+- Added an optional `guest` boolean to [POST /customers](/api-reference/customers/create-customer). When it is `true`, the new customer is created as a guest, so they can still check out as a guest in the shop. `name` and `dob` become optional, even if the company requires a date of birth (a guest without a name is named Guest customer), and `password` must be left out. Updating a guest through [POST /customers/update](/api-reference/customers/update-customer) still needs a `dob` when the company requires one, as it does for any customer.
+- Added `isGuest` to customers returned by [GET /customers](/api-reference/customers/retrieve-customers), [GET /customer](/api-reference/customers/retrieve-customer), [POST /customers](/api-reference/customers/create-customer) and [POST /customers/update](/api-reference/customers/update-customer), and to customers included in other responses, such as [GET /orders](/api-reference/orders/retrieve-orders) with `include=customers` and [GET /order](/api-reference/orders/retrieve-order) with `include=customer`.
+- [POST /data-capture-responses](/api-reference/data-capture/capture-response) now accepts any number of answers to customer-level questions, such as marketing preferences, with just a `customerId`. Previously only the first answer in the request was accepted without an `eventId` or `orderItemId`.
+
+</Update>
+
+<Update label="26th Nov 2026" description="">
+
+- Added `subheading` to events: the line shown under the event's name on its event page. It is returned by [GET /events](/api-reference/events/retrieve-events) and [GET /event](/api-reference/events/retrieve-event), and is `null` when the event has none. It can be set on [POST /events](/api-reference/events/create-event) and [POST /events/update](/api-reference/events/update-event), either as a string or as translations keyed by locale, like `name`. It can be up to 140 characters long in each language. A longer subheading, or translations for an unknown locale, return a 422. [POST /events/update](/api-reference/events/update-event) can copy it to other events with `massUpdates.fields.generic.subheading`.
+- Added `szamlazzOptOut`, `saleItemExternalId` and `itemExternalId` to order items returned by [GET /order-items](/api-reference/orders/retrieve-order-items) and [GET /order-item](/api-reference/orders/retrieve-specific-purchased-item), and by [GET /order](/api-reference/orders/retrieve-order) and [GET /orders](/api-reference/orders/retrieve-orders) (via `?include=orderItems`). `szamlazzOptOut` is `true` when the item's sale item was opted out of Számlázz documents when it was bought.
+- Added `szamlazzOptOut` to sale items returned by [GET /sale-items](/api-reference/sale-items/retrieve-sale-items) and [GET /sale-item](/api-reference/sale-items/retrieve-sale-item).
+- Added `saleItemExternalId`, `itemExternalId`, `taxBandId`, `taxBandName`, `taxRate` and `szamlazzOptOut` to each order item in the order completed, order refunded, order failed, order refund failed and reservation created webhooks.
+
+</Update>
+
+<Update label="25th Nov 2026" description="">
+
+- Loyalty: Added [POST /loyalty/points](/api-reference/loyalty/adjust-loyalty-points) to add or remove a customer's loyalty points, taking `customerId`, `type` (`add` or `remove`), `amount`, `reason` and a required `uuid`. Repeating a request with the same `uuid` returns the original change without changing the points again. Requires the loyalty feature, loyalty to be switched on and permission to edit the customer. In auto-enrol mode, customers who haven't chosen are enrolled when given points.
+- Loyalty: Added [POST /loyalty/enrolment](/api-reference/loyalty/enrol-or-opt-out-a-customer) to enrol a customer (`enrolled: true`) or opt them out (`enrolled: false`), taking `customerId`. Requires the loyalty feature and permission to edit the customer.
+- Loyalty: [GET /customer](/api-reference/customers/retrieve-customer) and [GET /customers](/api-reference/customers/retrieve-customers) now accept `include=loyalty`, returning the customer's `enrolledAt`, `points`, `tier`, `nextTier` (with `pointsNeeded`), `gracePeriodEndsAt` and `pointsResetDueAt` for the caller's company. Nothing is returned for customers who haven't chosen whether to join, or while loyalty is off.
+- Wallet transactions now include `reason`, including on [GET /wallets/transactions](/api-reference/wallets/retrieve-wallet-transactions) and [POST /loyalty/points](/api-reference/loyalty/adjust-loyalty-points).
+- Webhooks: Added the `loyalty_tier_changed` webhook type, sent when a customer is added to or removed from a loyalty tier, with the `company`, `customer`, `tier` and `change` (`added` or `removed`). Moving between tiers sends one for each. A sample is available at `GET /webhooks/loyalty-tier-changed?id={customerId}`.
+
+</Update>
+
+<Update label="23rd Nov 2026" description="">
+
+- Fixed an issue where [POST /orders/resend-confirmation](/api-reference/orders/send-order-confirmation-email) returned `200` but the order confirmation email was never sent. Its documentation now says that a `200` means the email has been queued for the customer on the order.
+
+</Update>
+
+<Update label="14th Nov 2026" description="">
+
+- [POST /resale/listings](/api-reference/resale/create-a-new-resale-listing) now accepts tickets whose add-ons have all been refunded or cancelled. Previously, a ticket with any add-on was rejected, even if that add-on had been refunded.
+
+</Update>
+
+<Update label="12th Nov 2026" description="">
+
+- Updated `offSale` in [GET /events](/api-reference/events/retrieve-events) and [GET /event](/api-reference/events/retrieve-event) to consider the authenticated user's customer-group eligibility during restricted presales when using the shop or kiosk sales channel. The default box-office channel bypasses presale group restrictions.
+- Updated `onSale` in [GET /sale-items](/api-reference/sale-items/retrieve-sale-items) to consider the authenticated user's customer-group eligibility during restricted presales on shop and kiosk sales channels. The default box-office channel bypasses these restrictions.
+- Updated [POST /basket-items](/api-reference/baskets/add-to-basket) to require an eligible order customer during restricted presales when using the shop or kiosk sales channel. The default box-office channel bypasses these group restrictions, including during basket recalibration. Sales channels follow `X-NU-SALES-CHANNEL-PRICING` and `X-NU-KIOSK-MODE`.
+
+</Update>
+
+<Update label="2nd Nov 2026" description="">
+
+- Fixed an issue where `startDate` and `endDate` on event schedules returned by [GET /events](/api-reference/events/retrieve-events) and [GET /event](/api-reference/events/retrieve-event) (via `?include=eventSchedules`) were the local time of the schedule's first and last events marked as UTC. They are now in UTC, consistent with the events' own start and end dates. For example, a schedule starting at 19:30 on 11th November 2026 in Vancouver is now returned as `2026-11-12T02:30:00.000000Z` instead of `2026-11-11T19:30:00.000000Z`.
+- Added [GET /tag-categories](/api-reference/tags/retrieve-tag-categories) and [GET /tags](/api-reference/tags/retrieve-tags), listing the tag categories and tags of the current company and its child companies, including those not used by any event. Tag categories can include their `tags`, and tags can include their `category`. Both can be filtered by `companyId`, and tags by `categoryId`. When a parent company shares its tags with a child company, the child's API key also gets the parent's tag categories and tags, and can filter them by the parent's `companyId`.
+- Added `companyId` to tags and tag categories, including those returned by [GET /events](/api-reference/events/retrieve-events) and [GET /event](/api-reference/events/retrieve-event) via `?include=tags,tagCategories`.
+- Tag categories' `isMandatory` is now returned as `true`/`false` instead of `1`/`0`, including on [GET /events](/api-reference/events/retrieve-events) and [GET /event](/api-reference/events/retrieve-event).
+- [GET /events](/api-reference/events/retrieve-events) now accepts `tagIds` and `tagCategoryIds` filters, returning events tagged with any of the given tags, or with any tag in the given tag categories. When a parent company shares its tags with its child companies, the parent's API key can filter its own and its child companies' events by the shared tags.
+- [GET /events](/api-reference/events/retrieve-events) now returns `trackingSettings` on each event, and [GET /event](/api-reference/events/retrieve-event) returns it on the `eventSettings` include. It holds the event's tracking pixel configuration (`meta`, `spotify`, `tiktok` and `x`, each with `enabled`, `code` and `settings`). `trackingSettings`, or any platform within it, is `null` when not configured.
+
+</Update>
+
+<Update label="18th Oct 2026" description="">
+
+- Basket responses now return `is_cancelled` on each item's event, plus `type_slug` and `enable_schedule_listing` on its schedule settings.
+- On [GET /sale-items](/api-reference/sale-items/retrieve-sale-items) and [GET /event-tickets](/api-reference/events/retrieve-event-tickets) we now return `isCancelled` on each timeslot. Cancelled timeslots are off sale and are included in `lastUpdated` syncs.
+
+</Update>
+
 <Update label="13th Oct 2026" description="">
 
 - Webhooks: Added endpoints for managing a company's webhooks. [GET /webhook](/api-reference/webhooks/retrieve-webhook) can include the 10 most recent calls via `include=outgoingWebhookCalls`.

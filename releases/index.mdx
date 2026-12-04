@@ -4,6 +4,461 @@ description: "Latest product updates from 2025/2026"
 ---
 
 
+<Update label="◆ 4th Dec 2026" description="Release R49">
+
+Here are the summary notes for the 49th release of the Nuweb core platform.
+
+
+### 🚀 New Features
+
+
+#### Loyalty
+
+[Loyalty](/user-manual/loyalty/overview) rewards customers with points for their purchases. Points move them through tiers, and each tier can unlock benefits such as discounts, exclusive tickets and early presale access. [[NG-12878](https://linear.app/nuweb-group/issue/NG-12878) & [NG-12879](https://linear.app/nuweb-group/issue/NG-12879) & [NG-12880](https://linear.app/nuweb-group/issue/NG-12880)]
+
+ 
+
+<Frame><img src="/images/releases/7cabc4c24eba1811ba79be8ec2498aac.png" alt="" /></Frame>
+
+
+Choose [how your customers join](/user-manual/loyalty/earning-points#choosing-how-customers-join) Loyalty. Enrol them automatically, or invite them to opt in.
+
+
+ 
+
+<Frame><img src="/images/releases/dad99cc90484ca5c0812c6c9a8adf229.png" alt="" /></Frame>
+
+
+Set your own [earning rate](/user-manual/loyalty/earning-points#setting-earning-rates) for each currency, based on how much a customer needs to spend to earn 1 point, such as £1 = 1 point. Customers only earn points in currencies that have a rate.
+
+ 
+
+<Frame><img src="/images/releases/3232b53ef79446c7767e0f3974583bb4.png" alt="" /></Frame>
+
+
+
+Have full control over [which sale items earn points](/user-manual/loyalty/earning-points#choosing-which-sale-items-earn-points). Set a default for all your sale items, then switch individual items on or off as you need.
+
+ 
+
+<Frame><img src="/images/releases/d52d1398aee4fd793ab069aaf5804e07.png" alt="" /></Frame>
+
+
+We'll guide you through [creating your tiers](/user-manual/loyalty/tiers-and-benefits#creating-tiers), with example tiers to help you get started.
+
+ 
+
+<Frame><img src="/images/releases/9395325c3730c2c4cbc729a66e28b76c.png" alt="" /></Frame>
+
+
+Optionally [reset customers' points](/user-manual/loyalty/earning-points#resetting-points-after-a-period) after a period you choose, counted from when each customer joined, giving them a reason to keep coming back. [[NG-12881](https://linear.app/nuweb-group/issue/NG-12881)]
+
+ 
+
+<Frame><img src="/images/releases/e771594c4337fbcd28515e7c8c0f991b.png" alt="" /></Frame>
+
+
+
+Optionally let customers [keep their tier](/user-manual/loyalty/earning-points#keeping-tiers-after-a-reset-grace-period) for a set time after their points reset, so they don't lose their benefits overnight. [[NG-12882](https://linear.app/nuweb-group/issue/NG-12882)]
+
+ 
+
+<Frame><img src="/images/releases/59b145d953497e631e2145168e7bbaa0.png" alt="" /></Frame>
+
+
+When viewing a customer, [see their points and tier](/user-manual/loyalty/managing-members#viewing-a-customers-loyalty), and view all their points transactions. [[NG-12887](https://linear.app/nuweb-group/issue/NG-12887)]
+
+ 
+
+<Frame><img src="/images/releases/5841d7062dc0870f11c8168362367e16.png" alt="" /></Frame>
+
+
+[Add or remove a customer's points](/user-manual/loyalty/managing-members#adjusting-a-customers-points), and preview how it will change their tier before you save.
+
+ 
+
+<Frame><img src="/images/releases/fe65ba4993667790ee8cfd5ec2d1f36b.png" alt="" /></Frame>
+
+
+Orders display a [breakdown of points awarded and refunded](/user-manual/loyalty/managing-members#order-points-breakdown), in admin and in the customer's account.
+
+ 
+
+<Frame><img src="/images/releases/7ad7b77398aa747bbd17f6b92e613720.png" alt="" /></Frame>
+
+
+
+Customers can see their tier and benefits, points and progress to the next tier, along with their full points history, on the new [Account > Loyalty page](/user-manual/loyalty/customer-experience#the-loyalty-page). [[NG-12886](https://linear.app/nuweb-group/issue/NG-12886)]
+
+ 
+
+<Frame><img src="/images/releases/e9570fb74c23d17fda84618d6d63b70a.png" alt="" /></Frame>
+
+
+Customers who haven't yet joined are invited to join from the [basket and checkout](/user-manual/loyalty/customer-experience#seeing-points-in-the-basket-and-checkout), so they don't miss out on the points for their order.
+
+ 
+
+<Frame><img src="/images/releases/2eca04e62c15acc849b67734eaf65911.png" alt="" /></Frame>
+
+
+Customers can [opt out at any time](/user-manual/loyalty/customer-experience#opting-out-and-rejoining) from their account settings, and rejoin whenever they like.
+
+ 
+
+<Frame><img src="/images/releases/fed9f4f3b962b56ce08f8e2a3bacac95.png" alt="" /></Frame>
+
+
+Use the [API](/user-manual/loyalty/managing-members#managing-loyalty-through-the-api) in your custom integrations to enrol or opt out customers, adjust their points, and get their full loyalty details. [[NG-12888](https://linear.app/nuweb-group/issue/NG-12888)]
+
+ 
+
+<Frame><img src="/images/releases/099400d58caed5cc65c0caf7e0b10780.png" alt="" /></Frame>
+
+
+Get notified when a customer joins or leaves a tier with the new [loyalty tier changed webhook](/user-manual/technical/webhooks#loyalty-tier-changed).
+
+ 
+
+<Frame><img src="/images/releases/44f1275e691770e2df5a095d30fe58e7.png" alt="" /></Frame>
+
+
+Track every points change across your customers with the new [Loyalty transactions report template](/user-manual/reporting/default-reports#loyalty-reports), including points earned, refunded, adjusted and reset. [[NG-12889](https://linear.app/nuweb-group/issue/NG-12889)]
+
+ 
+
+<Frame><img src="/images/releases/faf69ef2dcb939adc543a421ee0f7ed4.png" alt="" /></Frame>
+
+
+Bring members across from an existing loyalty scheme with the new [Loyalty Member Import](/user-manual/data-imports/import-types#loyalty-member-import). Enrol your customers and set their points, reset dates and grace periods in one go. [[NG-12890](https://linear.app/nuweb-group/issue/NG-12890)]
+
+ 
+
+<Frame><img src="/images/releases/af2d8cd1214370c5e4f7753025d9ed5b.png" alt="" /></Frame>
+
+
+
+* Customers can now save tickets to [Google Wallet](/user-manual/event-management/event-media/mobile-wallets#google-wallet-on-android). [[NG-12934](https://linear.app/nuweb-group/issue/NG-12934)]
+
+ 
+
+<Frame><img src="/images/releases/b02073f68fa626d31f272c77f8f2a2e2.png" alt="" /></Frame>
+
+
+
+
+* [Sales periods](/user-manual/event-management/sales-periods#managing-sales-periods) can be [restricted to customer groups](/user-manual/event-management/sales-periods#restricting-a-presale-to-customer-groups) [[NG-12884](https://linear.app/nuweb-group/issue/NG-12884)]
+
+  
+
+<Frame caption="Simplified UI for managing sales periods."><img src="/images/releases/a6a1aa560868359130277856e2d19ae5.png" alt="Simplified UI for managing sales periods." /></Frame>
+
+<br />
+
+<Frame caption="Restricting a sales period to customer groups."><img src="/images/releases/6f51e30555904c4cb5444ad9f0040fdd.png" alt="Restricting a sales period to customer groups." /></Frame>
+
+
+
+
+* Added the ability for companies to self-manage their [ticket shop redirects](/user-manual/utilities/custom-urls#redirecting-old-addresses) [[NG-12753](https://linear.app/nuweb-group/issue/NG-12753)]
+
+ 
+
+<Frame caption="Manage temporary/permanent redirects for your site."><img src="/images/releases/6ba32ef983ac2c54c88ce0c0405f40f5.png" alt="Manage temporary/permanent redirects for your site." /></Frame>
+
+
+
+
+#### Icon customisation
+
+* Under our theme settings, we’ve added the option to customise the [customer facing icon library](/user-manual/cms/theme-and-branding#custom-icons). [[NG-13126](https://linear.app/nuweb-group/issue/NG-13126)]
+
+  
+
+<Frame><img src="/images/releases/86fc80b7307c252fd7a0da0eab627384.png" alt="" /></Frame>
+
+
+
+  ### Checkout header
+* A new setting has been added to Settings > Shop visibility, where **[Focused mode](/user-manual/ticket-shop/shop-settings#focused-mode)** can be enabled, which hides the shop’s header and footer, and enables our new checkout header. [[NG-12937](https://linear.app/nuweb-group/issue/NG-12937)]
+* The new checkout header is also [used in iframes](/user-manual/technical/iframe-embeds#the-checkout-header-in-embeds) by default (it is a more advanced version of our previous iframe header). It adds a new profile menu, and all the customisations the checkout header has.
+* New settings on our theme page allow the [checkout header to be customised](/user-manual/cms/theme-and-branding#checkout-header):
+
+  
+
+<Frame caption="New customisation options allows the customisation of the profile options in the checkout header, and how the home button displays and reacts on click."><img src="/images/releases/f1d666e5cdae80f570359875365a3c2b.png" alt="New customisation options allows the customisation of the profile options in the checkout header, and how the home button displays and reacts on click." /></Frame>
+
+
+
+#### New features to allow cross-site tracking
+
+New options have been added to control which context [Google Tag Manager](/user-manual/integrations/google-tag-manager#choosing-where-the-container-loads) and [event pixel codes](/user-manual/integrations/tracking-and-analytics#choosing-where-pixels-load) load, to facilitate end-to-end session tracking both in and out of [embedded checkouts](/user-manual/integrations/google-tag-manager#tracking-customers-in-and-out-of-an-embedded-shop). [[NG-12983](https://linear.app/nuweb-group/issue/NG-12983)]
+
+ 
+
+<Frame caption="Set up how you want your event pixel codes and Google tag manager to load and track reservations."><img src="/images/releases/322eae09d0f627a495da76a4a66a6493.png" alt="Set up how you want your event pixel codes and Google tag manager to load and track reservations." /></Frame>
+
+
+
+
+
+### ✨ Enhancements
+
+* [Order modification](/user-manual/order-management/order-modifications) improvements: [cutoff rules per event or schedule](/user-manual/order-management/order-modifications#overriding-the-rules-for-a-schedule-or-event), modifying orders for current or past events, [modifying orders that used an access code](/user-manual/order-management/order-modifications#orders-that-used-an-access-code). [[NG-12930](https://linear.app/nuweb-group/issue/NG-12930) & [NG-12931](https://linear.app/nuweb-group/issue/NG-12931) & [NG-12932](https://linear.app/nuweb-group/issue/NG-12932) & [NG-12933](https://linear.app/nuweb-group/issue/NG-12933) & [NG-13031](https://linear.app/nuweb-group/issue/NG-13031)]
+* Reseller fee changes now apply to [existing resale listings](/user-manual/resale/resale-fees#platform-fees-on-resale-listings) when fees are recalculated. [[NG-11748](https://linear.app/nuweb-group/issue/NG-11748)]
+* Improved the security of [password changes](/user-manual/system-access/users#confirming-email-and-password-changes) to help ensure your account is secure as can be. [[NG-13401](https://linear.app/nuweb-group/issue/NG-13401)]
+* Order success and order display pages now deduct [seller-paid resale fees](/user-manual/resale/selling-and-buying#what-the-buyer-sees-after-purchase) in the price breakdown. [[NG-11631](https://linear.app/nuweb-group/issue/NG-11631)]
+* The seating plan dashboard now shows the event name, date and time. [[NG-13062](https://linear.app/nuweb-group/issue/NG-13062)]
+* Guest customers can now be [created through the API](/user-manual/customer-management/managing-customers#creating-guest-customers). [[NG-13344](https://linear.app/nuweb-group/issue/NG-13344)]
+* When event listing page is disabled under [Shop Visibility settings](/user-manual/ticket-shop/shop-settings#links-to-a-disabled-events-listing), links pointing to it will be hidden. Additionally in iframes removed more links pointing to the event page and outside of the checkout flow. [[NG-12667](https://linear.app/nuweb-group/issue/NG-12667)]
+* Improvements in the seating editor have been made regarding label generating, which will result in an improved performance while editing. Additionally, in the editor when an area has been clicked on in succession, its content will load from cache. [[NG-12827](https://linear.app/nuweb-group/issue/NG-12827)]
+
+
+
+### 🔌 Integrations
+
+* [Számlázz](/user-manual/integrations/szamlazz#account-balance-payments): account balance spending will now appear as negative line items on Szamlazz invoices (and added-back on corrective documents). [Tax rates for account balances](/user-manual/integrations/szamlazz#choosing-the-tax-rate-for-account-balances) can be configured globally to ensure consistency between purchase and spending. [[NG-11563](https://linear.app/nuweb-group/issue/NG-11563)]
+* [SZÉP payments](/user-manual/payments/payment-processors#szep-card-payments) (via SimplePay): new configuration options have been added to: [[NG-12924](https://linear.app/nuweb-group/issue/NG-12924) & [NG-12925](https://linear.app/nuweb-group/issue/NG-12925)]
+  * Prevent SZÉP being used as part of a [split payment](/user-manual/payments/payment-processors#split-payments)
+  * [Prevent fees being collected via SZÉP](/user-manual/payments/payment-processors#collecting-fees-separately). Fees can be paid via any other online payment method, with the remaining balance paid via SZÉP.
+
+
+
+### 🎨 User Interface (UI/UX)
+
+* Simplified actions on the [Admin customer dashboard](/user-manual/customer-management/managing-customers#profile-actions): [[NG-12887](https://linear.app/nuweb-group/issue/NG-12887)]
+
+  
+
+
+<Frame><img src="/images/releases/aba48d1ba7e988065c5957d373d5cabd.png" alt="" /></Frame>
+
+
+
+* Simplified entering [custom and external discount codes](/user-manual/box-office/discounts-and-overrides#applying-a-discount) during box office checkout. [[NG-12423](https://linear.app/nuweb-group/issue/NG-12423)]
+
+  
+
+<Frame><img src="/images/releases/6f1282f38955434303583d42f55e14de.png" alt="" /></Frame>
+
+
+
+* There have been small adjustments to our shop design, including text with higher contrast for easier readability, floating notifications with improved shadows, the login and registration pages to have responsive white spaces depending on the window height, and cleaner checkout and my account UI. [[NG-13139](https://linear.app/nuweb-group/issue/NG-13139)]
+* Added [links between resale listings and order](/user-manual/resale/selling-and-buying#moving-between-orders-and-listings) for better signposting and easier navigation between orders and resale information. [[NG-12105](https://linear.app/nuweb-group/issue/NG-12105)]
+
+  
+
+
+<Frame><img src="/images/releases/60990371b99e2f28c9ceb5d2ff70e373.png" alt="" /></Frame>
+
+
+
+
+
+### 🧹 Housekeeping
+
+* One-off scheduled reports now send as expected when configured to send in a timezone different to that of the company default. [[NG-12527](https://linear.app/nuweb-group/issue/NG-12527)]
+* Timeslotted events no longer show each timeslot twice in box office. [[NG-13229](https://linear.app/nuweb-group/issue/NG-13229)]
+* [Deleting a customer group](/user-manual/customer-management/customer-groups#deleting-and-restoring-groups) now keeps its restrictions on discount codes, sale items and inventory items. [[NG-13555](https://linear.app/nuweb-group/issue/NG-13555)]
+* Schedule dashboard: "Edit info" now saves when organiser details are mandatory, and editing an event's External ID in a repeating schedule asks for confirmation before applying it to all upcoming events. [[NG-13635](https://linear.app/nuweb-group/issue/NG-13635) & [NG-13636](https://linear.app/nuweb-group/issue/NG-13636)]
+* Box office checkout now bundles fees under their fee group. [[NG-12239](https://linear.app/nuweb-group/issue/NG-12239)]
+* The create group modal keeps the "Show ungrouped items only" selection when a group sits above ungrouped items. [[NG-12816](https://linear.app/nuweb-group/issue/NG-12816)]
+* Media URLs no longer include session ID parameters. [[NG-13569](https://linear.app/nuweb-group/issue/NG-13569)]
+* Ticket download links keep working when email click-tracking parameters are added. [[NG-13582](https://linear.app/nuweb-group/issue/NG-13582)]
+* Fixed PayPal payments being matched to the wrong order, which could leave one of two orders uncharged. [[NG-13623](https://linear.app/nuweb-group/issue/NG-13623)]
+* The admin wallet "View all" panel now shows zero balances. [[NG-13639](https://linear.app/nuweb-group/issue/NG-13639)]
+* The Featured list article block now shows articles on mobile. [[NG-13651](https://linear.app/nuweb-group/issue/NG-13651)]
+* The Manage time slots calendar now shows timeslots that were created while it was open. [[NG-13653](https://linear.app/nuweb-group/issue/NG-13653)]
+* Hub: "Create new plan with these changes" no longer overwrites the original plan. [[NG-13655](https://linear.app/nuweb-group/issue/NG-13655)]
+* Season ticket events no longer show seats as unavailable in the shop where single day tickets have been purchased on past events. [[NG-10368](https://linear.app/nuweb-group/issue/NG-10368)]
+* Resolve simultaneous Számlázz document issuance errors [[NG-11906](https://linear.app/nuweb-group/issue/NG-11906)]
+* User Management no longer times out when opening admin users with multiple holds & roles. [[NG-12522](https://linear.app/nuweb-group/issue/NG-12522)]
+* Order modification no longer wrongly blocks orders with purchase-limit errors. [[NG-12754](https://linear.app/nuweb-group/issue/NG-12754)]
+* The shop calendar no longer errors when loading the next month on filtered views. [[NG-13151](https://linear.app/nuweb-group/issue/NG-13151) & [NG-13456](https://linear.app/nuweb-group/issue/NG-13456)]
+* Tracking pixels no longer show as a modified item when saving an event unless they were changed. [[NG-12324](https://linear.app/nuweb-group/issue/NG-12324)]
+* Essential security maintenance & upgrades. [[NG-13435](https://linear.app/nuweb-group/issue/NG-13435) & [NG-13448](https://linear.app/nuweb-group/issue/NG-13448)]
+
+
+
+### 💻 Technical
+
+* Improved accuracy of automatically translated country/language names. [[NG-12967](https://linear.app/nuweb-group/issue/NG-12967)]
+
+</Update>
+
+<Update label="27th Nov 2026" description="Patch R48P">
+
+* Fixed a security issue relating to a gift voucher redemption exploit. [[NG-13581](https://linear.app/nuweb-group/issue/NG-13581)]
+
+
+</Update>
+
+<Update label="26th Nov 2026" description="Patch R48O">
+
+**🚀 New features**
+
+* [Un-cancel events](/user-manual/event-management/event-cancellations#uncancelling-an-event) from the event dashboard without automatically putting them back on sale. [[NG-13158](https://linear.app/nuweb-group/issue/NG-13158)]
+* New "View event information" link on [scheduled-event cards](/user-manual/event-management/schedules#how-scheduled-events-appear-on-event-cards) in the shop. [[NG-12580](https://linear.app/nuweb-group/issue/NG-12580)]
+* Clearer [report editing and refresh behaviour](/user-manual/reporting/using-reports#opening-a-report), including confirmation before clearing fields and filters and a manual "run report" action instead of it auto-generating on load. [[NG-12301](https://linear.app/nuweb-group/issue/NG-12301)]
+
+ 
+
+<Frame caption="Distinct edit and view states for reports"><img src="/images/releases/dcb29ed1b90279879e0a5f8f8a4d4947.png" alt="Distinct edit and view states for reports" /></Frame>
+
+
+
+
+* [Event subheadings](/user-manual/event-management/event-page-customisations#managing-the-subheading-through-the-api) are now surfaced in the API, including support for reading, writing, translating, and copying them. [[NG-13346](https://linear.app/nuweb-group/issue/NG-13346)]
+* Added [per-sale-item Szamlazz opt-out](/user-manual/integrations/szamlazz#excluding-individual-sale-items) with attendance-report, API & webhook visibility. [[NG-12929](https://linear.app/nuweb-group/issue/NG-12929) & [NG-13244](https://linear.app/nuweb-group/issue/NG-13244)]
+
+**✨ Improvements**
+
+* Various improvements to the [event search in the box office basket slideover](/user-manual/box-office/entry-points#searching-for-events-from-the-basket), including the option to view all matches when more than 6 are returned. [[NG-12375](https://linear.app/nuweb-group/issue/NG-12375)]
+* More reliable custom report formulas and totals, including correct refund handling and currency rounding. [[NG-13010](https://linear.app/nuweb-group/issue/NG-13010) & [NG-13015](https://linear.app/nuweb-group/issue/NG-13015) & [NG-9198](https://linear.app/nuweb-group/issue/NG-9198)]
+* Correct template-block change detection when publishing schedule updates. [[NG-13009](https://linear.app/nuweb-group/issue/NG-13009)]
+* Seating plan editor guides remain visible above other editor elements. [[NG-13065](https://linear.app/nuweb-group/issue/NG-13065)]
+* Clearer default event-media template field labels. [[NG-13066](https://linear.app/nuweb-group/issue/NG-13066)]
+* Stripe checkout fields are now translated into the customers selected language. [[NG-12747](https://linear.app/nuweb-group/issue/NG-12747)]
+* Internal-note timestamps now display in the company timezone. [[NG-12819](https://linear.app/nuweb-group/issue/NG-12819)]
+* Charity donation tiers removed during creation no longer prevent saves. [[NG-13029](https://linear.app/nuweb-group/issue/NG-13029)]
+* [Montonio payments are auto-refunded](/user-manual/payments/payment-lifecycle#when-a-payment-arrives-after-the-reservation-expired) when expired reservations can no longer be fulfilled. [[NG-12976](https://linear.app/nuweb-group/issue/NG-12976)]
+
+**🧹 Fixes**
+
+* Kiosk pricing icons are hidden in admin when the kiosk sales channel is disabled. [[NG-13063](https://linear.app/nuweb-group/issue/NG-13063)]
+* Fix an error when modifying an order with a different currency than the users current preference. [[NG-13566](https://linear.app/nuweb-group/issue/NG-13566)]
+* Top-level (non-iframe) page links no longer generate endless ?sid= URLs. [[NG-13425](https://linear.app/nuweb-group/issue/NG-13425)]
+* Event ticket visibility changes no longer show misleading timeslot updates. [[NG-12920](https://linear.app/nuweb-group/issue/NG-12920)]
+* Stored embed display settings no longer affect later visits outside of an embed. [[NG-13123](https://linear.app/nuweb-group/issue/NG-13123)]
+* A neutral favicon is served directly instead of returning an application 404. [[NG-13417](https://linear.app/nuweb-group/issue/NG-13417)]
+* Schedule event navigation provides clearer information and booking paths. [[NG-12580](https://linear.app/nuweb-group/issue/NG-12580)]
+* Safer Protect Group minimum-order settings, preserving values and validating currencies/amounts. [[NG-13135](https://linear.app/nuweb-group/issue/NG-13135)]
+* Copied events no longer retain the old schedules grouping. [[NG-13337](https://linear.app/nuweb-group/issue/NG-13337)]
+* Fix an error when changing the Reseller Fees rounding mode in the hub. [[NG-13558](https://linear.app/nuweb-group/issue/NG-13558)]
+
+</Update>
+
+<Update label="20th Nov 2026" description="Patch R48N">
+
+#### ✨ Improvements
+
+* Faster item purchase-limit checks during add to basket operations for customers with previous purchases. [[NG-13436](https://linear.app/nuweb-group/issue/NG-13436)]
+* [Reservations with pending payments](/user-manual/payments/payment-lifecycle#while-a-payment-is-processing) now recover after expiry, with clearer processing time guidance. [[NG-13341](https://linear.app/nuweb-group/issue/NG-13341)]
+
+#### 🧹 Fixes
+
+* Tax-exclusive sales now appear correctly on the Event Audit report’s face-value row. [[NG-13068](https://linear.app/nuweb-group/issue/NG-13068)]
+* Resale listing contracts reports now open for large company groups without showing a white screen. [[NG-13234](https://linear.app/nuweb-group/issue/NG-13234)]
+* Completed ticket downloads no longer show a loading spinner. [[NG-12727](https://linear.app/nuweb-group/issue/NG-12727)]
+* [Online wallet cashouts](/user-manual/account-balances/cash-outs#how-cash-outs-appear-on-top-up-orders) now display as online refunds in transaction history and reports. [[NG-12818](https://linear.app/nuweb-group/issue/NG-12818)]
+
+#### 🧑‍💻 API
+
+* Order confirmation resend requests now correctly queue an email to the customer, with clearer API documentation about asynchronous delivery. [[NG-13355](https://linear.app/nuweb-group/issue/NG-13355)]
+
+</Update>
+
+<Update label="14th Nov 2026" description="Patch R48M">
+
+#### 🧹 Fixes
+
+* Stripe payments failing when the Link element is enabled. [[NG-13364](https://linear.app/nuweb-group/issue/NG-13364)]
+
+</Update>
+
+<Update label="13th Nov 2026" description="Patch R48L">
+
+**✨ Improvements**
+
+* Event start and end labels in the shop now appear above their dates for clearer formatting. [[NG-13067](https://linear.app/nuweb-group/issue/NG-13067)]
+* Tickets can be [resold once associated add-ons](/user-manual/resale/introduction#tickets-with-add-ons) are refunded or cancelled. [[NG-13259](https://linear.app/nuweb-group/issue/NG-13259)]
+* Whole-event passes now update correctly when browsing scheduled event dates. [[NG-12708](https://linear.app/nuweb-group/issue/NG-12708)]
+* Timeslot times now follow the company’s configured format on all devices (AM/PM vs 24hr). [[NG-12714](https://linear.app/nuweb-group/issue/NG-12714)]
+* Default item images now show when they are inherited from site settings. [[NG-13103](https://linear.app/nuweb-group/issue/NG-13103)]
+* Customer account headings for different item types now use labels set in the text manager. [[NG-13309](https://linear.app/nuweb-group/issue/NG-13309)]
+* Long child access codes no longer hide usage counts or editing controls. [[NG-12915](https://linear.app/nuweb-group/issue/NG-12915)]
+* Editing a child access code now preserves the current list page filters. [[NG-12914](https://linear.app/nuweb-group/issue/NG-12914)]
+* Customer form changes in admin are retained when validation fails. [[NG-10749](https://linear.app/nuweb-group/issue/NG-10749)]
+* Zone summary reports now apply the selected date filter. [[NG-12946](https://linear.app/nuweb-group/issue/NG-12946)]
+
+**🧹 Fixes**
+
+* Stopping impersonation now returns to the correct hub URL when using a custom hub subdomain. [[NG-13149](https://linear.app/nuweb-group/issue/NG-13149)]
+* Event-specific sharing metadata now takes precedence over parent-account metadata. [[NG-13022](https://linear.app/nuweb-group/issue/NG-13022)]
+* Improvements to the phone code search UX. [[NG-13087](https://linear.app/nuweb-group/issue/NG-13087)]
+* Shops embedded in external sites can now load without being blocked by Cloudflare challenges. [[NG-13360](https://linear.app/nuweb-group/issue/NG-13360)]
+* Season tickets can no longer be sold beyond their configured sale item capacity. [[NG-13314](https://linear.app/nuweb-group/issue/NG-13314)]
+* Optional date and time questions can now be left blank when submitting event details. [[NG-12750](https://linear.app/nuweb-group/issue/NG-12750)]
+
+</Update>
+
+<Update label="2nd Nov 2026" description="Patch R48J">
+
+#### 🚀 New features
+
+* [Box Office Protect Group](/user-manual/refund-protection/protect-group#box-office-support) is now generally available. [[NG-12941](https://linear.app/nuweb-group/issue/NG-12941)]
+* [Event tracking pixels](/user-manual/integrations/tracking-and-analytics#running-event-pixels-on-the-host-site) and company-level GTM settings are now available through the APIs. [[NG-13125](https://linear.app/nuweb-group/issue/NG-13125)]
+* Added new API endpoints for retrieving [company tags and tag categories](/user-manual/event-management/event-tags#reading-tags-from-your-own-systems). [[NG-12942](https://linear.app/nuweb-group/issue/NG-12942)]
+* Child companies can now use [shared parent tags and tag categories](/user-manual/event-management/event-tags#sharing-tags-with-child-companies). [[NG-12943](https://linear.app/nuweb-group/issue/NG-12943)]
+* Child-company tag APIs now return shared parent tags and categories. [[NG-13138](https://linear.app/nuweb-group/issue/NG-13138)]
+
+#### ✨ Improvements
+
+* Embedded shop settings now persist through server-side redirects. [[NG-12685](https://linear.app/nuweb-group/issue/NG-12685)]
+* Vancouver event times now follow the 2026 Canadian time-zone rules. [[NG-13124](https://linear.app/nuweb-group/issue/NG-13124)]
+* Updated Hungarian translations. [[NG-13145](https://linear.app/nuweb-group/issue/NG-13145)]
+
+#### 🧹 Fixes
+
+* Email attendee counts now load before sending emails across a schedule. [[NG-12355](https://linear.app/nuweb-group/issue/NG-12355)]
+* Invalid iframe SSO tokens can now be [detected by the parent page](/user-manual/technical/embed-messages#sign-in-failure). [[NG-12936](https://linear.app/nuweb-group/issue/NG-12936)]
+* Seller customer IDs now appear in Resale Contracts reports when the seller originally registered in a sibling company. [[NG-12970](https://linear.app/nuweb-group/issue/NG-12970)]
+* Fulfilment fee updates in admin no longer show a misleading error message. [[NG-13084](https://linear.app/nuweb-group/issue/NG-13084)]
+* Box Office printing now works when Content Security Policy is enforced. [[NG-12947](https://linear.app/nuweb-group/issue/NG-12947)]
+* Company names containing apostrophes no longer break embedded shop scripts. [[NG-12812](https://linear.app/nuweb-group/issue/NG-12812)]
+* Products can now be added to the basket after selecting seats. [[NG-13131](https://linear.app/nuweb-group/issue/NG-13131)]
+* Checkout can now progress after the donations step when forced checkout is enabled. [[NG-13023](https://linear.app/nuweb-group/issue/NG-13023)]
+
+</Update>
+
+<Update label="2nd Nov 2026" description="Patch R48K">
+
+**🚀 New features**
+
+* Added an [order modification history panel](/user-manual/order-management/order-modifications#reviewing-a-modified-orders-history) with revenue breakdown across the full order chain. [[NG-13003](https://linear.app/nuweb-group/issue/NG-13003)]
+
+ 
+
+<Frame caption="NEW: Order panel detailing the full order modification sequence"><img src="/images/releases/fa147aec6bdd88a26bf7a21a60bead1e.png" alt="NEW: Order panel detailing the full order modification sequence" /></Frame>
+
+
+
+* Clearer [order and item pricing breakdowns](/user-manual/order-management/core-concepts#financial-breakdown), including refunds, carried-forward balances, cancellation fees, and retained revenue. [[NG-13030](https://linear.app/nuweb-group/issue/NG-13030)]
+
+ 
+
+<Frame caption="NEW: Detailed pricing breakdowns when viewing orders"><img src="/images/releases/5ab7f1913ae421ec57ad944891bfe426.png" alt="NEW: Detailed pricing breakdowns when viewing orders" /></Frame>
+
+
+
+
+**✨ Improvements**
+
+* Timeslot context when assigning sale items to [access codes](/user-manual/basket-codes/access-codes#choosing-sale-items-for-a-timeslot). [[NG-12365](https://linear.app/nuweb-group/issue/NG-12365)]
+* More reliable panel scrolling and tooltip behaviour. [[NG-12958](https://linear.app/nuweb-group/issue/NG-12958)]
+* Smoother hub invoice navigation and updated controls. [[NG-12669](https://linear.app/nuweb-group/issue/NG-12669)]
+
+**🧹 Fixes**
+
+* Unpaid reservations no longer display event passes or QR codes unless instant access applies. [[NG-12977](https://linear.app/nuweb-group/issue/NG-12977)]
+* Event header images now stack correctly and remain within the page on smaller screens. [[NG-12961](https://linear.app/nuweb-group/issue/NG-12961)]
+* Sharing image previews now update immediately when the event thumbnail changes. [[NG-12962](https://linear.app/nuweb-group/issue/NG-12962)]
+* Advanced ticket shop filters no longer show a misplaced calendar control over the price filters. [[NG-12900](https://linear.app/nuweb-group/issue/NG-12900)]
+* Admin event pages now load for events with large numbers of access codes. [[NG-13154](https://linear.app/nuweb-group/issue/NG-13154)]
+* Sale-item sales banner and terms-and-conditions settings now behave correctly. [[NG-12948](https://linear.app/nuweb-group/issue/NG-12948)]
+
+</Update>
+
 <Update label="22nd Oct 2026" description="Patch R48I">
 
 #### 🚀 New features
