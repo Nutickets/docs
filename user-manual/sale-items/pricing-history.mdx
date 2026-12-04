@@ -55,8 +55,6 @@ This link is what enables the **Dynamic** badge on order items to navigate direc
 
 ## Accessing Pricing History via the API
 
-<Tip>New in Release 47</Tip>
-
 The [pricing history API](/api-reference/pricing-history/retrieve-pricing-history) lets integrations retrieve the price history of one or more ticket types programmatically — useful for syncing pricing data into external systems or building your own reporting. You pass the sale item IDs you're interested in, and can optionally narrow the results by currency and sales channel.
 
 Each record returned mirrors what the panel shows: the base price and fees, the currency, the sales channel, whether the change was applied by [dynamic pricing](/user-manual/integrations/dynamic-pricing), and what triggered it. Results are paginated, so large histories come back in pages.

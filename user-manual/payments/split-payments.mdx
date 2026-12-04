@@ -49,6 +49,12 @@ The following payment methods can be used in a split:
 Not all methods are available in every context. The available methods depend on your gateway configuration, channel (shop vs box office), and user permissions.
 </Note>
 
+### SZÉP Cards in Split Payments
+
+<Tip>SZÉP split payment setting added in Release 49</Tip>
+
+With [SimplePay](/user-manual/payments/payment-processors#szep-card-payments), a SZÉP card can pay the online part of a split — for example, the remainder after the customer's account balance or a gift voucher has been applied. To stop this, turn on **Prevent SZÉP usage during split payments** on the **Settings** tab of the SimplePay settings. Customers paying a split order are then not offered **Pay with SZÉP card**, and see: *"SZÉP cards cannot be used when part of your order is paid using another payment method, such as your account balance or a gift voucher."* Removing the other payment so the whole order goes through SimplePay brings the SZÉP option back.
+
 ## Using Split Payments in Box Office
 
 When processing a box office sale with split payments:

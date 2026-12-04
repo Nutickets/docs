@@ -1,11 +1,11 @@
 ---
 title: "Mobile Wallets"
-description: "Create mobile wallet designs and digital passes so customers can access their tickets from Apple Wallet, Samsung Wallet, or a web-based digital pass."
+description: "Create mobile wallet designs and digital passes so customers can access their tickets from Apple Wallet, Samsung Wallet, Google Wallet, or a web-based digital pass."
 ---
 
 ## Overview
 
-Mobile wallet designs let you create branded digital passes for your customers' tickets. Customers can save their tickets directly to **Apple Wallet** on their iPhone, **Samsung Wallet** on their Galaxy device, or — for events with [secure barcodes](/user-manual/event-management/secure-barcodes) — view them as a **digital pass** in their account.
+Mobile wallet designs let you create branded digital passes for your customers' tickets. Customers can save their tickets directly to **Apple Wallet** on their iPhone, **Samsung Wallet** on their Galaxy device, **Google Wallet** on their Android phone, or — for events with [secure barcodes](/user-manual/event-management/secure-barcodes) — view them as a **digital pass** in their account.
 
 Wallet passes are an alternative to [PDF tickets](/user-manual/event-management/event-media/custom-pdfs), not a replacement. Both can be available simultaneously, giving customers the choice of how they want to access their tickets.
 
@@ -42,9 +42,16 @@ Mobile wallet passes are available for **tickets**, **products**, and **season t
 When mobile wallet passes are enabled, customers see a **Save to device** button on their ticket download page. What happens next depends on how many options are available for that order:
 
 - **One option** — The button performs the action directly (for example, downloading the PDF, or opening the Apple Wallet pass).
-- **Multiple options** — A list opens titled **Select from one of the options**, letting the customer choose between Apple Wallet, Samsung Wallet, and PDF download as appropriate.
+- **Multiple options** — A list opens titled **Select from one of the options**, letting the customer choose between the PDF download and the wallets available on their device.
 
-The button label and option list adapt automatically based on what's enabled for the customer's order and the device they're using.
+The button label and option list adapt automatically based on what's enabled for the customer's order and the device they're using. Phones and tablets are only offered the wallet that works on them, while desktop browsers offer every available wallet as a QR code to scan with a phone:
+
+| Customer's device | Wallet options shown |
+|-------------------|---------------------|
+| **iPhone or iPad** | **Add to Apple Wallet** |
+| **Galaxy phone** | **Add to Samsung Wallet** — or **Add to Google Wallet** if Samsung Wallet isn't available for the item |
+| **Other Android phone** | **Add to Google Wallet** |
+| **Desktop browser** | Each available wallet, opening a QR code to scan with the relevant phone. In desktop Safari, **Add to Apple Wallet** downloads the pass directly instead |
 
 ### Apple Wallet on iPhone (iOS / Safari)
 
@@ -54,14 +61,28 @@ Selecting **Add to Apple Wallet** downloads the pass directly. The customer's iP
 
 Customers on a Galaxy phone see **Add to Samsung Wallet** as an option. Selecting it adds the pass to Samsung Wallet, where it can also be accessed from a paired Galaxy watch. The option description reads: *"Save your item to your Samsung Wallet so you can access it on your Galaxy watch or Galaxy phone."*
 
-The platform detects Galaxy devices automatically. On other Android devices and desktop browsers, the Samsung Wallet option offers a **QR code** the customer can scan with a Galaxy phone — the modal title reads **Scan code with Samsung phone to add to Samsung Wallet**.
+The platform detects Galaxy devices automatically. On a desktop browser, the Samsung Wallet option offers a **QR code** the customer can scan with a Galaxy phone — the modal title reads **Scan code with Samsung phone to add to Samsung Wallet**.
+
+### Google Wallet on Android
+
+<Tip>Google Wallet added in Release 49</Tip>
+
+Customers on an Android phone see **Add to Google Wallet** as an option. The option description reads: *"Save your item to your Google Wallet so you can access it on your Android phone or Wear OS watch."* Selecting it opens Google Wallet's save screen, where the customer confirms adding the pass. Galaxy owners see Google Wallet only when Samsung Wallet isn't available for the item.
+
+Google Wallet uses the same Mobile Wallet Designs and the same **Enable mobile wallet downloads** setting as Apple and Samsung Wallet — there is nothing extra to configure. It is available for tickets, products, and season tickets, but not for items with [secure barcodes](#secure-barcodes).
+
+If the pass can't be created, the customer sees **Failed to add to Google Wallet** and can try again.
+
+<Note>
+The platform records when each item's Google Wallet pass was last generated. Add the **Google Wallet pass generated at** column to an attendance report to see when customers saved their passes, alongside the equivalent Apple Wallet and Samsung Wallet columns.
+</Note>
 
 ### Adding from a Different Device
 
-For customers using a non-iPhone, non-Galaxy device, opening an Apple or Samsung Wallet option presents a QR code. The customer scans the code with the relevant device to add the pass.
+On a desktop browser, opening an Apple, Samsung, or Google Wallet option presents a QR code. The customer scans the code with the relevant phone to add the pass — for Google Wallet, the modal title reads **Scan code with Android phone to add to Google Wallet**. Scanning the code doesn't require the customer to sign in on their phone; if a Google Wallet pass can't be created, the phone opens the ticket download page with a **Failed to add to Google Wallet** message.
 
 <Note>
-The QR code option is only available for orders with 20 or fewer items, to ensure reliable performance.
+The QR code option is only available for orders with 20 or fewer items, to ensure reliable performance. For larger orders, the wallet options on a desktop browser link straight to the wallet instead.
 </Note>
 
 ## Pass Types and Layouts
@@ -152,6 +173,7 @@ Every seat detail on a pass carries its own label, so customers and entry staff 
 |------|---------------------------|
 | **Apple Wallet** | The front groups the details into up to three labelled fields — **Gate - Stair**, **Area - Stand - Block**, and **Row - Table - Seat** — so a ticket might show *Row - Seat* with the value *F - 12*. The back lists each detail on its own line. |
 | **Samsung Wallet** | The gate uses Samsung Wallet's own entrance field, and the seat on seated tickets uses its seat number field. The remaining details — including the space, for general admission — are listed individually with their labels. |
+| **Google Wallet** | The gate, block, row, and seat (or space) use Google Wallet's own seat fields. **Stair**, **Area**, **Stand**, and — on seated tickets — **Table** are listed below as separate labelled details. |
 | **Digital pass** | The front lists each detail in a labelled grid. When the design uses a strip image, the same details also appear in large type in a band across the image. |
 
 For general admission spaces, Block is left out — except on the back of an Apple Wallet pass, where it is still listed when it differs from the space name. On an Apple Wallet pass for a ticket with no seat, the **Location** field (the venue name) takes the place of the seat details on the front.
@@ -159,6 +181,28 @@ For general admission spaces, Block is left out — except on the back of an App
 <Note>
 In the digital pass band, a leading label is removed from the value so it isn't repeated — for example, a gate named *Gate 3* appears as *3* under **Gate**. Values of 30 characters or more are left out of the band but still appear in the grid below.
 </Note>
+
+### Google Wallet Passes
+
+<Tip>Google Wallet passes added in Release 49</Tip>
+
+Google Wallet uses its own event ticket layout, so the **pass type** and **variant** chosen in the design don't apply. From the assigned Mobile Wallet Design, a Google Wallet pass uses:
+
+- **Background colour** — including the seat tag colour when **Automatic background colour** is enabled
+- **Logo** — shown at the top of the pass (the **Icon** is used if no logo is uploaded)
+- **Strip image** — shown as a banner image on the pass
+
+The pass shows your organisation name, the event name, the venue name and address, the event date, the ticket name, the ticket holder's name, the order reference, and a QR code with the barcode number beneath it. Where the event and venue have [translations](/user-manual/core/translations), Google Wallet shows them in the customer's language.
+
+The date shown on the pass depends on the ticket:
+
+| Ticket | Date shown |
+|--------|-----------|
+| **Timeslot ticket** | The timeslot's start and end times |
+| **Sale item with custom check in times** | The start of the item's [check in times](/user-manual/event-management/access-control#validity-dates) |
+| **Any other ticket** | The event's start and end date and time |
+
+Below the main pass, labelled details can include **Valid on** (the timeslot name and time, or the item's check in times when **Show check in times to customer** is enabled), the seat details listed above, any seat tags set to show as ticket info, **Seat details** or **Space details** from the seat's comment, the sale item's **Description**, **Ticket Information**, and **Terms & Conditions**. A pass shows up to 10 of these details; validity and seat details come first, so longer text such as terms is the first to be left out.
 
 ### Location Awareness
 
@@ -184,7 +228,7 @@ For events with [secure barcodes](/user-manual/event-management/secure-barcodes)
 
 When an order contains items with secure barcodes, the **Display Barcode** link in the customer's account is replaced with a **Display Pass** link. Tapping this opens the digital pass view, which presents each ticket as a swipeable card styled according to the assigned mobile wallet design.
 
-Digital passes work on any device and browser — they are not limited to Apple devices like wallet passes.
+Digital passes work on any device and browser — they don't need a wallet app.
 
 ## Secure Barcodes
 
@@ -192,13 +236,15 @@ Unlike [PDF downloads](/user-manual/event-management/event-media/custom-pdfs#sec
 
 This makes wallet passes and digital passes the preferred access methods for events using secure barcodes, as they maintain the anti-fraud protection that secure barcodes provide.
 
+Google Wallet is the exception: Google Wallet passes carry a fixed barcode, so the **Add to Google Wallet** option isn't offered for items with secure barcodes. Android customers can use the digital pass in their account instead.
+
 ## Limitations
 
-- **No Google Wallet** — Google Wallet is not currently supported. Android users not on a Galaxy device can still scan a QR code to add the pass to Apple Wallet on an iPhone
-- **No gift vouchers** — Gift vouchers cannot be added to Apple Wallet or Samsung Wallet
+- **No Google Wallet for secure barcodes** — Items with secure barcodes cannot be added to Google Wallet, because Google Wallet passes cannot refresh the barcode
+- **No gift vouchers** — Gift vouchers cannot be added to Apple Wallet, Samsung Wallet, or Google Wallet
 - **Single item per pass** — Each ticket generates its own individual pass
 - **QR code limit** — The QR code option (for customers on a different device than the wallet platform) is only available for orders with 20 or fewer items
-- **Samsung Wallet requires Galaxy** — Samsung Wallet passes can only be added on a Galaxy phone or watch. Customers on other Samsung devices fall back to the QR code option
+- **Samsung Wallet requires Galaxy** — Samsung Wallet passes can only be added on a Galaxy phone or watch. Customers on other Android phones are offered Google Wallet instead
 
 ## Related Pages
 

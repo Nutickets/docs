@@ -65,7 +65,7 @@ Once enabled, the following settings are available:
 | **Minimum order value** | The minimum basket total (of protectable items) required before protection is offered. Configured per currency. When set to 0 for a currency, protection is not offered for orders in that currency. |
 | **Tax band** | The tax band applied to the protection fee. Protect Group requires that the tax rate does not exceed 2 decimal places. |
 | **Cut-off before the event** | How close to the event start date protection can still be purchased. The default is 72 hours. For baskets containing items from multiple events, the earliest event start date is used. |
-| **Cancel fees on successful claim** | Shown when **Custom fees** are enabled for your account. When **on** (default), fees on a claimed order are cancelled along with the claimed items. When **off**, they are marked as claimed but not cancelled. Applies to every protected fee type except the protection fee itself. See [When a Claim Is Approved](#when-a-claim-is-approved). <Tip>Added in Release 47</Tip> |
+| **Cancel fees on successful claim** | Shown when **Custom fees** are enabled for your account. When **on** (default), fees on a claimed order are cancelled along with the claimed items. When **off**, they are marked as claimed but not cancelled. Applies to every protected fee type except the protection fee itself. See [When a Claim Is Approved](#when-a-claim-is-approved). |
 
 ### Event-Level Overrides
 
@@ -141,8 +141,6 @@ This makes it possible to track protection uptake and claim rates across events 
 
 ## When a Claim Is Approved
 
-<Tip>Fee cancellation setting added in Release 47</Tip>
-
 Customers make claims directly with Protect Group, and Protect Group pays approved claims to the customer — you don't issue a refund yourself. When a claim is approved, the order is updated automatically:
 
 - The items in the claim are marked **Claimed** — see the badges under [For Admins](#for-admins).
@@ -171,8 +169,6 @@ If a customer's order has active refund protection and they initiate an order mo
 
 ### Retrying a Failed Cancellation
 
-<Tip>Manual retry added in Release 47</Tip>
-
 Occasionally the request to cancel protection with Protect Group can fail — for example, if Protect Group is temporarily unavailable when you refund or cancel a protected item. When this happens, the item is still refunded or cancelled on your side, but Protect Group is not notified. You'll see the message **"Refund processed successfully but there was a problem cancelling the item(s) in Protect Group."**
 
 You can re-send the cancellation without re-processing the refund:
@@ -189,6 +185,8 @@ If the protection was already cancelled successfully on an earlier attempt, retr
 </Note>
 
 ## Box Office Support
+
+<Tip>Refund protection in box office generally available from Release 49</Tip>
 
 By default, refund protection is only available in the online checkout. To enable it in the box office:
 

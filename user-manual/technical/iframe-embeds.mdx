@@ -62,7 +62,7 @@ Control the appearance and behaviour of the modal overlay:
 | **Hide logout links in shop** | Remove the logout option from the embedded view |
 | **Open external links in the top window** | Some links have to leave the iframe and bring the customer back: SSO or social logins, logging back out, changing an email address or password held by an SSO provider, and payment redirects. Off (the default), they open in a new tab. On, they redirect the whole browser window instead, which suits an identity provider that returns customers to your page. Links with nowhere to return to, such as adding an event to a calendar or sharing it, always open in a new tab. See [Leaving the Frame](/integrate/reference/url-parameters#leaving-the-frame) <Tip>New in Release 48</Tip> |
 | **Open sale item modal on event page by default** | Show the purchase options straight away instead of the event page whenever a customer opens the event |
-| **Add cross-site tracking script** | Append a ready-made tracking listener to the generated embed code, so the host site can capture shop activity in its own analytics. On by default when a Google Tag Manager code is configured. See [Embed Messages](/user-manual/technical/embed-messages) |
+| **Add cross-site tracking script** | Append a ready-made tracking listener to the generated embed code, so the host site can capture shop activity in its own analytics. On by default unless your company's [Google Tag Manager](/user-manual/integrations/google-tag-manager#choosing-where-the-container-loads) container is already set to both load and send tracking events inside iframes. See [Embed Messages](/user-manual/technical/embed-messages) |
 
 ### Step 3: Embed Code
 
@@ -76,6 +76,42 @@ Paste this code into your website's HTML where you want the button to appear.
 ### Step 4: Troubleshooting
 
 The final step includes a troubleshooting guide to help resolve common issues with embedded checkouts.
+
+## The Checkout Header in Embeds
+
+<Tip>Checkout header in embeds added in Release 49</Tip>
+
+Unless the embed displays your site menu, the shop's own header is replaced inside the frame by the [checkout header](/user-manual/cms/theme-and-branding#checkout-header): a compact bar with a back button, a home button, the basket countdown and **View basket** link, the customer's current balance, a profile menu, and a close button. You style it and choose what it contains in the **Checkout header options** section of your theme settings.
+
+When the header appears depends on how the embed is set up:
+
+| Embed | Checkout header |
+|-------|-----------------|
+| Modal (the default) | Always shown, because it holds the close button, whatever the theme's header display settings are |
+| Inline | Follows the theme's **Show checkout header** and **Show checkout header outside the checkout flow** settings |
+| **Display site menu** on | The shop's full menu is shown instead. The checkout header only appears at the top of the item selection window. |
+
+<Note>
+The theme's **Show iFrame close button** setting can also remove the close button. A modal embed then has no way to close, so only turn it off if your website provides its own close control.
+</Note>
+
+### What the Home Button Does in an Embed
+
+The home button has its own **iFrame home button link type** in the theme settings. By default it's **Send postMessage**: clicking it returns the frame to the page the embed opened on and tells your website that the customer clicked home, so your page can react — for example by closing the embed. Developers can listen for this with [Embed Messages](/user-manual/technical/embed-messages).
+
+You can instead send the home button to your logo's link or a custom URL. Addresses outside your shop open outside the frame — in a new tab, or in the whole browser window when **Open external links in the top window** is on.
+
+## Links Back to Your Events
+
+<Tip>Event listing links in embeds updated in Release 49</Tip>
+
+In an embed, customers find events on your website rather than on the shop's events listing, so the shop doesn't send them to its listing from inside the frame:
+
+- **Back to event listing page**, **Continue shopping** and **Search for events** close a modal embed instead of opening the listing, returning the customer to your page. In an inline embed, which has no close button, these links are removed.
+- On the basket, the **Search for events** button shown when the basket is empty is removed.
+- Event names in the order summary aren't links, so customers can't leave checkout to revisit an event page.
+
+The same listing links are also removed outside embeds when the events listing is disabled in [Shop visibility](/user-manual/ticket-shop/shop-settings#links-to-a-disabled-events-listing).
 
 ## What the Host Website Can See
 

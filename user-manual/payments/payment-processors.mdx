@@ -224,6 +224,7 @@ These gateways require you to enter API credentials directly. Most provide separ
   - Payment confirmation is received automatically — there are no webhooks to configure in Montonio.
   - The payment page is shown in the shop's current language where Montonio supports it (English, Estonian, Finnish, German, Latvian, Lithuanian, Polish and Russian), and in English otherwise.
   - Refunds are sent to Montonio and recorded as complete as soon as Montonio accepts them, because Montonio doesn't report back when a refund finishes processing.
+  - A payment confirmed after its reservation expired, when the items can no longer be supplied, is refunded automatically for the amount Montonio took. See [When a Payment Arrives After the Reservation Expired](/user-manual/payments/payment-lifecycle#when-a-payment-arrives-after-the-reservation-expired).
 
   **Shipping**
 
@@ -324,6 +325,17 @@ These gateways require you to enter API credentials directly. Most provide separ
 
   **Capabilities:**
   - SZEP card support (Hungarian employee benefit cards) — only available for HUF currency transactions. Individual sale items can [prohibit SZÉP payments](/user-manual/sale-items/core-concepts#payment-method-restrictions), which removes the option from checkout whenever they're in the basket.
+
+  **Settings:**
+
+  <Tip>SZÉP settings added in Release 49</Tip>
+
+  | Setting | Description |
+  |---------|-------------|
+  | **Prevent SZÉP usage during split payments** | Stops SZÉP cards being offered when only part of the order is paid through SimplePay |
+  | **Prevent fee collection via SZÉP** | Requires customers paying by SZÉP card to pay the order's fees with another payment method first |
+
+  Both are on the **Settings** tab of the SimplePay settings. See [SZÉP Card Payments](#szep-card-payments) for how each one changes checkout.
 
   <Note>
   Each currency requires its own merchant ID and secret key pair. If you only accept payments in one currency, you only need to configure credentials for that currency.
@@ -591,6 +603,69 @@ Local payment methods on Stripe are enabled from the gateway settings under **Pa
 <Note>
 OXXO payments are asynchronous — the customer receives a voucher to pay at a convenience store. The order moves to **Awaiting local payment** status until the payment is confirmed via webhook. The voucher expiry can be configured from 1 to 7 days (default: 3 days).
 </Note>
+
+### SZEP Card Payments
+
+SZÉP cards are Hungarian employee benefit cards, taken through [SimplePay](#manually-configured-gateways) for orders in HUF. Once the SZÉP **Merchant ID (SZÉP)** and **Secret key (SZÉP)** credentials are entered, customers choosing SimplePay at the payment step can pick **Pay with credit/debit card** or **Pay with SZÉP card**.
+
+Three controls limit when SZÉP is offered:
+
+- **Per item** — Sale items with [Prohibits SZÉP payments](/user-manual/sale-items/core-concepts#payment-method-restrictions) turned on remove the SZÉP option for the whole basket.
+- **Split payments** — **Prevent SZÉP usage during split payments**, described below.
+- **Fees** — **Prevent fee collection via SZÉP**, described below.
+
+The two SimplePay settings are on the **Settings** tab of the SimplePay settings in **Settings > Payment**.
+
+#### Split Payments
+
+<Tip>Added in Release 49</Tip>
+
+By default, SZÉP can pay the SimplePay part of a [split payment](/user-manual/payments/split-payments) — for example, the remainder after an account balance or gift voucher has paid part of the order. Turn on **Prevent SZÉP usage during split payments** to stop this. Its help text reads *"When enabled, customers will not be offered SZÉP card payments when only part of the order is being paid via SimplePay, such as when an account balance or gift voucher covers the rest."*
+
+With the setting on, a customer whose order is split doesn't see the **Pay with SZÉP card** option. Instead, the payment step explains: *"SZÉP cards cannot be used when part of your order is paid using another payment method, such as your account balance or a gift voucher."* If the customer removes the other payment from the split and pays the whole order through SimplePay, SZÉP is offered again.
+
+<Note>
+If an item in the basket already [prohibits SZÉP payments](/user-manual/sale-items/core-concepts#payment-method-restrictions), the split payment message isn't shown, because SZÉP wouldn't be offered anyway.
+</Note>
+
+#### Collecting Fees Separately
+
+<Tip>Added in Release 49</Tip>
+
+Turn on **Prevent fee collection via SZÉP** if the order's fees mustn't be paid by SZÉP card. Customers who want to pay by SZÉP then pay the fees first, using any other accepted payment method, and pay the rest of the order by SZÉP afterwards. The setting only applies to HUF orders, and only once SZÉP credentials are entered.
+
+Its help text reads: *"When enabled, customers who choose to pay with SZÉP will be required to pay any fees using another payment method first. They then have 24 hours, or until the event starts if that is sooner, to pay the remaining balance. If it isn't paid in time, the reservation is cancelled, the items are released for sale and the fees paid are not refunded. SZÉP isn't offered within an hour of the event starting."*
+
+**What the customer sees**
+
+1. At the payment step, the customer selects **Pay with SZÉP card**.
+2. The order switches to paying the fees only. The basket summary shows the amount due now as **Fees**, and the payment step shows the terms, which start: *"Booking fees cannot be paid using SZÉP. To pay with SZÉP, first pay the booking fees of [amount] using another accepted payment method. You can then pay the remaining [amount] using SZÉP or any other accepted payment method."* The terms also give the order total and the deadline for the remaining balance, and state that the booking fees are non-refundable if the reservation expires because the balance wasn't paid, apart from the exceptions the terms list.
+3. The customer pays the fees with a card, an account balance, or another accepted method. SZÉP isn't offered for this payment. To pay the whole order another way instead, they can click **Pay in full without SZÉP instead**.
+4. Once the fees are paid, the payment step shows *"Your fees have been paid. You can now pay the remaining balance with SZÉP, or choose another payment method."* with **Pay with SZÉP card** already selected.
+
+The customer is emailed a link in case they need to come back to pay the balance, and the shop shows that a payment is due while the balance is outstanding. Deadline reminder emails aren't sent for this balance.
+
+If the balance isn't paid by the deadline — 24 hours after the fees are paid, or the start of the earliest event in the order if sooner — the reservation is cancelled, the items are released for sale, and the fees aren't refunded.
+
+**When SZÉP isn't offered**
+
+While fees are still to be paid, SZÉP isn't offered at all when:
+
+- The earliest event in the order starts within the next hour.
+- The order is an [order modification](/user-manual/order-management/order-modifications) or contains resale tickets.
+- The order is made up only of fees.
+
+Orders with no fees to pay up front aren't affected, and SZÉP can pay for them in full.
+
+<Note>
+SZÉP can't pay a percentage [deposit](/user-manual/payments/deposit-payments) while this setting is on. A customer choosing a deposit plan sees: *"SZÉP cards cannot be used to pay a deposit. To pay with SZÉP, choose to pay in full instead, or use it to pay the remaining balance once your deposit is paid."*
+</Note>
+
+**In the admin and on documents**
+
+- The fee payment is recorded on the order as an **Online fee payment**, **Offline fee payment** or **Account balance fee payment**, depending on how it was paid.
+- While the setting is on, the **Prohibits SZÉP payments** option on fee items (such as order fees, fulfilment fees and resale fees) can't be changed, and shows the note *"This setting currently has no impact, as fees are globally prohibited from being paid via SZÉP."*
+- On [Számlázz.hu](/user-manual/integrations/szamlazz#orders-paid-with-more-than-one-method) invoices, both payment methods are listed — for example **Ticket Shop - Card (online), SZÉP (Online)** — and the payment confirmation records the amount paid by each method separately.
 
 ### Saved Cards
 

@@ -50,8 +50,6 @@ Because the seller's original item is cancelled, a resold ticket's primary sale 
 
 ### The Listing Lifecycle
 
-<Tip>Lifecycle clarified in Release 47</Tip>
-
 A listing is **Inactive** until its [purchase window](/user-manual/resale/configuration#time-windows) opens, then **Active** while buyers can purchase. From there it ends in one of four ways, each shown clearly as the listing's status:
 
 - **Sold** — every item in the listing was purchased
@@ -87,7 +85,7 @@ Not all items can be listed for resale. The platform checks eligibility automati
 |-----------|--------------------------|
 | Resale is disabled for the item | Resale is not currently available for this item. |
 | Item type is not supported (e.g. addon) | This item is not a valid type for resale. |
-| Item has addons attached | This item cannot be resold as it contains addons. |
+| Item has add-ons that haven't been refunded or cancelled | This item cannot be resold as it contains addons. |
 | Item is part of a bundle | This item cannot be resold as it is a bundle. |
 | Outside the listing window | This item cannot be listed for resale until X hour(s) before the event begins. |
 | Event has already passed | Items for this event can no longer be listed for resale. |
@@ -99,6 +97,14 @@ Not all items can be listed for resale. The platform checks eligibility automati
 <Note>
 Items that are already listed for resale cannot be listed again. Each item can only have one active resale contract at a time.
 </Note>
+
+### Tickets With Add-Ons
+
+<Tip>Resale after add-on refunds added in Release 49</Tip>
+
+A ticket bought with [add-ons](/user-manual/sale-items/add-ons) — such as a dinner — can't be resold while the customer still holds any of them. Once every add-on has been [refunded or cancelled](/user-manual/order-management/refunds-and-cancellations), including refunds that keep back a cancellation fee, the ticket becomes eligible and can be listed and sold like any other. If only some of the add-ons have been refunded, the ticket stays ineligible.
+
+The same applies to listings created through the [resale API](/api-reference/resale/create-a-new-resale-listing).
 
 ## Restrictions
 

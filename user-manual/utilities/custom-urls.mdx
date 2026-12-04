@@ -1,6 +1,6 @@
 ---
 title: "Custom URLs"
-description: "Serve your ticket shop from a branded domain with support for language-specific URLs and automatic redirects."
+description: "Serve your ticket shop from a branded domain with support for language-specific URLs, automatic redirects, and redirects from old addresses."
 ---
 
 ## Overview
@@ -11,6 +11,7 @@ This is useful when:
 - You want a branded, professional storefront URL
 - You need different domains for different languages (e.g. `tickets.example.com` for English, `billets.example.com` for French)
 - You want all traffic to route through a single branded domain rather than the default platform URL
+- You need old addresses, such as a retired domain or a moved page, to send visitors somewhere new
 
 ## Configuring Custom URLs
 
@@ -68,14 +69,71 @@ If your shop supports multiple languages, you can assign a language to each non-
 Language-based redirects only take effect when visitors access the shop via a custom URL. Visitors browsing via the standard platform URL are not redirected based on language. For this reason, it's recommended to also enable **Redirect to primary URL** when using language-specific URLs.
 </Note>
 
+## Redirecting Old Addresses
+
+<Tip>Self-managed redirects added in Release 49</Tip>
+
+Redirects send visitors from an address on one of your shop domains to somewhere new. Use them when a page or domain has moved — an old campaign link, a renamed page, or a domain you've retired — so that bookmarks, printed links and search results keep working.
+
+Redirects are managed on **Settings > Redirects**, which appears alongside the custom URL settings when custom URLs are enabled for your account. You need permission to edit company settings.
+
+### Adding a Redirect
+
+1. Navigate to **Settings > Redirects**.
+2. Click **Add redirect** (the **+** button in the table's header) to add a row.
+3. Fill in the row:
+
+| Column | What to enter | Example |
+|--------|---------------|---------|
+| **From** | A domain, or domain and path, that belongs to your shop. Leave out `http://` or `https://`. | `tickets.example.com/old-page` |
+| **To** | Where visitors are sent. If you leave out `https://`, it's added for you. | `https://tickets.example.com/new-page` |
+| **Type** | **Permanent (301)** for addresses that have moved for good, or **Temporary (302)** for short-lived changes | Permanent (301) |
+
+4. Click **Submit**.
+
+To change a redirect, edit its row and click **Submit**. To remove one, click its delete button and click **Submit**. Changes can take up to 10 minutes to take effect.
+
+### How Redirects Match
+
+The **From** address decides which visits are redirected:
+
+- **A domain on its own** (`old.example.com`) redirects every page on that domain.
+- **A domain and path** (`tickets.example.com/old-page`) redirects only that page. When a page redirect and a whole-domain redirect both match a visit, the page redirect wins.
+- A redirect from a domain also covers its `www.` or bare equivalent. If both have their own redirect, the one matching the exact address the visitor used wins.
+
+The **To** address decides where they land:
+
+- **A domain on its own** (`https://tickets.example.com`) keeps the path the visitor asked for, so `old.example.com/events/123` goes to `tickets.example.com/events/123`.
+- **A domain with a path, or a trailing `/`** (`https://tickets.example.com/`) sends every visitor to that exact page.
+
+Any query string on the visitor's address is carried over unless the **To** address has one of its own.
+
+<Note>
+Redirects only apply to customers browsing the shop. They don't apply during [box office](/user-manual/box-office/introduction) sessions, so staff can keep using whichever of your domains they chose.
+</Note>
+
+### Redirect Errors
+
+Each row is checked when you click **Submit**, and the error names the address at fault:
+
+| Message | Cause |
+|---------|-------|
+| *"... can't be redirected from. Enter a domain, or domain and path, without http://, a port or a query string."* | **From** isn't a plain domain or domain and path |
+| *"... can't be redirected from. You can only redirect from one of your own shop domains."* | **From** isn't your shop's default address, one of your custom URLs, or the `www.` version of either — or another company uses that domain or page |
+| *"... has more than one redirect."* | Two rows share the same **From** address |
+| *"... isn't a valid web address to redirect to."* | **To** isn't a valid web address |
+| *"Redirecting to "..." would send visitors back to the address they came from."* | The redirect would loop — directly, through your other redirects, or through the shop's own redirects to your primary URL, `www.` domain or language-specific URLs |
+
+Loops are also checked from the other direction. If a change to your custom URLs or **Redirect to primary URL** in **General settings** would make an existing redirect loop, the change is rejected with *"With these settings, your redirect from "..." would send visitors back to the address they came from. Change or remove it on the Redirects page first."*
+
 ## Validation and Collision Rules
 
 When saving custom URLs, the platform validates each URL to prevent conflicts:
 
 | Check | What Happens |
 |-------|-------------|
-| **Duplicate custom URL** | Rejected if another company already uses the same custom URL |
-| **System domain conflict** | Rejected if the URL matches an existing company's default site URL (its site alias combined with the platform's domain) |
+| **Duplicate custom URL** | Rejected if another company already has a custom URL or redirect on the same domain or page, including its `www.` or bare version |
+| **System domain conflict** | Rejected if the URL matches an existing company's default site URL (its site alias combined with the platform's domain), with or without `www.` |
 
 If a URL fails validation, an error message explains the conflict so you can choose an alternative.
 
@@ -90,7 +148,7 @@ You can configure multiple custom URLs for your shop. Each URL in the list shows
 To remove a custom URL, click the delete button next to it and save your settings.
 
 <Warning>
-After adding or changing custom URLs, test your critical flows — checkout, account login, shared links — to confirm everything works correctly with the new domain. Existing links using the old domain will continue to work only if you keep the previous URL configured or set up a redirect.
+After adding or changing custom URLs, test your critical flows — checkout, account login, shared links — to confirm everything works correctly with the new domain. Existing links using the old domain will continue to work only if you keep the previous URL configured or set up a [redirect](#redirecting-old-addresses).
 </Warning>
 
 ## Related Pages

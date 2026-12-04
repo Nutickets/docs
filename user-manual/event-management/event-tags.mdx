@@ -9,7 +9,7 @@ description: "Organise and filter events using tags and tag categories."
 - Tags can optionally belong to a **tag category**. Categories may be marked as **mandatory**, requiring organisers to assign at least one tag from that category during [event creation](/user-manual/event-management/introduction#creating-events).
 - Tags are used to filter events in [event search](/user-manual/ticket-shop/browsing-and-search) and to automatically populate [event listing blocks](/user-manual/ticket-shop/browsing-and-search) with matching events.
 - Tag names support [multiple languages](/user-manual/core/translations) and are limited to 50 characters per translation.
-- Tags are scoped to your company and its child companies.
+- Tags are scoped to your company and its child companies. A child company can also be given the use of its parent company's tags — see [Sharing Tags with Child Companies](#sharing-tags-with-child-companies).
 
 ## Use Cases
 
@@ -54,13 +54,22 @@ If duplicate or similar tags have been created, you can merge them:
 
 1. Select the tags to merge from the tag list.
 2. Choose a **primary tag** — this is the tag that will be kept.
-3. All events, event blocks, and articles associated with the other tags will be reassigned to the primary tag.
+3. All events, event blocks, articles, and article blocks associated with the other tags will be reassigned to the primary tag.
 4. Translations from the merged tags are carried over to the primary tag where the primary tag does not already have a translation for that language.
 5. The merged tags are deleted.
 
 <Warning>
 All tags being merged must belong to the same category (or all be uncategorised).
 </Warning>
+
+### Reading Tags from Your Own Systems
+
+<Tip>Tag and tag category APIs added in Release 49</Tip>
+
+If another system needs to categorise or find events the same way your shop does — a website listing events by genre, for example — it can read your tag library through the API:
+
+- [Retrieve Tags](/api-reference/tags/retrieve-tags) and [Retrieve Tag Categories](/api-reference/tags/retrieve-tag-categories) list every tag or category belonging to your company and its child companies, including those not yet used on any event. Both can be narrowed to one company with `companyId`, and tags can be narrowed to one category with `categoryId`.
+- [Retrieve Events](/api-reference/events/retrieve-events) returns only the events carrying any of the given tags with `tagIds`, or any tag from the given categories with `tagCategoryIds`.
 
 ## Tag Categories
 
@@ -91,6 +100,44 @@ Additional (non-mandatory) tags can be added freely. New tags can be created on-
 <Note>
 The event dashboard tag section links to the main tag management page for editing tag names or categories.
 </Note>
+
+An event's tags and tag categories can be read with [Retrieve Event](/api-reference/events/retrieve-event) by including `tags` and `tagCategories`.
+
+## Sharing Tags with Child Companies
+
+<Tip>Shared parent tags added in Release 49</Tip>
+
+When related companies are linked as a parent and its children, a child company can use its parent's tags and tag categories instead of keeping a separate set. This keeps categorisation consistent across a group — for example, a venue group whose brands all tag events by the same genres and enforce the same mandatory categories.
+
+Tag sharing is switched on for each child company individually, as **Enable global tags**, by your account manager. It is off by default.
+
+### What a Child Company Can Do with Shared Tags
+
+While sharing is on, the child company:
+
+- Can add the parent's tags to its events, [articles](/user-manual/cms/articles) and page blocks, alongside its own tags.
+- Must follow the parent's **mandatory** tag categories on its events, in the same way as its own.
+- Shows the parent's tags in its shop's tag filters and tag search.
+
+The shared tags still belong to the parent company. They are created, renamed, merged and deleted from the parent's **Tags** page, which counts their use across the child companies' events, event blocks and articles. The child's own **Tags** page lists only the child's tags.
+
+When an admin on the parent company edits a child company's event, the tags offered are the ones that child company can use.
+
+### When Tag Names Match
+
+If a tag name typed or imported in the child company matches one of the parent's shared tags, the parent's tag is used rather than the child's own tag of the same name. Page blocks and filters set up with the child's own tag may need the parent's tag adding to keep showing those events.
+
+To tell same-named tags apart, the tag pickers in the event wizard and on the event dashboard show each tag's **ID** beneath its name, and event and article blocks show tag IDs in their tag lists.
+
+### Turning Sharing Off
+
+When sharing is turned off for a child company, the parent's tags are hidden there. They are removed from each of the child's events, articles and page blocks the next time it is saved, and from an event when it is copied.
+
+Sharing is also turned off automatically when the child company is unlinked from its parent or moved to a different parent.
+
+### Shared Tags in the API
+
+The child company's API key sees the parent's shared tags and tag categories as well as its own. [Retrieve Tags](/api-reference/tags/retrieve-tags) and [Retrieve Tag Categories](/api-reference/tags/retrieve-tag-categories) include them, and accept the parent's company ID as `companyId` to list only the shared ones.
 
 ## Tags in Event Listings and Search
 
@@ -124,6 +171,3 @@ Tags can be imported via CSV from the [data imports](/user-manual/data-imports/o
 - Importing tags with just a name.
 - Assigning tags to a category by providing the category name. If the category does not exist, it is created automatically.
 
-## API
-
-The [Retrieve Event](/api-reference/events/retrieve-event) endpoint supports including tags and tag categories via the `include` parameter (`tags`, `tagCategories`).

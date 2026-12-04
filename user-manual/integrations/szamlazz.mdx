@@ -38,11 +38,14 @@ Choose one of two authentication methods:
 
 | Setting | Description |
 |---------|-------------|
-| **Invoice number prefix** | Optional prefix for invoice numbers (max 5 characters, alphanumeric). Prepended to all generated invoice numbers. |
+| **Account number prefix** | Optional prefix for invoice numbers (max 5 characters, alphanumeric), found in your Számlázz.hu account under **Settings > Prefixes**. Applied to all generated invoices. |
 | **Receipt number prefix** | Required prefix for receipt numbers (max 5 characters, alphanumeric). Prepended to all generated receipt numbers. |
 | **Invoice comment** | Custom text included on every generated invoice |
 | **Receipt email subject** | Subject line for receipt emails sent to customers via Számlázz.hu |
 | **Receipt email content** | Body text for receipt emails sent to customers via Számlázz.hu |
+| **Exclude items without a tax band** | When enabled, items without a tax band are left off invoices and receipts. If every item in an order is excluded, no document is generated. See [Excluding Items From Documents](#excluding-items-from-documents). |
+
+Account balance payments have their own settings in the **Account balance Szamlazz settings** section of the same page — see [Account Balance Payments](#account-balance-payments).
 
 ### VAT Number Collection
 
@@ -78,6 +81,74 @@ The order is set to **Never**, so no invoice or receipt is issued for it. Leave 
 - The [API token](/user-manual/utilities/api-token-management#how-tokens-work) must belong to a user whose role has the **Allow opt out of Szamlazz document generation** permission. Without it, the request is rejected with **"You are not permitted to opt out of Szamlazz document generation."**
 - If a Számlázz.hu document has already been issued for the order, it stays in place and the order isn't opted out.
 - The property has no effect for companies that don't have the Számlázz.hu integration enabled.
+
+## Excluding Items From Documents
+
+Not every item you sell needs to appear on a Számlázz.hu document. Items can be left off in two ways.
+
+### Excluding Individual Sale Items
+
+<Tip>Per-item opt-out added in Release 49</Tip>
+
+If certain items are invoiced by someone else — such as a partner that issues its own tax documents for them — turn on **Exclude from Szamlazz documents** in the item's **Purchase settings**. Its help text reads *"This item will not appear on Szamlazz invoices or receipts. If every item in an order is excluded, no document will be created."*
+
+The setting appears once the Számlázz.hu integration is available to your account. It's offered on tickets, products, bundles, season tickets, guest lists, donations, EPOS products, gift vouchers, top ups, and fee items — event and order fees, fulfilment fees, [resale fees](/user-manual/resale/resale-fees), and refund protection fees.
+
+When an order contains excluded items:
+
+- **Documents** — Excluded items are left off the invoice or receipt. If every item in the order is excluded, no document is created.
+- **Checkout** — If every item in the basket is excluded, the VAT number step and the Számlázz.hu customer details step are skipped, as the details wouldn't be used.
+- **Refunds** — Refunding or cancelling only excluded items doesn't produce a corrective, reverse invoice or reverse receipt, because the original document is still accurate.
+
+The setting is recorded against each item as it's added to the basket, so changing a sale item later doesn't change documents for orders already placed. When an order is moved to another date, the rebooked items take the setting of the sale item they're moved to.
+
+#### Finding Excluded Items
+
+So that excluded items can be invoiced elsewhere, they can be identified outside the admin:
+
+- **Attendance reports** — [Attendance reports](/user-manual/reporting/default-reports#attendance-reports) have a **Szamlazz opt out** column and filter. Both only appear when the integration is enabled.
+- **API** — Order items include `szamlazzOptOut` on [Retrieve Order Items](/api-reference/orders/retrieve-order-items) and [Retrieve Specific Purchased Item](/api-reference/orders/retrieve-specific-purchased-item), and on [Retrieve Order](/api-reference/orders/retrieve-order) and [Retrieve Orders](/api-reference/orders/retrieve-orders) when order items are included. It's `true` when the item was excluded at the time of purchase. Sale items include `szamlazzOptOut` on [Retrieve Sale Items](/api-reference/sale-items/retrieve-sale-items) and [Retrieve Sale item](/api-reference/sale-items/retrieve-sale-item).
+- **Webhooks** — Each order item in the Order Completed, Order Refunded, Order Failed, Order Refund Failed and Reservation Created [webhooks](/webhook-reference/introduction) includes `szamlazzOptOut`, along with its tax band (`taxBandId`, `taxBandName`, `taxRate`) and external IDs (`saleItemExternalId`, `itemExternalId`).
+
+### Excluding Items Without a Tax Band
+
+When **Exclude items without a tax band** is enabled in the Számlázz.hu settings, any item sold without a tax band is left off documents in the same way. Sale items without a tax band show a warning beneath their tax selector: *"No Számlázz invoice will be generated for this item because the "Exclude items without a tax band" setting is enabled and no tax band has been selected."*
+
+## Account Balance Payments
+
+<Tip>Account balance deductions added in Release 49</Tip>
+
+When a customer pays with an [account balance](/user-manual/account-balances/top-ups), loaded from a top up or a gift voucher, the spending isn't money received for the order: that money was received when the top up or gift voucher was bought. So the amount paid from the balance is deducted from the invoice or receipt as a **negative line item**, and the document totals only what the customer paid by other means.
+
+For example, a 10,000 HUF ticket paid with 4,000 HUF of account balance and 6,000 HUF by card produces a document with the ticket at 10,000 HUF and an **Account balance payment** line of −4,000 HUF.
+
+- **Line name** — The line is called **Account balance payment** unless you set your own wording in **Account balance line description**.
+- **Partly excluded orders** — If some items are [left off the document](#excluding-items-from-documents), only the balance spent on the items that are on it is deducted.
+- **Balance refunded before the document is issued** — If balance spent on the order was refunded before the document was created (for example, when the generation mode is **Later**), the deduction is reduced by the amount already refunded.
+- **Payment confirmation** — For invoices, the payment recorded in Számlázz.hu covers only the non-balance payments. See [Orders Paid With More Than One Method](#orders-paid-with-more-than-one-method).
+
+### Choosing the Tax Rate for Account Balances
+
+The deduction line needs a VAT rate. For the deduction to cancel out correctly, it should use the same rate as the top up or gift voucher that loaded the balance. **Global account balance tax rate**, in the **Account balance Szamlazz settings** section of **Settings > Számlázz Settings**, keeps the two consistent:
+
+| Setting | Behaviour |
+|---------|-----------|
+| **Enabled** | Choose a **Tax band**. Every item that credits an account balance — gift vouchers and top ups — is sold at this rate, whatever tax band the item itself has, and account balance payments are deducted at the same rate. |
+| **Disabled** | Gift vouchers and top ups use their own tax band, and account balance payments are deducted using the **AAM** VAT rate. The page notes: *"Account balance payments are deducted from Számlázz documents using the AAM VAT rate."* |
+
+With the global rate enabled:
+
+- Gift voucher and top-up forms show the message *"The tax rate for items that credit an account balance is managed centrally, as the global account balance tax rate is enabled in your Számlázz settings."* with a **View Számlázz settings** link, instead of a tax selector.
+- **Manage tax bands** opens your tax bands in a new tab. After creating one, use the refresh button beside the **Tax band** list to load it.
+- The chosen tax band can't be deleted while it's in use. Attempting to delete it shows: *"This tax band cannot be deleted whilst it is in use."*
+
+<Warning>
+If gift vouchers or top ups have already been bought, switching the global rate on or off, or choosing a different tax band, asks you to confirm: *"Items that credit an account balance have already been purchased. By changing this value, you may misalign the tax rate shown on Számlázz documents between purchase and redemption transactions."* Use **View unspent account balances** to see how much balance is still to be spent, then click **I understand** to continue or **Cancel** to keep the current setting.
+</Warning>
+
+<Note>
+With the global rate disabled and **Exclude items without a tax band** enabled, a warning explains that gift vouchers and top ups without a tax band of their own won't appear on documents. Gift vouchers have no tax band of their own, so they are always excluded in that case. Account balance payments are still deducted, using the AAM rate.
+</Note>
 
 ## Customer Checkout Experience
 
@@ -121,7 +192,7 @@ When requesting an invoice, customers select which of their saved tax profiles t
 For orders set to **Immediately**, the system queues document creation after order completion. Documents are processed in the background:
 
 1. The invoice or receipt is created in Számlázz.hu with the order's line items and tax information
-2. **For invoices** — a payment confirmation is sent to Számlázz.hu recording the payment method used (bank card, cash, or SZÉP card)
+2. **For invoices** — a payment confirmation is sent to Számlázz.hu recording the payment method used (bank card, cash, or SZÉP card), with a separate entry for each method when more than one was used
 3. **For receipts** — an email is sent to the customer via Számlázz.hu using the configured email subject and content
 
 Each line item includes the correct tax rate mapped from the order's tax bands. Discounts are applied as separate negative line items on the document.
@@ -134,9 +205,13 @@ Receipts and invoices both show how the order was paid. The payment method on th
 
 This is separate from the invoice payment confirmation described above, which records the payment in Számlázz.hu as bank card, cash or SZÉP card.
 
-<Note>
-Each document shows a single payment method. If an order was paid using more than one payment method, only one of them appears on the document.
-</Note>
+#### Orders Paid With More Than One Method
+
+<Tip>Multiple payment methods on documents added in Release 49</Tip>
+
+If an order was paid using more than one payment method, the document lists each of them after the sales channel, separated by commas — for example **Ticket Shop - Card (online), SZÉP (Online)** when a customer [paid the fees by card and the rest by SZÉP card](/user-manual/payments/payment-processors#collecting-fees-separately). The invoice payment confirmation likewise records the amount paid by each method separately.
+
+[Account balance](#account-balance-payments) payments and refunds are never listed, because the balance spent is deducted as its own line. An order paid entirely from an account balance shows only the sales channel, such as **Ticket Shop**, and no payment confirmation amount is recorded for the balance.
 
 ### Processing Sequence
 
@@ -164,12 +239,10 @@ When an order with a Számlázz.hu document is refunded or cancelled, the system
 | **Full cancellation** (receipt) | A **reverse receipt** is issued, cancelling the original |
 
 <Note>
-Corrective invoices are only generated for invoices, not receipts. Partial refunds on orders with receipts do not trigger a corrective document.
+Corrective invoices are only generated for invoices, not receipts. Partial refunds on orders with receipts do not trigger a corrective document. Refunding only items that were [excluded from documents](#excluding-individual-sale-items) doesn't trigger any document, as those items were never on it.
 </Note>
 
 ### Resale Fees and Seller Contributions
-
-<Tip>New in Release 47</Tip>
 
 When a ticket is resold, the seller can contribute toward the [resale fees](/user-manual/resale/resale-fees) so the buyer pays less. Számlázz.hu documents reflect only the buyer's share of those fees:
 
@@ -178,8 +251,6 @@ When a ticket is resold, the seller can contribute toward the [resale fees](/use
 
 #### The Seller's Corrective Invoice
 
-<Tip>Separate seller fee lines added in Release 47</Tip>
-
 When a resold ticket's seller is paid out, a corrective invoice is issued against the seller's original invoice. If the seller contributed toward the resale fees, the contribution is shown rather than netted off the ticket:
 
 - The resold ticket is credited as a negative line for its full price — the payout plus the amount withheld for resale fees, up to the ticket's own price.
@@ -187,9 +258,19 @@ When a resold ticket's seller is paid out, a corrective invoice is issued agains
 
 The corrective invoice therefore totals the amount the seller actually received. If a payout is completed in more than one step, the fee lines only appear on the first corrective invoice, so the seller is never charged for them twice.
 
-### Third-Party Refund Protection Claims
+### Refunds to Account Balance
 
-<Tip>New in Release 47</Tip>
+<Tip>Account balance lines on corrective invoices added in Release 49</Tip>
+
+When refunded items go back to the customer's account balance rather than to a card or cash, the customer hasn't been given any money back. The corrective invoice credits the refunded items as usual, then adds a positive account balance line for the amount returned to the balance, so the corrective totals only the money actually returned.
+
+- **Balance-paid items** — If the items were paid for from an account balance, the balance deducted on the original invoice is added back.
+- **Items paid by card or cash** — If the items were paid for by other means and refunded to an account balance, the refund is restated as balance credit in the same way.
+- **Resale payouts** — When a resold ticket's seller is [paid out](#the-sellers-corrective-invoice) to their account balance, the amount credited to the balance is added back on the seller's corrective invoice in the same way.
+
+The added line uses the tax rate the original invoice deducted the balance at, even if the [global account balance tax rate](#choosing-the-tax-rate-for-account-balances) has changed since.
+
+### Third-Party Refund Protection Claims
 
 When a customer makes a [refund protection](/user-manual/refund-protection/protect-group) claim that is paid out by the third-party provider, the ticket is cancelled but no money is refunded by you — the provider reimburses the customer directly. For these claims, a corrective invoice is still issued so the tax record stays accurate:
 
@@ -197,7 +278,7 @@ When a customer makes a [refund protection](/user-manual/refund-protection/prote
 - A **Refund Protect Payment** line is added for the same amount, so the corrective invoice nets to zero.
 - The invoice comment notes: **"The invoice was corrected due to the use of the Refund Protect service."**
 
-Only items the claim cancels are corrected. Fees on the order are cancelled with the tickets by default; to keep them on the original invoice, turn off **Cancel fees on successful claim** in your [Protect Group settings](/user-manual/refund-protection/protect-group#configuration-options). <Tip>Fee cancellation setting added in Release 47</Tip>
+Only items the claim cancels are corrected. Fees on the order are cancelled with the tickets by default; to keep them on the original invoice, turn off **Cancel fees on successful claim** in your [Protect Group settings](/user-manual/refund-protection/protect-group#configuration-options).
 
 <Note>
 This corrective invoice is only generated for claims on **upcoming events**. Claims on events that have already ended do not produce a corrective invoice.

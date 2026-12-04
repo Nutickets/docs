@@ -1,0 +1,103 @@
+---
+title: "Customer Experience"
+description: "How customers join the loyalty programme, see the points an order will earn, track their tier and progress in their account, and opt out or rejoin."
+---
+
+## Overview
+
+<Tip>New in Release 49</Tip>
+
+Customers meet the loyalty programme in three places: when they're asked to join, in the basket and checkout where they see the points an order will earn, and in their account where they track their tier, benefits and progress. This page walks through each from the customer's side, using the text they see.
+
+Only signed-in customers with a full account can take part. Guest customers can't join the programme or earn points.
+
+## Joining the Programme
+
+How customers join depends on the **Enrolment mode** in [loyalty settings](/user-manual/loyalty/earning-points#choosing-how-customers-join).
+
+### Auto-Enrol
+
+Customers don't need to do anything. A signed-in customer who hasn't made a choice is enrolled when they open their account or go to checkout, or when they're first given points. They can [opt out](#opting-out-and-rejoining) at any time.
+
+### Opt-In
+
+A signed-in customer who hasn't made a choice is asked the first time they open their account overview or account details, or go to checkout. They're taken to a page headed **Collect loyalty points while you shop**, which explains: "Turn everyday purchases into rewards. Earn points when you shop, then use them to unlock exclusive perks and make your next purchase even more rewarding. You can opt out whenever you like."
+
+They choose one of two options and click **Continue**:
+
+| Option | Description shown |
+|--------|-------------------|
+| **Collect points when making a purchase** (marked **Recommended**) | Stay enrolled to earn points on qualifying purchases and unlock loyalty benefits. |
+| **Do not collect points when making a purchase** | Opt out, lose any awarded loyalty benefits, and stop earning points on future purchases. |
+
+Either choice is remembered, so the customer isn't asked again, and they carry on to the page they were going to.
+
+### Joining Later
+
+Customers who declined, or opted out, can join at any time:
+
+- From the basket or checkout, by clicking **Join the loyalty programme** under the points an order could earn
+- From the **Loyalty** page in their account
+- From their account settings — see [Opting Out and Rejoining](#opting-out-and-rejoining)
+
+The basket, checkout and **Loyalty** page ask for confirmation first, in a **Join the loyalty programme?** window: "By joining, you agree to collect loyalty points on qualifying purchases and receive the programme benefits. You can opt out at any time." Clicking **Join the loyalty programme** enrols them straight away. If it fails, they see "We couldn't add you to the loyalty programme. Please try again."
+
+## Seeing Points in the Basket and Checkout
+
+When an order would earn points, the order summary in the basket and on each checkout step shows how many. What the customer sees depends on whether they've joined:
+
+| What the customer sees | When |
+|------------------------|------|
+| **Points awarded** and the number of points | The customer has joined — or hasn't chosen yet and the programme enrols automatically. They'll receive these points when the order completes. |
+| **Points you could earn** — "It's not too late! Join the loyalty programme now to earn points for this order." with a **Join the loyalty programme** button | The customer is signed in but hasn't joined. Joining before completing the order means it earns the points. |
+| **Points you could earn** — "Sign in to your account, or create one, to claim these points. Guest checkouts do not earn points." | The customer isn't signed in. The message links to the sign-in page. |
+
+Nothing is shown if the order wouldn't earn any points — for example, if none of its items earn points, or it's in a currency without an earning rate — or if the customer is checking out as a guest.
+
+The number updates as the basket changes. It's an estimate of what the completed order will award; see [How Points Are Calculated](/user-manual/loyalty/earning-points#how-points-are-calculated).
+
+After the order completes, the order confirmation page and the order in the customer's account show a **Loyalty points** row with the points the order earned. If any are later refunded, the row shows a breakdown, such as **48 awarded, 24 refunded**.
+
+## Tracking Progress in the Account
+
+While loyalty is switched on, customers have a **Loyalty** item in their account menu.
+
+### Account Overview
+
+Customers who are in a tier see a loyalty card on their account overview, greeting them with their tier — **You're Gold, Sam** (or **You're Gold** if their name isn't known) — alongside **You've earned 26,410 points**, the tier's description, and a **View more info** link to the **Loyalty** page.
+
+### The Loyalty Page
+
+The **Loyalty** page brings everything together:
+
+- **Heading** — the tier greeting for customers in a tier, otherwise **Loyalty programme**.
+- **Tier benefits** — the description of the customer's tier. Customers without a tier see an introduction to the programme and, if they haven't joined, a **Join the loyalty programme** button. Customers who opted out but still have points see "Your points are still waiting for you. Rejoin the loyalty scheme to put your existing balance towards exclusive rewards and perks, and keep earning points on qualifying purchases. You can opt out again at any time."
+- **Points and progress** — **You've earned** and their points, **points until** the next tier (for example **3,590 points until Gold**), and a progress bar from their current tier to the next.
+- **Points expiry** — for customers in a tier, **Points reset on** and the date, or **Points do not expire** if your programme doesn't reset points.
+- **Next tier** — the next tier's name and the points it starts at. If the tier has a description, customers can click its name to see what they're working towards.
+- **History** — every points transaction: points awarded and refunded for orders (with links to the order), resets, and manual adjustments. Reasons entered by admins aren't shown.
+
+## Opting Out and Rejoining
+
+Customers can change their mind at any time from their account settings:
+
+1. Open **Account details** and click **Settings**.
+2. In the **Loyalty programme** section, choose **Collect points when making a purchase** to join, or **Do not collect points when making a purchase** to opt out.
+
+The choice saves immediately, with the message "Your loyalty programme preference has been saved".
+
+When a customer opts out:
+
+- They stop earning points on future orders.
+- They leave their tier and lose its benefits.
+- They keep their points balance, and points already earned are still taken back if an order is refunded.
+
+When they rejoin, they're placed back in the tier their points qualify for. Rejoining doesn't restart their [points reset period](/user-manual/loyalty/earning-points#resetting-points-after-a-period) — it continues from when they first joined.
+
+## Related Pages
+
+- [Customer Accounts](/user-manual/ticket-shop/customer-accounts) -- The customer account area
+- [Basket](/user-manual/ticket-shop/basket) -- How the basket works
+- [Checkout](/user-manual/ticket-shop/checkout) -- The checkout flow
+- [Earning Points](/user-manual/loyalty/earning-points) -- How points are earned
+- [Tiers and Benefits](/user-manual/loyalty/tiers-and-benefits) -- What tiers unlock

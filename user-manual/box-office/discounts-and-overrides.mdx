@@ -7,34 +7,48 @@ description: "Apply staff discounts, external voucher codes, and selectively byp
 
 Box office mode provides additional tools for managing pricing and checkout rules that are not available in the public shop. Staff can apply manual discounts, use external voucher codes, and — with the right permissions — bypass validation rules that would normally prevent a sale.
 
-## Staff Discounts
+## Applying a Discount
 
-Staff with the **Box office: Can apply custom discounts** permission can apply manual discounts to any box office order. These discounts are applied during checkout and distributed proportionately across all items in the basket.
+<Tip>Simplified discount and external voucher entry added in Release 49</Tip>
 
-The checkout displays a discount section with the help text: **"You can apply an arbitrary discount to this order as you are purchasing in box office mode. Entering a manual discount will remove any discount codes already applied and the amount will be distributed proportionately across any items in the basket."**
+Staff can apply a discount to a box office basket in three ways: by picking one of your [discount codes](/user-manual/basket-codes/discount-codes), by entering a custom discount, or by recording an external voucher. All three live in the same discount controls, which you'll find in two places:
 
-### Applying a Discount
+- In the basket side panel, click **Apply discount** (or **Edit discount** once a discount is on the basket). Close the controls with the **×** button.
+- In the order summary on the basket and checkout pages.
 
-1. During checkout, locate the **Box Office discount** section
-2. Enter either:
-   - A **fixed amount** (e.g. £5.00 off)
-   - A **percentage** (e.g. 10% off)
-3. The discount is applied to the basket total
+### Choosing a Discount Code
+
+If any discount codes are available to you in box office (see [Discount Code Visibility](#discount-code-visibility)), the controls open on a **Select discount code** list. Each code is shown with its ID and description — for example, **#42 - SUMMER10**. When there are more than five codes, type to search the list. Selecting a code applies it straight away.
+
+### Entering a Custom Discount
+
+Staff with the **Box office: Can apply custom discounts** permission can apply a manual discount to any box office order. The discount is distributed proportionately across all items in the basket.
+
+1. Click **Apply custom discount** below the discount code list. If there are no discount codes available to you, the custom discount fields are shown straight away.
+2. Use the toggle to choose a fixed amount (shown with your currency symbol, e.g. £5.00 off) or a percentage (e.g. 10% off).
+3. Type the value in **Enter amount**, then press Enter or click the arrow.
+
+To go back to the discount code list without applying anything, click **Back**.
 
 The system creates a dynamic discount code behind the scenes (visible in reporting as codes like `BOX-OFFICE-5%` or `BOX-OFFICE-5.50`) — staff don't need to remember or enter a code.
 
-### Discount Rules
+### Recording an External Voucher
 
-- Only one discount can be applied to a basket at a time
-- Applying a new discount replaces any existing discount
-- Entering an empty value removes the current discount
+Staff with the **Box office: Can apply external vouchers** permission can record an [external voucher](/user-manual/basket-codes/external-vouchers) the customer brings from elsewhere — for example, a promotional code from a partner — and apply its value as a discount.
+
+1. Open the custom discount fields as above. If you can also apply custom discounts, tick **This is an external voucher**. Staff who can only apply external vouchers see an **Add external voucher code** button instead, which opens the voucher fields directly.
+2. Enter the voucher's value as a fixed amount or percentage in **Enter amount**.
+3. Enter the **External voucher code**.
+4. If your company has external voucher categories, choose a **Category**.
+5. Press Enter or click the arrow to apply it.
+
+### The Active Discount
+
+Once a discount, custom discount, or external voucher is applied, the controls show it as the **Active discount**, with a **×** button to remove it.
+
+- Only one discount can be applied to a basket at a time — remove the active discount before applying a different one
+- If a discount was applied automatically, it's shown as the **Active discount** with the note **Automatically applied**. The **Apply custom discount** (or **Add external voucher code**) button stays available alongside it.
 - Staff discounts are not available on orders with deferred payment methods (payment links, invoices)
-
-## External Voucher Codes
-
-Staff with the **Box office: Can apply external vouchers** permission can apply external voucher codes during checkout. The checkout displays: **"You can apply an external voucher code as you are purchasing through box office. Entering an external voucher code will remove any discount codes already applied and the amount will be distributed proportionately across any items in the basket."**
-
-External voucher codes work the same way as staff discounts but are typically provided by the customer (e.g. a promotional code from a partner).
 
 ## Discount Code Visibility
 

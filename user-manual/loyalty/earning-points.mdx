@@ -1,0 +1,157 @@
+---
+title: "Earning Points"
+description: "Choose how customers join the loyalty programme, set earning rates per currency, control which sale items earn points, and optionally reset points after a period."
+---
+
+## Overview
+
+<Tip>New in Release 49</Tip>
+
+The rules for earning points are set in **Settings > Loyalty settings**. This page walks through each setting in the order it appears, then explains exactly how points are calculated when an order completes, what happens when an order is refunded or modified, and how points resets and grace periods work.
+
+You need permission to edit company settings to change loyalty settings. For an introduction to the programme as a whole, see [Loyalty Programme](/user-manual/loyalty/overview).
+
+## Choosing How Customers Join
+
+The **Enrolment mode** decides how customers join the programme. It applies to new and existing customers the next time they visit their account or checkout, or earn points through any sales point. Customers who have already enrolled or opted out are unaffected by a change of mode.
+
+| Mode | What happens |
+|------|--------------|
+| **Disabled** | The loyalty programme is switched off, and no benefits are provided to customers. |
+| **Auto-enrol** | Customers are enrolled automatically, but can opt out at any time. |
+| **Opt-in** | Customers are invited to join, but not enrolled until they consent. |
+
+### Auto-Enrol
+
+Signed-in customers who haven't made a choice are enrolled when they open their account or start checkout, or when they're given points — by an order, a manual adjustment, an import or the API. Until then, the basket and checkout already show them the points they'll be awarded, as if they had joined.
+
+### Opt-In
+
+Signed-in customers who haven't made a choice are asked to decide when they open their account or start checkout. They see a **Collect loyalty points while you shop** page with two options, and continue to where they were going once they choose. Customers who decline can join later from the basket, checkout or their account. See [Customer Experience](/user-manual/loyalty/customer-experience#joining-the-programme) for the full journey.
+
+<Note>
+Guest customers can't join the programme or earn points. Box office staff can't enrol a customer on their behalf, although in **Auto-enrol** mode a customer who hasn't made a choice is enrolled when a box office order earns them points. Customers can also be enrolled in bulk with the [Loyalty Member Import](/user-manual/data-imports/import-types#loyalty-member-import), or individually through the [API](/api-reference/loyalty/enrol-or-opt-out-a-customer).
+</Note>
+
+<Warning>
+Switching between **Disabled** and either other mode shows a warning: switching loyalty off removes everyone from their tiers, and switching it on adds them back. See [Switching Loyalty Off and On](/user-manual/loyalty/overview#switching-loyalty-off-and-on).
+</Warning>
+
+## Setting Earning Rates
+
+Under **Earning loyalty points**, set how much a customer must spend in each currency to earn 1 point. Your company's currencies are listed on the left — select one to configure it.
+
+1. Turn on **Enable GBP** (or the relevant currency code) to allow customers to earn points when they pay in that currency.
+2. Enter the **Spend needed to earn 1 point** — for example, `1.00` for 1 point per £1.
+3. Check the **Preview**, which shows the rate as you've entered it (for example **£1.00 = 1 point**).
+
+Customers only earn points on orders paid in a currency that's enabled here. An order in any other currency earns nothing, and no points are shown in its basket.
+
+<Note>
+The spend field starts at the smallest amount the currency allows (such as £0.01), which would award a point for every penny. Set your intended rate before saving.
+</Note>
+
+## Choosing Where Points Are Earned
+
+**Award points for box office purchases** controls whether enrolled customers earn points on orders processed through the box office, including the mobile box office. It's on by default. When it's off, box office orders and order modifications of them earn no points, and the box office basket doesn't show any. Orders placed through the API are treated the same way as box office orders.
+
+A box office order only earns points if a customer is assigned to it — see [Loyalty at the Box Office](/user-manual/loyalty/managing-members#loyalty-at-the-box-office).
+
+## Choosing Which Sale Items Earn Points
+
+Points are only earned on sale items that are set to earn them. Two settings control this:
+
+- **Sale items earn points by default** in loyalty settings applies to all sale items, unless overridden on an individual sale item. It's off by default, so no sale items earn points until you turn it on or enable items individually.
+- **This item earns loyalty points**, in the **Purchase settings** section of each sale item, overrides the default for that item.
+
+| Option | Effect |
+|--------|--------|
+| **Inherit** | Follows **Sale items earn points by default**. The current default is shown next to the option. |
+| **Enabled** | This item always earns points. |
+| **Disabled** | This item never earns points. |
+
+The setting is available on tickets, products, season tickets, bundles, charity donations, EPOS products, order fees, fulfilment fees, resale fees and refund protection fees.
+
+Some items never earn points, whatever their setting:
+
+- **Gift vouchers** and **account balance top-ups** — points are earned when the voucher or balance is spent instead.
+- **Guest list items**, which are paid for outside the platform.
+- Items the platform adds automatically, such as Montonio shipping and Protect Group refund protection fees.
+
+Charity donation amounts follow the setting on their donation.
+
+## How Points Are Calculated
+
+Points are awarded once, when an order completes:
+
+1. The total paid for the order's items that earn points is added up.
+2. The total is divided by the earning rate for the order's currency and **rounded down** to a whole number of points.
+3. The points are shared across the earning items in proportion to what was paid for each, so later refunds can take back the right amount.
+
+For example, with a rate of £1.00 = 1 point, an order with a £45.50 ticket and a £3.00 order fee — both set to earn — awards 48 points. If the order fee were set to **Disabled**, the order would award 45 points.
+
+An order earns no points when:
+
+- The customer has opted out, or — in **Opt-in** mode — hasn't joined yet. In **Auto-enrol** mode, customers who haven't made a choice do earn, and are enrolled as they do.
+- The customer checked out as a guest, or a box office order has no customer assigned.
+- The order was paid in a currency without an earning rate.
+- The order came from a [data import](/user-manual/data-imports/overview) — use the [Loyalty Member Import](/user-manual/data-imports/import-types#loyalty-member-import) to bring in existing balances instead.
+- The order was placed through the box office or API and **Award points for box office purchases** is off.
+
+Customers who aren't enrolled when an order completes don't earn its points later by joining.
+
+### When Orders Are Refunded
+
+Points follow money. When an order is refunded, the points for the refunded amount are taken back from the customer — a partial refund of half an item's price takes back half of that item's points. Points are taken back even if the customer has since opted out or loyalty has been switched off.
+
+Points that have already been cleared by a [points reset](#resetting-points-after-a-period) can't be taken back, so refunding an order from a previous period doesn't affect the customer's current balance.
+
+### When Orders Are Modified or Resold
+
+- When an order is [modified](/user-manual/order-management/order-modifications), the original order's points are taken back and the new order earns points on its own total — so the customer ends up with points for what they've paid overall, without being awarded twice.
+- When a customer [resells](/user-manual/resale/introduction) an item, they lose the points they earned for it.
+
+Every award and refund is recorded in the customer's points history, and orders show a breakdown of the points they've awarded and refunded — see [Order Points Breakdown](/user-manual/loyalty/managing-members#order-points-breakdown).
+
+## Resetting Points After a Period
+
+**Points reset period** sets how often each customer's points go back to zero, counted from when they joined. Leave it blank to never reset points.
+
+Each customer has their own period, which starts the first time they join. When it ends, their balance is reset to zero and the next period begins. Leaving the programme and rejoining doesn't restart a customer's period, and points held by customers who have opted out reset on the same schedule.
+
+To set or change the period:
+
+1. In **Settings > Loyalty settings**, click **Edit** next to **Points reset period** (the current value, or **Disabled**, is shown until you do).
+2. Enter a number and choose **Days**, **Weeks** or **Months**. A month counts as 30 days.
+3. Click **Submit**.
+
+<Warning>
+Changes move each customer's next reset. Shortening this can reset some customers' points straight away.
+</Warning>
+
+Customers in a tier see **Points reset on** and the date on their account's **Loyalty** page, and admins see **Points expire** with the time remaining on the customer's profile. A reset appears in the points history as **Loyalty points reset**, with the period it closed (for example **Points reset from 01/02/2026**).
+
+## Keeping Tiers After a Reset (Grace Period)
+
+Without a grace period, a points reset can drop a customer straight out of their tier. A **Grace period** lets customers keep their tier for a set time after their points reset, giving them time to earn their way back.
+
+When a customer's points reset:
+
+1. Their highest tier, based on the points they held just before the reset, is kept for them until the grace period ends.
+2. During the grace period, they keep that tier and its benefits whatever their points — and they can still move up to a higher tier by earning more.
+3. When the grace period ends, their tier depends on their points again. Their tiers are re-checked at the next daily customer group sync, or sooner if their points change.
+
+To set a grace period, click **Edit** next to **Grace period**, enter a number of **Days**, **Weeks** or **Months**, and click **Submit**. Leave it blank for no grace period.
+
+- The **Grace period** setting only appears once a **Points reset period** is set, and requires customer groups.
+- It can't be longer than the **Points reset period**, because each reset sets a new grace period.
+- Each reset sets the customer's grace period, so a change applies from their next reset.
+
+Admins can see when a customer's grace period ends on their [profile](/user-manual/loyalty/managing-members#viewing-a-customers-loyalty), and the API returns it as part of the customer's [loyalty details](/user-manual/loyalty/managing-members#managing-loyalty-through-the-api).
+
+## Related Pages
+
+- [Loyalty Programme](/user-manual/loyalty/overview) -- How the programme fits together
+- [Tiers and Benefits](/user-manual/loyalty/tiers-and-benefits) -- Creating tiers and rewarding customers
+- [Managing Loyalty Members](/user-manual/loyalty/managing-members) -- Adjusting points and viewing history
+- [Sale Items](/user-manual/sale-items/core-concepts) -- Configuring sale items, including purchase settings

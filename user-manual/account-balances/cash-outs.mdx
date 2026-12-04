@@ -80,8 +80,6 @@ Admin cash outs require the **cashout wallet transactions** permission. The cash
 
 ### When a Balance Can't Be Cashed Out
 
-<Tip>Cash-out explanations added in Release 47</Tip>
-
 Once you pick a cash-out type, the panel explains why if there's nothing that type can return:
 
 | Message | When it appears |
@@ -138,6 +136,19 @@ Each cash out creates transaction records in the customer's wallet history:
 - **Offline cash out** — for cash outs of offline top-up purchases
 
 The corresponding top-up order items are updated to reflect the refunded amounts, maintaining a full audit trail from purchase through to cash out.
+
+### How Cash Outs Appear on Top-Up Orders
+
+<Tip>Online cash outs shown as online refunds in Release 49</Tip>
+
+On each top-up order a cash out returns money from, the cash out is recorded as a refund, with the same transaction context as any other refund:
+
+| Cash-out type | Transaction context |
+|---------------|---------------------|
+| **Online** | **Full refund online** or **Partial refund online** |
+| **Offline** | **Full refund offline** or **Partial refund offline** |
+
+A cash out is a partial refund if it returns only part of the top-up order, or if the order had already been partly refunded. Because online cash outs are returned through the payment gateway, they're shown as online refunds in the order's transactions and in the **Transaction context(s)** column of [order reports](/user-manual/reporting/default-reports#order-reports).
 
 ## Related Pages
 

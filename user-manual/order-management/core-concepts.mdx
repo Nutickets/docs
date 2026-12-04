@@ -146,22 +146,41 @@ The top section displays key information about the order:
 - **Processed by** — The staff member who processed the order (for box office and admin orders)
 - **Internal notes** — Free-text notes visible only to staff, editable at any time
 
-If the order is a replacement (from an [order modification](/user-manual/order-management/order-modifications)), the summary shows a link to the original order it replaced.
+If the order is a replacement (from an [order modification](/user-manual/order-management/order-modifications)), the summary shows a link to the original order it replaced. Orders that have been modified, or are the result of a modification, also show a **Modification history** row — click **View history** to see every order in the chain and the revenue it brought in. See [Reviewing a Modified Order's History](/user-manual/order-management/order-modifications#reviewing-a-modified-orders-history).
 
 ### Order Items
 
 All purchased items are listed, grouped by event or product category. Each item shows its name, price, any fees, and its individual status (e.g. whether it has been refunded, transferred, or is awaiting approval). Seated items also show their seat, a **View in seating plan** link, and the **Seat selection mode** — whether the seat was picked by best available or by hand (see [Seeing How Each Seat Was Chosen](/user-manual/event-management/seated-events#seeing-how-each-seat-was-chosen)).
 
+Click an item's price to expand its **Price breakdown** — the same breakdown is shown on the order item's own page:
+
+- **Base price**, then the processing fee and platform fee the customer was charged, adding up to the item's **Total**, with any discount and tax it includes
+- **Refunded** — money returned for the item
+- **Carried forward to** — for an item replaced by an order modification, the value moved into the replacement order, linked to it
+- **Kept** — for a cancelled item, what it kept, with the reasons listed underneath (see below)
+
 ### Financial Breakdown
 
-A collapsible panel shows the order's financial summary:
+<Tip>Order and item pricing breakdowns added in Release 49</Tip>
 
-- **Subtotal** — Item prices before fees and tax
-- **Fees** — Processing fees, fulfilment fees, and other charges
-- **Discounts** — Any discount codes applied
-- **Tax** — Tax amount
-- **Total** — Final order total
-- **Refunded** — Amount refunded (if any)
+The **Total** card shows the order total. Click **Details** to expand a statement that reads in three parts.
+
+**What the order cost** — **Items** and **Fees** add up to the **Total**. Fees only include those the customer was charged; fees you absorbed aren't listed. Underneath, the total notes any amount **Discounted**, the **Tax included** and **Total ex. tax**, and any **Total due in future** for deferred payments.
+
+**Where the money went** — payments by payment method, and refunds by payment method shown as deductions. For [order modifications](/user-manual/order-management/order-modifications), this also shows the value **Carried forward from** the order this one replaced, any balance **Credited to account balance** when the replacement cost less, and on a replaced order, the value **Carried forward to** its replacement. Each linked order reference opens that order, when you have access to it. Anything still unpaid shows as **Awaiting payment**.
+
+**What cancelled items kept** — when cancelled items held on to some of their value, **Kept from cancelled items** shows the total, broken down by reason:
+
+| Reason | What it means |
+|---|---|
+| **Fees forfeited on modification** | Fees kept when the order was replaced by a modification under the **Forfeit fees** setting, including refund protection fees |
+| **Unused balance not refunded** | Value the customer agreed to lose when their modification cost less than this order |
+| **Cancellation fee** | A [cancellation fee](/user-manual/order-management/refunds-and-cancellations#cancellation-fees) withheld from a refund |
+| **Fees not refunded** | Fees left out of a refund |
+| **Sold to another customer** | Tickets resold to another customer through [resale](/user-manual/resale/introduction) — the seller is paid from the buyer's payment, so the item isn't refunded |
+| **Not refunded** | Anything else left behind, such as items cancelled without a refund |
+
+What an order keeps is counted the same way as **Total retained cancellation revenue** in the [sales reports](/user-manual/reporting/default-reports#sales-reports), so the order page and the reports agree. Complimentary orders, rebooked items, and items with a deferred payment that hadn't been paid yet keep nothing.
 
 ### Quick Actions
 

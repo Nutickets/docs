@@ -7,7 +7,7 @@ description: "How to edit paid orders after checkout in Shop and Box Office."
 
 Order modification lets customers and staff edit already-paid orders without cancelling them first. A replacement basket is created from the original order, the original is locked while changes are in progress, and is only cancelled when the modified order is successfully checked out. If the modification is abandoned or times out, the original order is restored unchanged.
 
-You can enable order modification separately for **Box Office** staff and **Shop** customers, each with independent cutoff periods and settings.
+You can enable order modification separately for **Box Office** staff and **Shop** customers, each with independent cutoff periods and settings. Your company settings act as defaults, and individual schedules and events can override them — for example, to allow changes right up to the start of one event while keeping a longer cutoff everywhere else.
 
 ## Use Cases
 
@@ -27,9 +27,21 @@ You can enable order modification separately for **Box Office** staff and **Shop
   You want to allow post-purchase edits, but only up to a defined number of days before the event. Set a **Cutoff period** so last-minute operational changes are restricted while still giving customers flexibility earlier in the sales cycle.
 </Accordion>
 
+<Accordion title="Moving customers off a cancelled date">
+  A storm forces you to cancel one date of a run. Turn on **Ignore cutoff for cancelled events or timeslots** so customers holding tickets for that date can modify their order to another date themselves, even though the date has already passed its cutoff. Everything else keeps following the normal cutoff.
+</Accordion>
+
+<Accordion title="Handling changes at the door">
+  A customer arrives at the venue after the show has started and wants to swap their unused tickets for a later performance. With **Ignore cutoff once an event has started** turned on for box office, staff can still open the order in box office and make the change.
+</Accordion>
+
 ## Configure Order Modification
 
-Go to **Settings** > **Order modification**.
+Order modification rules are set at three levels. Your company settings are the defaults, a schedule can override them for all of its events, and an individual event can override them again. Each event in an order uses its own resolved rules.
+
+### Company Defaults
+
+Go to **Settings** > **Order modification**. A banner explains: *"These are company defaults. Individual events and schedules can override them."*
 
 The settings page is split into **Box Office** and **Shop** sections, each with independent controls:
 
@@ -37,13 +49,57 @@ The settings page is split into **Box Office** and **Shop** sections, each with 
 |---|---|
 | **Enable order modification in box office** | Allows staff to modify eligible completed orders from admin order pages. |
 | **Enable order modification in shop** | Allows signed-in customers to modify eligible orders from My Account. |
-| **Cutoff period** | Minimum number of days before event start when modification is still allowed. Set separately for Box Office and Shop. |
+| **Cutoff period** | Minimum number of days before an event starts that its orders can still be modified. Set separately for Box Office and Shop, in days or weeks (up to 255 days). Leave it blank or enter 0 for **No minimum**. See [How the Cutoff Works](#how-the-cutoff-works). |
+| **Ignore cutoff for cancelled events or timeslots** | Set separately for Box Office and Shop. When enabled, orders for a cancelled event or a cancelled timeslot can be modified at any time, even after they've started. When disabled, they follow the cutoff like any other event. |
+| **Ignore cutoff once an event has started** | Box Office only. When enabled, staff can modify an event's orders once its earliest booked time has passed, even if it isn't cancelled. When disabled, a started event is always past its cutoff. Events yet to start still follow the cutoff either way. |
+
+The cutoff and exception settings only appear for a channel once it's enabled.
+
+Below these, a third section notes *"These options apply wherever order modification is enabled (company, schedule or event)."* These options can only be set at company level:
+
+| Setting | What it controls |
+|---|---|
 | **Forfeit fees** | If enabled, fees paid on the original order are not carried forward into available balance for the replacement order. If disabled, only refund protection fees are deducted from the balance. |
 | **Reduced value orders** | If disabled, checkout is blocked when the modified total is lower than the original paid total. |
-| **Allow refund to account balance** | If enabled, unused value on lower-value modifications is returned to the customer's account balance. If disabled, the difference is forfeited and the customer must explicitly confirm this at checkout. |
+| **Allow refund to account balance** | Shown when **Reduced value orders** is enabled. If enabled, unused value on lower-value modifications is returned to the customer's account balance. If disabled, the difference is forfeited and the customer must explicitly confirm this at checkout. |
+
+### Overriding the Rules for a Schedule or Event
+
+<Tip>Event and schedule overrides added in Release 49</Tip>
+
+Override the company defaults when some events need different rules — for example, a festival that allows changes up to the day before, or a sold-out show where you don't want any changes at all.
+
+- **For a schedule** — on the schedule dashboard, click **Schedule settings** and open the **Order modification** tab. *"Override the company order modification rules for this schedule. Individual events can override these again."* The overrides apply to every event in the schedule that doesn't override them itself.
+- **For an event** — on the event dashboard, click **Event details** to start editing, then edit the **Order modification** section. An event in a schedule inherits from the schedule; any other event inherits from the company.
+
+Each setting offers three choices: **Inherit from schedule** (or **Inherit from company**), **Enabled**, or **Disabled**. The inherit option shows the value currently being inherited, so you can see what you'd get without overriding. For the **Cutoff period**, leave the field blank to inherit — the hint underneath reads, for example, *"Leave blank to inherit (3 days). Enter 0 for no minimum."*
+
+**Forfeit fees**, **Reduced value orders**, and **Allow refund to account balance** can't be overridden; the company settings always apply.
+
+Outside of editing, the event dashboard's **Order modification** section shows a **Box office** and a **Shop** badge — green when modification is enabled for that channel, grey when not. Under each badge, **Inherited** or **Overridden** tells you whether the event sets any of that channel's rules itself, followed by the cutoff that applies, such as **Cutoff period: 7 days** or **Cutoff period: No minimum**.
 
 <Note>
-Cutoff values are stored in days. In the UI you can enter days or weeks. If any item in the order belongs to an event that breaches the cutoff, modification is blocked for the entire order.
+An event's overrides only apply to that event — they aren't copied to the other events in its schedule. [Copying an event](/user-manual/event-management/copying-events) does copy its overrides to the new event.
+</Note>
+
+## How the Cutoff Works
+
+<Tip>Cutoff exceptions for cancelled and started events added in Release 49</Tip>
+
+The cutoff is checked separately for each event in the order, using that event's resolved rules. If any event is past its cutoff, the whole order can't be modified.
+
+An event's cutoff is measured from its **earliest booked time** in the order — the start of the earliest timeslot booked for it, or the event's start date for tickets without a timeslot. Only tickets, season tickets, and guest list items count — add-ons and products don't affect the cutoff. For example, with a 2-day cutoff, an order for a 10:00 timeslot on Saturday can be modified until 10:00 on Thursday.
+
+The exception settings let some orders through even when the cutoff has passed:
+
+| Situation | Box Office | Shop |
+|---|---|---|
+| The event is cancelled | Modifiable at any time when **Ignore cutoff for cancelled events or timeslots** is enabled | Modifiable at any time when **Ignore cutoff for cancelled events or timeslots** is enabled |
+| A booked timeslot is cancelled | When **Ignore cutoff for cancelled events or timeslots** is enabled, that timeslot is ignored when measuring the cutoff. If only cancelled timeslots are left for the event, the event no longer blocks modification — even if the order also has tickets without a timeslot. | Same as Box Office, using the Shop setting |
+| The event's earliest booked time has passed | Modifiable when **Ignore cutoff once an event has started** is enabled | Not modifiable |
+
+<Note>
+Scanned tickets always block modification, whatever the cutoff settings — see [Eligibility Rules](#eligibility-rules). After-start modification is for tickets that haven't been used yet.
 </Note>
 
 ## Starting a Modification
@@ -73,6 +129,8 @@ Cutoff values are stored in days. In the UI you can enter days or weeks. If any 
     2. Use the **Modify order** quick action.
     3. You are redirected into Box Office with the replacement basket loaded.
 
+    The **Modify order** quick action appears when box office modification is enabled for at least one of the order's events. If the order is not eligible, it is disabled and shows the reason.
+
     <Note>
     You cannot change the customer during a box office order modification.
     </Note>
@@ -87,10 +145,12 @@ An order can only be modified if all of the following checks pass. If any check 
 |---|---|
 | Active basket already exists | "This order cannot be modified whilst you have an active basket." |
 | Order is not completed, or is already frozen or cancelled/refunded | "This order is not currently in a valid state to be modified." |
-| Event cutoff breached (any item's event starts within the cutoff period) | "One or more items within this order are unable to be modified within X days of the event starting." |
+| Order modification is disabled for one of the order's events | "Orders containing [event] are unable to be modified." |
+| An event is past its cutoff (see [How the Cutoff Works](#how-the-cutoff-works)) | "[event] is unable to be modified within X days of its start time." |
+| One or more items are listed for resale | "This order cannot be modified as one or more items are listed for resale." |
 | Order has outstanding payment | "This order cannot be modified as it has an outstanding payment." |
 | Order contains discounted items | "This order cannot be modified as it contains discounted items." |
-| Order contains an access code | "This order cannot be modified as it contains an access code." |
+| Order was paid in a currency your company no longer offers | "This order cannot be modified as it was paid in a currency that is no longer available." |
 | Order contains wallet top-ups | "This order cannot be modified as it contains account balance topups." |
 | Order contains gift vouchers | "This order cannot be modified as it contains a gift voucher." |
 | Order contains resale items | "This order cannot be modified as it contains resale items." |
@@ -100,6 +160,10 @@ An order can only be modified if all of the following checks pass. If any check 
 | Order contains items paired to NFC tags | "This order cannot be modified as it contains one or more items that have already been paired to NFC tags." |
 | Order contains fulfilled items (non-eTicket) | "This order cannot be modified as it contains one or more items that have already been fulfilled." |
 | Order contains cancelled items | "This order cannot be modified as it contains one or more cancelled items." |
+
+Scanned items are checked first, so an order with scanned tickets always shows that reason rather than a cutoff or settings reason.
+
+Orders bought with an access code can be modified — see [Orders That Used an Access Code](#orders-that-used-an-access-code).
 
 ## While a Modification is in Progress
 
@@ -113,6 +177,28 @@ The basket displays:
 
 The checkout button changes to **Finish modifying order**, and a **Cancel modifying order** button is available to abandon the modification at any time.
 
+### Orders That Used an Access Code
+
+<Tip>Modifying orders that used an access code added in Release 49</Tip>
+
+When the original order was bought with an [access code](/user-manual/basket-codes/access-codes), the modification basket carries the code's permissions across:
+
+- **Tickets kept from the original order stay valid**, even if the code has since expired, been disabled, or used up its limits. Kept tickets aren't checked against the code again.
+- **More restricted tickets can be added while the original code is still active** — not disabled, deleted, or outside its validity period. Tickets kept from the original order count towards the code's per-order limit, so only the remaining allowance can be added. Uses taken by new tickets are held for the code while the basket is open.
+- **Once the original code is no longer active**, its restricted tickets can't be added unless another active code that unlocks them is applied to the basket. Tickets kept from the original order stay linked to the original code.
+- **Restricted tickets can always be removed**, whatever state the code is in.
+
+### Items for Cancelled Events or Timeslots
+
+<Tip>Modifying orders for cancelled and past events added in Release 49</Tip>
+
+When an order includes tickets for a cancelled event or a cancelled timeslot, those lines behave differently in the modification basket:
+
+- **No new tickets can be added for them.** The quantity can be lowered, and raised back up to the original quantity, but not beyond it. Adding tickets for a cancelled timeslot from elsewhere fails with *"The [item type] '[name]' belongs to a timeslot that has been cancelled."*
+- **Tickets for a cancelled timeslot are locked** unless **Ignore cutoff for cancelled events or timeslots** is enabled for the channel — staff in box office use the Box Office setting, customers in the shop use the Shop setting. Locked lines stay in the order unchanged.
+
+This lets customers move off a cancelled date onto another one without being able to buy more of the cancelled date.
+
 ### Checkout Blockers
 
 Checkout is blocked if:
@@ -124,7 +210,7 @@ Checkout is blocked if:
 
 The replacement order carries a **Balance from previous order** amount calculated from the original order total:
 - If **Forfeit fees** is disabled: the balance equals the original total minus refund protection fees only
-- If **Forfeit fees** is enabled: the balance equals the original total minus all fees (processing fees, reseller fees, sale item fees, and refund protection fees)
+- If **Forfeit fees** is enabled: the balance equals the original total minus all fees (processing fees, platform fees, sale item fees, and refund protection fees)
 
 The basket summary shows the balance breakdown:
 
@@ -162,23 +248,61 @@ Once a modification is complete, the replacement order is the active order and c
 
 ### How the Balance from Previous Order is Treated
 
+<Tip>Online refunds of the carried-forward balance added in Release 49</Tip>
+
 The replacement order's payment history includes a **Previous order balance carried forward** transaction alongside any additional payment the customer made (e.g. a card payment for an uplift). When you refund the replacement order, these two components are handled separately:
 
 | Refund method | Additional payment (e.g. card uplift) | Previous order balance carried forward |
 |---|---|---|
-| **Online** | Refunded automatically to the original payment method | Recorded as an offline refund — the balance is not returned automatically and must be handled manually |
+| **Online** | Refunded automatically to the original payment method | Refunded automatically to the online payment that originally paid for it — see below. Any part that can't be traced back to an online payment is recorded as an offline refund for you to return manually. |
 | **Offline** | Recorded in the system; you handle the return manually | Recorded in the system; you handle the return manually |
 | **Account balance** | Credited to the customer's account balance | Credited to the customer's account balance |
 
-If the replacement order was paid entirely from the previous order balance (no additional payment was needed), an online refund is not available — use an **account balance** refund to credit the customer's wallet, or an **offline** refund if you intend to return the money manually.
+For an online refund, the carried-forward balance is traced back to the card or other online payments made on the original order — or, if the order has been modified more than once, on any earlier order in the chain. The refund goes back through the payment gateway to those payments, split in proportion to how much each still has left to refund. In the refund breakdown, these lines show the original payment method, labelled **Original payment before order modification**.
+
+If the replacement order was paid entirely from the previous order balance, an online refund is still available as long as that balance traces back to an online payment. If it doesn't — for example, the original order was paid in cash — use an **account balance** refund to credit the customer's wallet, or an **offline** refund if you intend to return the money manually.
+
+Replacement orders can also be refunded through [bulk refunds](/user-manual/order-management/refunds-and-cancellations#bulk-refunds), where online refunds are routed back to the original payments in the same way.
 
 <Note>
 For replacement orders paid with a combination of previous order balance and an additional payment, the refund amount is distributed proportionately across both payment components — the same way [split payment](/user-manual/payments/split-payments) refunds are allocated.
 </Note>
 
+<Note>
+When you open a refund from **Refund order** on the box office success page, **Refund online** is disabled for a modified order that was paid with more than one payment — such as the carried-forward balance plus a card uplift. Open the order in admin and refund it from there instead.
+</Note>
+
 ### While a Modification is in Progress
 
 Refunds are blocked on the original order while it is frozen (under modification). If you need to refund before the modification completes, the customer or staff member must first cancel the modification — click **Cancel modifying order** in the basket — which unfreezes the original order and makes it eligible for refund again.
+
+## Reviewing a Modified Order's History
+
+<Tip>Modification history added in Release 49</Tip>
+
+When an order has been modified, or is itself the result of a modification, its order summary in admin shows a **Modification history** row. Click **View history** to open a panel that follows the purchase across every order in the chain, so you can see what the customer bought at each step and how much revenue the purchase brought in overall.
+
+The top of the panel shows the **Total revenue** collected across the chain (for example, *"Collected across 3 orders"*), broken down so the lines add up to it:
+
+| Line | What it shows |
+|---|---|
+| **Final order total** | The total of the latest order in the chain, with its reference |
+| **Fees forfeited on modification** | Fees kept from earlier orders under the **Forfeit fees** setting |
+| **Unused balance not refunded** | Value the customer agreed to lose when a modification cost less than the order it replaced |
+| **Refunded** | Money refunded across the chain, shown as a deduction |
+| **Complimentary** | Value settled with complimentary payments, shown as a deduction |
+| **Awaiting payment** | Any amount still unpaid, shown as a deduction |
+
+Lines with nothing to show are left out.
+
+Below that, a timeline lists each order in turn — **Original order**, then **Modification 1**, **Modification 2**, and so on — with its completion date, reference, and status. The order you're viewing is marked **Viewing**; the others link to their own order pages. Each entry shows:
+
+- For modifications, what was **Carried forward from** the previous order, plus any **Fees forfeited on modification** and **Unused balance not refunded** at that step
+- The items in the order, with their quantities, the event they belong to, and the date or timeslot booked
+- The **Order total**, followed by the **Previous order balance carried forward**, payments and refunds by payment method, anything **Credited to account balance**, and anything **Awaiting payment**
+- The **Revenue** that order added — shown in green when positive and red when negative — and the **Running total** so far
+
+Only modifications that completed are included; a modification that was abandoned or timed out doesn't appear.
 
 ## Modified Orders in Reports
 

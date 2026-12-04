@@ -54,8 +54,6 @@ Content blocks are modular sections that make up the body of your event page. Yo
 
 ### Editing the Event Description
 
-<Tip>Description editing added in Release 47</Tip>
-
 The **Description** block shows the event's own description, so its text is edited on the event rather than in the block. You can do this without leaving the page: click **Edit events info**, shown above the event information in the page preview and on the **Description** block while you're editing it. The **Edit events info** panel covers the event's core details:
 
 | Field | What it changes |
@@ -138,6 +136,12 @@ Separate options are available for date, time, and [timeslot](/user-manual/event
 
 Add a custom subheading that appears below the event title in the header. Maximum 140 characters, supports multiple locales.
 
+#### Managing the Subheading Through the API
+
+<Tip>Subheading in the API added in Release 49</Tip>
+
+The subheading can also be managed through the API. [Retrieve Event](/api-reference/events/retrieve-event) and [Retrieve Events](/api-reference/events/retrieve-events) return it, and [Create Event](/api-reference/events/create-event) and [Update Event](/api-reference/events/update-event) set it — as a single value, or as translations keyed by locale. When updating, the subheading can be copied to other events at the same time with the mass update option.
+
 ### Pricing Display
 
 Control how pricing information appears on the event page:
@@ -163,6 +167,8 @@ Customise the text displayed on purchase buttons based on availability status. E
 | **Off Sale**    | Sales have ended or are paused   |
 | **Before Sale** | Sales haven't started yet        |
 | **Presale**     | During a presale period          |
+| **Presale — sign-in required** | During a presale [restricted to customer groups](/user-manual/event-management/sales-periods#restricting-a-presale-to-customer-groups), shown to customers who aren't signed in |
+| **Presale — customer not eligible** | During a presale restricted to customer groups, shown to signed-in customers who aren't in any of those groups |
 
 For each state, you can:
 

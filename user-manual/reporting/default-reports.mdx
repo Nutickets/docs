@@ -46,11 +46,11 @@ Sales reports provide financial and volume data for items sold across events and
 | **Payment method analysis** | View sales figures by payment method |
 | **Purchase price sales report** | View the number of sales by purchase price |
 | **Refund protect sales** | View sales figures for refund protection fees |
-| **Dynamic pricing uplift** | Per-event dynamic pricing revenue uplift <Tip>New in Release 47</Tip> |
+| **Dynamic pricing uplift** | Per-event dynamic pricing revenue uplift |
 
 All sales reports share the same underlying engine. The difference between them is which grouping and item type filter is applied by default.
 
-<Tip>**Dynamic pricing uplift** added in Release 47. This preset is only available when [dynamic pricing](/user-manual/integrations/dynamic-pricing) is enabled for your account. It groups by event and defaults to the dynamic pricing revenue columns, pre-filtered to dynamically priced items.</Tip>
+<Note>The **Dynamic pricing uplift** preset is only available when [dynamic pricing](/user-manual/integrations/dynamic-pricing) is enabled for your account. It groups by event and defaults to the dynamic pricing revenue columns, pre-filtered to dynamically priced items.</Note>
 
 ### Fields
 
@@ -86,7 +86,7 @@ All sales reports share the same underlying engine. The difference between them 
 | **Existing customer (%)** | Percentage of purchasers who have bought before |
 | **Total gift vouchers unclaimed** | Gift vouchers issued but not yet redeemed |
 | **Total gift vouchers claimed** | Gift vouchers that have been redeemed |
-| **Total orders (before adjustments)** | Distinct orders in the row, before cancellations and refunds <Tip>Added in Release 47</Tip> |
+| **Total orders (before adjustments)** | Distinct orders in the row, before cancellations and refunds |
 | **Total orders (after adjustments)** | Distinct orders in the row, after cancellations and refunds — an order drops out once all of its items in the row are cancelled or refunded |
 | **Modified orders** | Orders later replaced by an [order modification](/user-manual/order-management/order-modifications), dated by the original order — see [Modified and Resold Orders](#modified-and-resold-orders) <Tip>Added in Patch R48F</Tip> |
 | **Primary items sold (inc. resold)** | Items sold on the primary market that are still valid, including those cancelled only because they were [resold](/user-manual/resale/introduction). Resale purchases themselves are not counted. <Tip>Added in Patch R48G</Tip> |
@@ -133,7 +133,7 @@ These fields appear once per active currency. For example, if you sell in GBP an
 | **Total kept from modified orders** | Value kept from orders replaced by an order modification: refund protection fees, forfeited fees, and any remainder that wasn't refunded. Dated by the original order, and already included in gross, net, and retained cancellation revenue. <Tip>Added in Patch R48F</Tip> |
 | **Total carried forward from modified orders** | Value of modified orders carried into the new order, or credited to the customer's account balance where the new order cost less. Dated by the original order, and not included in gross. <Tip>Added in Patch R48F</Tip> |
 | **Primary face value (inc. resold)** | The base price paid, after discounts, for the items counted in **Primary items sold (inc. resold)**. Complimentary items add nothing. <Tip>Added in Patch R48G</Tip> |
-| **Total base before dynamic pricing** | What the base total would have been without dynamic pricing <Tip>New in Release 47</Tip> |
+| **Total base before dynamic pricing** | What the base total would have been without dynamic pricing |
 | **Total gross before dynamic pricing** | What the gross total would have been without dynamic pricing |
 | **Total base after dynamic pricing** | What the base total came to with dynamic pricing |
 | **Total gross after dynamic pricing** | What the gross total came to with dynamic pricing |
@@ -210,7 +210,7 @@ These fields appear based on which grouping is selected. When grouped by event, 
 | **Price band** | One row per seating plan price band |
 | **Sales channel** | Secondary grouping — breaks down by sales channel |
 | **Card network** | Secondary grouping — breaks down by card network |
-| **Pricing type** | Splits each row into **Static** and **Dynamic**, so you can contrast sales by pricing method <Tip>New in Release 47</Tip> |
+| **Pricing type** | Splits each row into **Static** and **Dynamic**, so you can contrast sales by pricing method |
 | **Company** | One row per company |
 | **Reseller** | One row per reseller (at reseller level) |
 
@@ -224,7 +224,7 @@ The **Pricing type** grouping is only available when [dynamic pricing](/user-man
 
 Events, event schedules, venues, companies, item types, sale items, payment methods, payment gateways, card networks, sales channels, currencies, visibility groups, event status, admin users. Date filters for order completion and event start dates. Toggle filters for box office items, addons, timeslot/sale item group/price band presence.
 
-When [dynamic pricing](/user-manual/integrations/dynamic-pricing) is enabled for your account, a **Pricing type** filter is also available. <Tip>New in Release 47</Tip> Set it to **Static** or **Dynamic** to limit the report to items sold at a static price or items that were dynamically priced. Combine it with the **Pricing type** grouping to break the same report down by both methods at once.
+When [dynamic pricing](/user-manual/integrations/dynamic-pricing) is enabled for your account, a **Pricing type** filter is also available. Set it to **Static** or **Dynamic** to limit the report to items sold at a static price or items that were dynamically priced. Combine it with the **Pricing type** grouping to break the same report down by both methods at once.
 
 ### Modified and Resold Orders
 
@@ -405,7 +405,7 @@ Attendance reports provide per-item data covering the full lifecycle from purcha
 | **Seating Plan Price Band** / **Price Band ID** | Price band |
 | **Seating Plan Stand** / **Gate** / **Table** / **Stairs** | Structural elements |
 | **Seating Plan Hold** / **Seating Plan Hold (at PoS)** | Hold information |
-| **Seat selection mode** | How the seat was chosen: **Best available** (assigned by [best available seating](/user-manual/event-management/seated-events#best-available-seats)) or **Manual** (picked on the seating plan). Shows **Unknown** for a seated item with no recorded method — for example, one sold before the method was tracked — and **N/A** for items without a seat. Included by default in the **Ticket attendance report** and **Season ticket attendance report**. <Tip>Added in Release 47</Tip> |
+| **Seat selection mode** | How the seat was chosen: **Best available** (assigned by [best available seating](/user-manual/event-management/seated-events#best-available-seats)) or **Manual** (picked on the seating plan). Shows **Unknown** for a seated item with no recorded method — for example, one sold before the method was tracked — and **N/A** for items without a seat. Included by default in the **Ticket attendance report** and **Season ticket attendance report**. |
 | **Space Display As** | How the space is labelled |
 | **Space Is Accessible** | Whether the space is marked accessible |
 
@@ -432,7 +432,7 @@ Attendance reports provide per-item data covering the full lifecycle from purcha
 | **Transaction ID(s)** / **Transaction total(s)** | Transaction identifiers and amounts |
 | **Transaction status(es)** / **Transaction context(s)** | Transaction states |
 | **Transaction payment method(s)** / **Transaction payment gateway(s)** | Payment details |
-| **Gateway payment method(s)** / **Gateway payment provider(s)** | Method and provider as reported by the gateway (e.g. `paylater` / `atome`) <Tip>New in Release 47</Tip> |
+| **Gateway payment method(s)** / **Gateway payment provider(s)** | Method and provider as reported by the gateway (e.g. `paylater` / `atome`) |
 | **Transaction card network(s)** / **Cheque number(s)** / **Money order number(s)** | Payment instrument details |
 | **Transaction total(s) gross** | Transaction total minus external fees |
 | **Transaction total external fees** | Gateway-charged fees (not all gateways) |
@@ -462,6 +462,7 @@ Attendance reports provide per-item data covering the full lifecycle from purcha
 | **Marketing preferences last updated at** | When marketing preferences were last changed |
 | **Data capture response fields** | Dynamic — one column per configured data capture question |
 | **Internal question fields** | Dynamic — one column per configured internal event question |
+| **Szamlazz opt out** | Whether the item was left off Számlázz documents — see [Excluding Items From Documents](/user-manual/integrations/szamlazz#excluding-items-from-documents). Only available when Számlázz is enabled for your account, which also adds a matching filter. <Tip>Added in Release 49</Tip> |
 
 <Note>
 Fundraising information appears against the main purchaser only, not against each individual item.
@@ -584,7 +585,7 @@ This allows you to see the financial breakdown per item type within each order.
 | **Transaction payment method(s)** | Cash, card, invoice, etc. |
 | **Transaction payment gateway(s)** | Gateway provider |
 | **Card network(s)** | Visa, Mastercard, etc. |
-| **Gateway payment method(s)** | The payment method as reported by the gateway (e.g. `card`, `wallet`, `paylater`, `netbanking`) <Tip>New in Release 47</Tip> |
+| **Gateway payment method(s)** | The payment method as reported by the gateway (e.g. `card`, `wallet`, `paylater`, `netbanking`) |
 | **Gateway payment provider(s)** | The provider behind that method as reported by the gateway (e.g. a wallet name, a bank, or a buy-now-pay-later provider such as `atome`) |
 | **Cheque number(s)** / **Money order number(s)** | Reference numbers |
 | **Gateway reference** | Reference for reconciliation with the gateway |
@@ -597,7 +598,7 @@ This allows you to see the financial breakdown per item type within each order.
 </Accordion>
 
 <Note>
-**Gateway payment method(s)** and **Gateway payment provider(s)** are populated for gateways that report this detail back to the platform. <Tip>New in Release 47</Tip> For Curlec payments this captures the underlying method and provider — for example `paylater` with `atome`, or `wallet`, `netbanking`, and `card` payments — so buy-now-pay-later and wallet transactions can be reconciled against the gateway without matching orders by hand. Curlec card payments also resolve the **Card network** where the gateway returns it.
+**Gateway payment method(s)** and **Gateway payment provider(s)** are populated for gateways that report this detail back to the platform. For Curlec payments this captures the underlying method and provider — for example `paylater` with `atome`, or `wallet`, `netbanking`, and `card` payments — so buy-now-pay-later and wallet transactions can be reconciled against the gateway without matching orders by hand. Curlec card payments also resolve the **Card network** where the gateway returns it.
 </Note>
 
 The order report also includes purchaser detail fields, event fields, and data capture response fields as described in the Attendance Reports section above.
@@ -1014,6 +1015,41 @@ Account balance reports cover wallet/account balance activity — top-ups, purch
 
 ---
 
+## Loyalty Reports
+
+<Tip>New in Release 49</Tip>
+
+Loyalty reports cover [loyalty programme](/user-manual/loyalty/overview) points activity. The category appears once loyalty is available for your company and has been switched on at least once.
+
+### Available Reports
+
+| Report | Description |
+|--------|-------------|
+| **Loyalty transactions** | View all loyalty points transactions — points earned, refunded, adjusted and reset |
+
+The report is built on the same engine as the [account balance reports](#account-balance-reports), filtered to loyalty points, so it shares their fields, groupings and filters. It opens grouped by **Transaction**, with one row per points transaction.
+
+### Default Fields
+
+| Field | Description |
+|-------|-------------|
+| **Item holder name** / **Item holder email** | The customer whose points changed |
+| **Transaction type** | **Loyalty points awarded**, **Loyalty points refund**, **Loyalty points reset** or **Manual adjustment** |
+| **Transaction amount** | Points added (positive) or removed (negative) |
+| **Balance brought forward** | Points balance before the transaction |
+| **Balance carried forward** | Points balance after the transaction |
+| **Reason** | The reason entered for manual adjustments, including imports (**Loyalty import**) and customer merges |
+| **Created At** | When the transaction happened |
+
+### Key Filters
+
+| Filter | Description |
+|--------|-------------|
+| **Transaction Type** | Limit the report to awards, refunds, resets or manual adjustments |
+| **Customer Groups** | Limit the report to customers in a group — select a [tier](/user-manual/loyalty/tiers-and-benefits) to see its members' activity |
+
+---
+
 ## EPOS Reports
 
 EPOS reports cover point-of-sale activity from EPOS devices, including shop sales and transaction data by admin user.
@@ -1123,14 +1159,14 @@ Transfer reports track the movement of items between customers.
 | **Notification Sent At** | When the transfer notification was emailed |
 
 <Note>
-[Gift voucher](/user-manual/sale-items/gift-vouchers) transfers now appear in the transfer reports alongside ticket, product, and season ticket transfers. <Tip>New in Release 47</Tip> Because gift vouchers are not tied to an event, the **Event** and **Event status** columns are blank for these rows. To isolate them, set the item type filter to **Gift Voucher**.
+[Gift voucher](/user-manual/sale-items/gift-vouchers) transfers now appear in the transfer reports alongside ticket, product, and season ticket transfers. Because gift vouchers are not tied to an event, the **Event** and **Event status** columns are blank for these rows. To isolate them, set the item type filter to **Gift Voucher**.
 </Note>
 
 ### Key Filters
 
 Events, companies, item types. Date filters for transfer date. Text filters for from/to customer email. Toggle for claimed/unclaimed transfers.
 
-<Tip>**Gift Voucher** item type filter added in Release 47.</Tip> The item type filter now includes a **Gift Voucher** option so you can return only transferred gift vouchers.
+ The item type filter now includes a **Gift Voucher** option so you can return only transferred gift vouchers.
 
 ---
 
@@ -1457,8 +1493,6 @@ The event report has no mandatory filters, so it shows all events across all com
 
 ## Event Audit Report
 
-<Tip>Event audit report added in Release 47</Tip>
-
 The **Event audit report** reconciles an event's ticket stock. For each price band, or each ticket, it shows how much capacity there is, how much is set aside in [seating plan holds](/user-manual/seating-plans/holds), how much of that held stock is still unsold, and how many tickets have been sold, issued as complimentary, or are still reserved. Use it to check that held, sold, and available stock add up — for example, to see how many seats remain in each hold during an on-sale, or to confirm a sponsor's allocation before releasing it.
 
 The report is listed under **Miscellaneous reports**. Select at least one event in the **Events** filter before it shows any data.
@@ -1523,8 +1557,6 @@ Events (mandatory). **Hide currency symbols** and **Hide currency formatting** a
 ---
 
 ## Event Sale Item Report
-
-<Tip>Sale item configuration report added in Release 47</Tip>
 
 The **Event sale item report** lists the sale items on your events with their configuration — one row per sale item. It brings together on-sale and validity dates, stock, prices for each sales channel, purchase restrictions, visibility and fulfilment settings, and [resale](/user-manual/resale/configuration) settings, so you can check setup at scale rather than opening each item. For example, before an on-sale you can confirm that every ticket across a [schedule](/user-manual/event-management/schedules) has the right on-sale date, price, and tax band.
 
@@ -1640,8 +1672,6 @@ Events, sale items, item types, and **Prohibits SZÉP payments** (**Yes** or **N
 ---
 
 ## Event Timeslot Report
-
-<Tip>Timeslot configuration report added in Release 47</Tip>
 
 The **Event timeslot report** lists every [timeslot](/user-manual/event-management/timeslots) on your events — one row per timeslot — with its dates, sales window, stock, and display settings, plus a count of the sale items assigned to it. Use it to audit timeslot setup across many events at once, for example to find timeslots with no sale items available in the shop, or stock that doesn't match your venue's capacity.
 
@@ -1772,7 +1802,7 @@ Resale reports cover the [resale](/user-manual/resale/introduction) marketplace 
 
 The resale listings report shows one row per listing, covering who listed the item, the listing's current status, how many contracts it holds, and how many have sold. Default columns include **Resale listing ID**, **Event name**, **Seller name**, **Seller email**, **Listing status**, **Contract count**, **Contract sold count**, and **Listing creation date**.
 
-<Tip>Closure type and reason added in Release 47.</Tip> When a listing is no longer open, two columns explain why it closed:
+ When a listing is no longer open, two columns explain why it closed:
 
 | Field | Description |
 |-------|-------------|

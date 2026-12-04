@@ -9,19 +9,90 @@ Google Tag Manager (GTM) integration allows you to add GTM containers to both th
 
 The shop GTM container is integrated with the platform's cookie consent system. Tracking scripts only load after customers accept analytics cookies, and consent mode signals are sent to GTM for GDPR compliance.
 
+If your shop is embedded on another website, you can also choose whether the container runs inside the embed, on your shop when customers visit it directly, or both — so that a customer's journey can be tracked as one session as they move between your website and the shop.
+
 ## Shop Container
 
-The shop GTM container loads on all customer-facing pages and provides e-commerce event tracking through the data layer.
+The shop GTM container loads on customer-facing pages and provides e-commerce event tracking through the data layer.
 
 ### Configuring the Shop Container
 
-1. Navigate to **Marketing Settings** in the admin area
-2. Enter your **Google Tag Manager code** (e.g. `GTM-XXXXXXX`, max 20 characters)
-3. Save
+1. Navigate to **Website > Legal & marketing** and open the **Cookies & tracking** tab
+2. In the **Tracking** section, enter your **Google tag manager code** (e.g. `GTM-XXXXXXX`, max 20 characters)
+3. Click **Submit**
+
+The **Tag Manager** and **Tag Assistant** links next to the field open Google's own tools in a new tab.
 
 <Note>
 Tag triggers must be set to **initialisation** during setup in Google Tag Manager for the container to work correctly with the platform's consent management.
 </Note>
+
+### Choosing Where the Container Loads
+
+<Tip>Loading and tracking conditions added in Release 49</Tip>
+
+Once a code is entered, two further settings appear. They let you treat the shop differently depending on how the customer is viewing it:
+
+- **Standalone** — the customer is on your shop's own website.
+- **Iframe** — the shop is embedded inside an iframe on another website, such as with the [embed script](/user-manual/technical/iframe-embeds).
+
+| Setting | What it controls |
+|---------|------------------|
+| **Loading condition** | Where your Google Tag Manager container can be loaded. Where it is not loaded, nothing from your container runs on the shop. |
+| **Send tracking events** | Where the shop pushes its [e-commerce events](#e-commerce-events) into your container's data layer. Where events are not sent, the container can still load, but receives no shop activity. |
+
+Both settings offer the same options:
+
+| Option | Behaviour |
+|--------|-----------|
+| **Both** | Applies in standalone visits and inside iframes. This is the default. |
+| **Standalone only** | Applies only when customers visit the shop directly. |
+| **Iframe only** | Applies only when the shop is embedded in an iframe. |
+| **Disabled** | Never applies. |
+
+**Send tracking events** only offers the places your container is allowed to load. If you narrow the **Loading condition**, tracking events are switched off anywhere the container will no longer load.
+
+<Note>
+These settings apply to your own Google Tag Manager container. They do not change the [messages the embedded shop sends to the host website](/user-manual/technical/embed-messages#tracking-messages), which are sent from inside an iframe whatever you choose here.
+</Note>
+
+### Tracking Customers In and Out of an Embedded Shop
+
+<Tip>Cross-site tracking setup added in Release 49</Tip>
+
+If your shop is embedded in an iframe on an external site, GTM and tracking pixels may not fire all events or may fail to initialise. This is due to browser cross-site tracking restrictions. For full tracking reliability, host your shop on its own domain rather than embedding it in an iframe.
+
+Where an embed is required, the shop sends the same e-commerce events listed above to the host page instead, so tracking can run on the host site's own domain. These messages fire whether or not a GTM code is configured on the shop. See [Embed Messages](/user-manual/technical/embed-messages) for the full contract.
+
+When a GTM code is entered, the **Cross-site tracking pixels & tag manager** panel below it walks through the recommended setup for tracking a customer across your website and the shop:
+
+1. Set **Loading condition** to **Standalone only**.
+2. Set **Send tracking events** to **Standalone only**.
+3. Set up the same **Google tag manager code** on our site and your own site.
+4. Add our script to pass our events to your site for tracking.
+
+With this setup, your container runs on your own website — where browsers allow it to track normally — and receives the embedded shop's activity through the script. When a customer leaves the embed for the shop's own website, for example to complete checkout full-page, the shop's own copy of the same container takes over.
+
+The panel then asks **Does the shop and parent site share a domain?** and adjusts the remaining steps to your answer:
+
+| Answer | Steps |
+|--------|-------|
+| **Shop and parent site share a domain** | Install Google Tag Manager on the parent site. Create Custom Event triggers for the event names received by the listener. In Google Analytics, set the Web Stream URL to the root domain shared by your site and our shop. No cross-domain measurement setup is needed. |
+| **Shop and parent site use different domains** | Install Google Tag Manager on the parent site. Create Custom Event triggers for the event names received by the listener. Set up both domains as Web Stream URLs in GA4 cross-domain measurement to preserve sessions between them. |
+
+#### Adding the Script to Your Website
+
+While your container is not set to both load and send tracking events inside iframes, the panel shows a script under **Insert this code on your site in addition to our embed script**. Click **Copy code** and add it to every page of your website that embeds the shop.
+
+The script listens for the Google Analytics shaped tracking messages sent by your shop, ignoring messages from anywhere else, and pushes each one into the host page's `dataLayer`. Before each push it clears the values carried by the previous event, so one event's details do not leak into the next. The event names arriving in your data layer are the ones in the [event reference](/user-manual/technical/embed-messages#event-reference), which is what your Custom Event triggers should match.
+
+<Note>
+The same script can be added for you when you generate embed code, using the **Add cross-site tracking script** toggle in the embed wizard. See [Website Integration](/user-manual/technical/iframe-embeds).
+</Note>
+
+<Warning>
+The script forwards Google Analytics shaped messages, which the shop sends regardless of the customer's cookie choice. Your website is responsible for applying its own consent before passing this data on. See [Embed Messages](/user-manual/technical/embed-messages#when-tracking-messages-are-sent).
+</Warning>
 
 ### E-commerce Events
 
@@ -53,12 +124,6 @@ The platform pushes events to the data layer for the full customer journey — f
 
 </Accordion>
 
-### Iframe Considerations
-
-If your shop is embedded in an iframe on an external site, GTM and tracking pixels may not fire all events or may fail to initialise. This is due to browser cross-site tracking restrictions. For full tracking reliability, host your shop on its own domain rather than embedding it in an iframe.
-
-Where an embed is required, the shop sends the same e-commerce events listed above to the host page instead, so tracking can run on the host site's own domain. These messages fire whether or not a GTM code is configured on the shop. See [Embed Messages](/user-manual/technical/embed-messages) for the full contract.
-
 ### Cookie Consent
 
 The shop container respects the platform's cookie consent settings:
@@ -69,6 +134,8 @@ The shop container respects the platform's cookie consent settings:
 | **Other regions** | GTM loads unless the customer explicitly opts out |
 
 On page load, GTM consent mode defaults to **denied** for all consent types. When a customer accepts analytics cookies, consent is updated to **granted**. Tracking events that occur before consent are stored locally and replayed once consent is granted.
+
+If the cookie banner is enabled and your container loads anywhere, the **Tracking** section reminds you that it is your responsibility to inform customers about the analytics cookies you collect, and links to your shop's cookie page so you can check its content.
 
 ### Advanced Consent Mode
 
@@ -82,21 +149,21 @@ When Advanced Consent Mode is active, the platform sends consent signals to GTM:
 This allows GTM to operate in a limited, cookieless mode when consent is denied, while enabling full tracking when consent is granted.
 
 <Note>
-Advanced Consent Mode is a feature that must be enabled for your company. When enabled, a note appears in your settings: **Your company has Advanced Consent Mode enabled**.
+Advanced Consent Mode is a feature that must be enabled for your company. When enabled, and your container is set to load in at least one place, a note appears in your settings: **Your company has Advanced Consent Mode enabled**.
 </Note>
 
 ## Admin Container
 
-A separate GTM container can be configured for the admin area, used for internal tracking of admin user activity.
+A separate GTM container can be configured for the admin area, used for internal tracking of admin user activity. The **Admin Google Tag Manager Code** is managed by your account manager rather than from your own settings.
 
 ### Configuration Hierarchy
 
 Admin GTM codes follow a two-level inheritance model:
 
-| Level | Where to configure | Purpose |
-|-------|-------------------|---------|
-| **Reseller** | Reseller settings | Sets the default GTM code for all companies under this reseller |
-| **Company** | Company settings | Override or disable GTM for a specific company |
+| Level | Purpose |
+|-------|---------|
+| **Platform** | A default GTM code that can apply to every company on the platform |
+| **Company** | Override or disable GTM for a specific company |
 
 ### Company-Level Options
 
@@ -104,11 +171,9 @@ Each company has three choices for admin GTM:
 
 | Option | Behaviour |
 |--------|-----------|
-| **Inherit from reseller** | Uses the GTM code set at the reseller level. This is the default. |
-| **Set custom code** | Uses a company-specific GTM code, overriding the reseller's. |
+| **Inherit from** the platform | Uses the platform-level GTM code. This is the default. |
+| **Set custom code** | Uses a company-specific GTM code, overriding the platform-level one. |
 | **Disable** | Google Tag Manager is not loaded in the admin area for this company. |
-
-This inheritance model means resellers can set a single GTM code that applies to all their companies, while individual companies can override it or opt out entirely.
 
 <Note>
 Admin GTM tracking does not require cookie consent — it loads automatically for all authenticated admin users when configured.
@@ -116,18 +181,23 @@ Admin GTM tracking does not require cookie consent — it loads automatically fo
 
 ## Content Security Policy
 
-When using GTM to load third-party scripts (tracking pixels, analytics services, advertising tags, etc.), you may need to whitelist their domains in the Content Security Policy (CSP) settings so browsers allow the scripts to execute.
+When using GTM to load third-party scripts (tracking pixels, analytics services, advertising tags, etc.), you may need to whitelist their domains in the Content Security Policy (CSP) settings so browsers allow the scripts to execute. All scripts loaded by GTM are blocked by default unless they are included in this list.
 
-To configure CSP URLs:
+To add a CSP URL:
 
-1. Navigate to the cookies and tracking settings in the admin area
-2. Add the domains that your GTM tags need to load scripts from
-3. Save
+1. Navigate to **Website > Legal & marketing** and open the **Cookies & tracking** tab
+2. In the **Content Security Policy (CSP) URLs** section, enter the URL in the **CSP URL** field
+3. Click **Add CSP URL** — the URL is added to the list below
+4. Click **Submit**
+
+Remove a URL from the list with its delete button. Your browser's developer tools show the URL of any script blocked by the Content Security Policy, which is the URL to add.
 
 CSP URLs support:
 - Standard HTTPS domains (e.g. `https://cdn.example.com`)
-- Wildcard subdomains (e.g. `https://*.analytics.com`)
-- WebSocket protocols for real-time tracking (e.g. `wss://tracking.example.com`)
+- Wildcard subdomains (e.g. `https://*.analytics.com` allows `www.analytics.com` and `cdn.analytics.com`, but not `https://analytics.com` itself)
+- Specific script paths (e.g. `https://example.com/path/to/script.js`), which is the most secure option
+
+URLs must use HTTPS. An `http://` address is changed to `https://`, and `https://` is added if you leave the scheme out. Anything else shows **Invalid CSP URL, please ensure a valid HTTPS URL is supplied.**
 
 <Note>
 If a parent company configures CSP URLs, child companies inherit them by default. However, if a child company defines its own CSP URLs, they **replace** the parent's list entirely — the lists are not merged.
@@ -139,4 +209,5 @@ If a parent company configures CSP URLs, child companies inherit them by default
 - Admin GTM codes have a maximum length of **16 characters** and must contain only alphanumeric characters, hyphens, and underscores
 - Shop GTM tracking requires customer **cookie consent** — scripts do not load until analytics cookies are accepted
 - GTM consent mode defaults to **denied** on page load and only updates to **granted** after explicit customer consent
+- **Send tracking events** cannot be enabled anywhere the **Loading condition** does not allow the container to load
 - Child company CSP URL lists replace (not extend) parent company lists when defined

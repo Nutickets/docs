@@ -1,6 +1,6 @@
 ---
 title: "Theme & Branding"
-description: "Control your shop's visual identity — colours, logos, fonts, buttons, footer layout, menu styling, default images, and announcements."
+description: "Control your shop's visual identity — colours, logos, fonts, buttons, footer layout, menu styling, the checkout header, default images, custom icons, and announcements."
 ---
 
 ## Overview
@@ -10,7 +10,7 @@ Theme and branding settings define the visual identity of your ticket shop. From
 Configuration is split across two areas in admin:
 
 - **Company branding** — your colour theme and logos
-- **Shop theme** — detailed styling for fonts, buttons, menus, footers, default images, and announcements
+- **Shop theme** — detailed styling for fonts, buttons, menus, footers, the checkout header, default images, icons, and announcements
 
 ## Colour Theme
 
@@ -126,6 +126,10 @@ Fine-tune how the navigation menus appear:
 The menu position setting only affects pages that use a full-width header image style. On pages without a header image, the menu always appears above the content.
 </Note>
 
+<Note>
+While [focused mode](/user-manual/ticket-shop/shop-settings#focused-mode) is on, the shop's menus and footer are hidden, so **Menu options** and **Footer options** can't be edited. Style the [checkout header](#checkout-header) instead.
+</Note>
+
 ## Footer
 
 Configure the footer area that appears at the bottom of every page:
@@ -169,6 +173,111 @@ Add social media links that display as icons in your footer:
 | **Instagram** | Instagram username |
 
 The **Social media icon colour** setting controls the colour of these icons.
+
+## Checkout Header
+
+<Tip>Checkout header added in Release 49</Tip>
+
+The checkout header is a compact bar that replaces your shop's full header where customers should stay focused on buying. It appears in two places:
+
+- **Inside embedded checkouts** — at the top of the shop when it runs in a frame on another website, built with [Website Integration](/user-manual/technical/iframe-embeds).
+- **Across the shop in focused mode** — when [focused mode](/user-manual/ticket-shop/shop-settings#focused-mode) hides your shop's header and footer.
+
+From left to right, the header holds:
+
+| Element | What customers see |
+|---------|--------------------|
+| **Back** | Returns to the previous step, on pages where there is one |
+| **Home button** | A home icon or your logo, linking to the destination you choose |
+| **Basket countdown** | Once something is in the basket: **Time remaining** with a live countdown, and a **View basket (*n* items)** link. When the timer runs out, the customer is taken to the basket. |
+| **Current balance** | For signed-in customers with a wallet, their balance |
+| **Profile button** | A profile icon, labelled with the customer's name when they're signed in, opening a menu of account options |
+| **Close** | In embeds that can be closed, the button that closes the frame |
+
+Configure it in the **Checkout header options** section of your theme settings (**Website** > **Site settings** > **Theme**). A live preview sits beside the settings; use **In iFrame** and **In focused mode** to preview each context. Click **Submit** to save.
+
+### Choosing Where the Header Appears
+
+**Show checkout header** decides which contexts use the header:
+
+| Option | Effect |
+|--------|--------|
+| **Both** (default) | Shown in embedded checkouts and in focused mode |
+| **In iFrame** | Shown in embedded checkouts only |
+| **In focused mode** | Shown in focused mode only |
+| **Hide** | Not shown, except where an embed needs it to be closed (see below) |
+
+**Show checkout header outside the checkout flow** decides whether the header also appears before the customer reaches the basket. The checkout flow is the basket, the checkout sign-in step and the checkout pages themselves; the header always appears there when it's shown at all.
+
+| Option | Effect outside the checkout flow |
+|--------|---------------------------------|
+| **Show** (default) | Shown on every page, such as event pages and the browse page |
+| **Hide** | Not shown |
+| **Hide when basket is empty** | Shown only once the customer has items in an active basket |
+
+Use **Background colour** and **Text colour** to style the bar. The background defaults to white and the text colour to automatic, which picks a colour that contrasts with the background.
+
+<Note>
+An embed opened as a modal always shows the checkout header, whatever these settings say, because its close button lives there. The settings above apply to inline embeds and embeds whose code includes `hideIframeClose=1`. Embeds that display your site menu show the full header instead, and use the checkout header only in the item selection window. See [Website Integration](/user-manual/technical/iframe-embeds#the-checkout-header-in-embeds).
+</Note>
+
+<Note>
+The order confirmation, payment processing and payment failure pages never show the checkout header.
+</Note>
+
+### Setting Up the Home Button
+
+Under **Home button options**, **Home button display** sets how the button looks:
+
+| Option | Appearance |
+|--------|------------|
+| **Hidden** | No home button |
+| **Home icon** (default) | A house icon |
+| **Logo** | Your logo. The light or dark logo is used to suit the header's background colour, falling back to your default logo. Only available once a default logo is uploaded in [Logos](#logos); click **Main logo** to manage it. |
+
+Where the button goes is set separately for the shop and for embeds, because an embed usually needs to hand the customer back to your website:
+
+- **Home button link type** applies in focused mode. It's shown when **Show checkout header** is **Both** or **In focused mode**.
+- **iFrame home button link type** applies inside embeds. It's shown when **Show checkout header** is **Both** or **In iFrame**.
+
+| Link type | Where the home button goes |
+|-----------|----------------------------|
+| **Logo URL** (default in focused mode) | Wherever your logo links to, as set in [Menus](/user-manual/cms/menus). Hover the info icon to see the current address, or click **Edit logo link** to change it. With no logo link set, the button goes to your homepage. |
+| **Link to custom url** | The address you enter in **Home button URL** or **iFrame home button URL**, which can be set for each [language](/user-manual/core/translations) |
+| **None** | Nowhere — the logo is shown without a link. Only offered when **Home button display** is **Logo**. |
+| **Send postMessage** (default in embeds, embeds only) | Tells the website hosting the embed that the customer clicked home, and returns the frame to the page it was opened on. See [Embed Messages](/user-manual/technical/embed-messages). |
+
+Inside an embed, a custom URL — or a logo link that points away from your shop — opens outside the frame: in a new tab, or in the whole browser window when the embed's **Open external links in the top window** option is on.
+
+<Note>
+The home button is hidden when it would have nowhere useful to go: when **Logo URL** is chosen, no logo link is set and your homepage is disabled in [Shop visibility](/user-manual/ticket-shop/shop-settings#shop-visibility), or when **Send postMessage** is chosen in a frame that wasn't created by the generated embed code. If **Link to custom url** is chosen but no address is entered, the button falls back to **Logo URL** (or, for a logo, to no link).
+</Note>
+
+### Choosing Profile Menu Options
+
+The profile button opens a menu of account options. Under **Other checkout header options**, every option starts in **Visible menu options**; move an option back to **All menu options** to hide it from the checkout header's profile menu. These choices don't affect the profile menu in your shop's main header.
+
+| Option | Shown to customers when |
+|--------|-------------------------|
+| **Profile** | They're signed in, with a link to their [account](/user-manual/ticket-shop/customer-accounts) |
+| **Top up / Cash out** | They have a wallet. Only listed here if your account allows top ups or cash outs, and named after whichever your account allows. |
+| **Change language** | Your shop has more than one language |
+| **Change currency** | Your shop has more than one currency |
+| **Cookie settings** | The cookie banner is enabled |
+| **Access codes** | Your shop has [access codes](/user-manual/basket-codes/access-codes) available and the access code input is enabled |
+| **Register / Login** | They're signed out |
+| **Logout** | They're signed in, and the embed doesn't hide the logout option |
+| **Pay your balance** | They have an order with an outstanding balance |
+
+Hiding **Top up / Cash out** removes the top up and cash out buttons, but the customer's current balance stays at the top of the menu. If none of the options apply to a customer, the profile button isn't shown. Inside the item selection window of an embed, the language, currency, cookie settings and wallet options are always left out.
+
+**Display current balance as a badge** (on by default, and only offered if your account uses wallets) shows the balance as a badge on the right of the header on larger screens. Turned off, the balance appears as text beneath the basket countdown instead.
+
+**Show iFrame close button** (on by default) controls the close button in embeds. It's shown when **Show checkout header** is **Both** or **In iFrame**.
+
+<Warning>
+The close button is the only way to close an embed opened as a modal. Only hide it if your website provides its own way to close the embed.
+</Warning>
 
 ## Default Images
 
@@ -225,8 +334,6 @@ If your shop displays maps (e.g. in event blocks with the **Interactive Map** la
 
 ## Seating Colour Palettes
 
-<Tip>New in Release 47</Tip>
-
 If you use [seating plans](/user-manual/seating-plans/introduction), you can control the colours used to show seat statuses on the plan — both for customers in the shop and for staff managing seating. These colours are configured under **Seating options** in the theme settings.
 
 ### The Default Palette
@@ -267,6 +374,55 @@ Two settings decide which palette applies where:
 | **Default admin seating colour palette** | The palette staff see by default on the event plan dashboard. Staff can switch to a different palette for their own view. |
 
 A live preview shows how the focused palette looks. Use the **Shop** / **Admin** toggle to preview each context, and **Randomise preview bookings** to see how the colours read across different seat statuses.
+
+## Custom Icons
+
+<Tip>Custom icons added in Release 49</Tip>
+
+Custom icons let you swap the icons your customers see for your own designs, so the shop's icons match your brand. You can replace a handful of icons one at a time, or replace the whole library in one upload. Each replacement is used for every appearance of that icon throughout the shop, and for every version of it.
+
+Icons are managed in the **Custom icons** section of your theme settings (**Website** > **Site settings** > **Theme**). Changes are saved when you click **Submit**.
+
+### Replacing Individual Icons
+
+Replacing icons one by one suits changing a few icons you know the location of.
+
+1. Choose the icon from **Select an icon to customise**. The list is split into **Not customised icons** and **Customised icons**.
+2. Click **Upload SVG** and choose your SVG file. Files can be no larger than 10 KB.
+3. Click **Submit**.
+
+To find an icon's name, click **Enable icon debugging** (under **Show more**). Your shop's browse page opens with icon debugging on: hold **Shift** and click any icon to copy its name to your clipboard. While debugging is on, the shop shows a banner with a **Disable icon debugging** button.
+
+### Importing a Whole Icon Set
+
+Importing suits replacing every icon in the library, for example to switch to a different icon style.
+
+1. Open the **Import custom icons** menu and click **Download sample icons**. This downloads a ZIP file of every icon that can be customised.
+2. Extract the ZIP file and replace the icons you want to change, keeping the filenames from the sample.
+3. Compress your SVG files into a ZIP file, then click **Import custom icons** and choose it. The size limit is shown when you hover the button.
+4. Click **Submit**.
+
+We recommend using `fill="currentColor"` in your SVG files, so the icons pick up your shop's colours.
+
+After an import, a summary reports how many icons were imported, along with any files that were skipped:
+
+| Message | Cause |
+|---------|-------|
+| *"... does not match a custom icon name."* | The filename isn't one of the sample filenames |
+| *"... is invalid or too large."* | The file isn't a valid SVG, or is larger than 10 KB |
+| *"These files were ignored because they match the default icons:"* | The file is identical to the standard icon, so there's nothing to replace |
+
+Importing a standard icon over one you had customised resets that icon to the standard design.
+
+### Managing Your Custom Icons
+
+Each customised icon is listed with the original icon beside it. Use the **Customised icons** search to find one. For each icon you can:
+
+- Choose **Inherit colour** to have the icon take on the colour of the text around it, or **Keep colours** to use the colours in your SVG file.
+- Click **Upload SVG** to replace it with a different file.
+- Remove it, restoring the standard icon.
+
+From the **Import custom icons** menu, **Export custom icons** downloads all of your custom icons as a ZIP file, including each icon's colour choice, so you can edit them and import them again. **Clear all** removes every custom icon.
 
 ## Announcements
 

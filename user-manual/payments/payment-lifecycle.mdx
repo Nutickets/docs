@@ -53,6 +53,32 @@ The most common flow — the customer pays in full at checkout.
 
 If the payment fails at step 3, the order moves to **Failed** and the reserved items are released back to stock.
 
+### While a Payment Is Processing
+
+<Tip>Payment check schedule and processing page deadline added in Release 49</Tip>
+
+With some payment methods — such as those that redirect the customer to their bank or a payment provider — confirmation doesn't come back straight away. While the platform waits, the order stays in **Processing**, its items stay reserved, and the customer sees a processing page that refreshes itself to check for the result.
+
+If the gateway hasn't confirmed the payment, the platform asks it directly, up to three times: roughly 6, 16, and 30 minutes after the payment started. An order whose payment hadn't got past the pending stage isn't checked until its basket time has run out, and the last check waits for the basket time too, so a customer who is still paying isn't cut off early.
+
+| Outcome | What happens |
+|---|---|
+| The gateway confirms the payment | The order completes as normal |
+| The payment still isn't confirmed at the last check | The payment is marked as failed and the order expires, releasing its items. For payment link and part-paid orders, the order returns to its awaiting payment status instead, so the customer can try again. |
+| The gateway can't report a status | The order moves to **Unknown** for you to check manually — see [Handling Unknown Status](#handling-unknown-status) |
+
+When a payment is marked as failed this way, the customer is emailed once about it — not once per failed payment. No email is sent for payments taken by staff over the phone in box office (MOTO), or for orders that expired more than 72 hours earlier, since the customer has long since moved on.
+
+The processing page tells the customer how long the platform will keep checking: *"We'll keep checking for your payment until around [time]. If it hasn't been confirmed by then, it will be marked as unsuccessful and you will not be charged."* The time includes the date when it isn't today. The message isn't shown once the order has moved to **Unknown**, or for M-PESA payments, which show their own expiry time.
+
+### When a Payment Arrives After the Reservation Expired
+
+<Tip>Montonio payments included in automatic refunds in Release 49</Tip>
+
+Occasionally a customer completes a payment after their reservation has expired and its items have been released. If every item is still on sale and available — including the same seats, for seated events — the payment is accepted and the items are reserved again. If any item can no longer be supplied, for example because it has since sold out, the payment is treated as failed, the customer sees *"Unfortunately, your reservation expired whilst you were entering your payment information, your account has not been charged."*, and the payment is cancelled or refunded through the payment gateway. This includes [Montonio](/user-manual/payments/payment-processors) payments, which are refunded for the amount Montonio actually took.
+
+This doesn't apply to box office sales, where a late payment is always accepted.
+
 ## Deferred Payment Flows
 
 Deferred flows create the order first and collect payment later. Each method follows a similar pattern but with different customer experiences and expiry behaviour. Payment links, invoices with a due date, and [deposit balances](#deposit-payment-flow) can also email the customer an automatic [payment reminder](/user-manual/notifications/payment-reminders) before their deadline.

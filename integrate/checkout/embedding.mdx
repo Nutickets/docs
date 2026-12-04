@@ -64,6 +64,24 @@ Everything about what the frame *shows* is controlled by parameters on `eventUrl
 
 The wizard sets `hideIframeClose=0` for modal embeds and `hideIframeClose=1` for inline ones, on the reasoning that a modal needs a way out and an inline frame is already part of your page. [Shop URL Parameters](/integrate/reference/url-parameters) is the complete reference.
 
+### The Header Inside the Frame
+
+<Tip>Checkout header added in Release 49</Tip>
+
+Without `iframeMenu=1`, the frame replaces the shop's navigation with the [checkout header](/user-manual/cms/theme-and-branding#checkout-header): back, home, the basket countdown, the customer's balance, a profile menu and close. Its colours, home button and profile menu options are theme settings, not parameters.
+
+The parameters decide when it appears:
+
+| Frame | Header |
+|-------|--------|
+| `hideIframeClose=0` or unset | Always shown, since the close button lives in it — the theme's display settings are ignored |
+| `hideIframeClose=1` | Follows the theme's **Show checkout header** and **Show checkout header outside the checkout flow** settings |
+| `iframeMenu=1` | The shop's full navigation instead; the checkout header only appears in the item selection modal |
+
+The theme's **Show iFrame close button** can remove the close button even when `hideIframeClose=0`. If it is off, a modal frame has no close control of its own and closing it is up to your page — see *Closing a frame that has no close button of its own* below.
+
+The home button defaults to **Send postMessage**: it posts `home` to your page and, where the frame was built by the embed script, navigates it back to the URL it first loaded. The theme can point it at the logo link or a custom URL instead, and `hideHome` still removes it. Links to the shop's events listing — **Continue shopping**, **Back to event listing page** — send `close` from a closable frame rather than navigating it, and are removed from a frame that can't be closed.
+
 ## Variation 1: The Stock Modal
 
 The default, and what the wizard generates: `showInModal: true`, a full-screen or panelled overlay, `displayPurchaseItemsByDefault=1` on the URL. The customer clicks your button, picks items, checks out, pays and sees their confirmation, all inside the frame.
@@ -230,7 +248,7 @@ Instead, run tracking on your own domain and your own page, driven by the messag
 
 Every trackable action is posted out — page views, item impressions, add to basket, checkout steps, purchase, errors — in a Google Analytics shape and, where pixels are configured, an ad-platform shape.
 
-The wizard can generate a ready-made listener for you: **Add cross-site tracking script** on the modal settings step appends it to your embed code, and it is on by default if the company has a Google Tag Manager code configured.
+The wizard can generate a ready-made listener for you: **Add cross-site tracking script** on the modal settings step appends it to your embed code, and it is on by default unless the company's [Google Tag Manager](/user-manual/integrations/google-tag-manager#choosing-where-the-container-loads) container is already set to both load and send tracking events inside iframes.
 
 <Warning>
 Google Analytics shaped tracking messages reach your page **regardless of the customer's cookie choice in the shop**. The shop honours that choice for its own tracking; your page receives the data either way and must apply consent before passing anything on.

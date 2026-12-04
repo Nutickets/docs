@@ -69,6 +69,23 @@ Changing a user's email updates their sign-in credentials. The user will need to
 When [Single Sign-On](/user-manual/system-access/single-sign-on) is enabled for your company, an **Authentication** section also appears when editing another user, letting you set whether they sign in with a password, through your identity provider, or both.
 </Note>
 
+### Confirming Email and Password Changes
+
+<Tip>Current password confirmation added in Release 49</Tip>
+
+When you change a user's email address or set a new password — including on your own account — a **Current password** field appears. Enter **your own** current password, not the password of the user you're editing, to confirm the change. The field disappears again if you undo the email or password change.
+
+If the password is missing, saving shows **Enter your own current password to confirm the email or password change.** If it's wrong, saving shows **The provided password was incorrect.** and nothing is changed.
+
+The **Current password** field isn't shown when:
+
+- You're [signed in to another user's account](#accessing-a-users-account).
+- Your own account has no password, or is set to sign in through [Single Sign-On](/user-manual/system-access/single-sign-on) only.
+
+<Note>
+When Single Sign-On is enabled and the user's **Admin authentication policy** is **SSO only**, the **Password** field is disabled with **This field cannot be edited whilst SSO is enabled.**
+</Note>
+
 ### Self-Editing Restrictions
 
 You cannot edit certain aspects of your own account:

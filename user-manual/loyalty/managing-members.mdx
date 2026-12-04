@@ -1,0 +1,121 @@
+---
+title: "Managing Loyalty Members"
+description: "View customers' points, tiers and points history, adjust points with a tier preview, bring in members by import or API, and report on loyalty activity."
+---
+
+## Overview
+
+<Tip>New in Release 49</Tip>
+
+Once customers start earning, you'll want to look up where they stand, correct or top up their points, and keep the programme in step with other systems. This page covers the admin side of loyalty: the customer profile, manual adjustments, points on orders and at the box office, merging, imports, the API and reporting.
+
+## Viewing a Customer's Loyalty
+
+While loyalty is switched on, every [customer profile](/user-manual/customer-management/managing-customers) shows a loyalty card at the top of the sidebar — even for customers who haven't joined.
+
+| Element | What it shows |
+|---------|---------------|
+| **Loyalty points** | The customer's points balance. If their points are due to reset, **Points expire** and the time remaining appears underneath. |
+| **Tier** | Their current tier, or **—** if they don't have one. During a [grace period](/user-manual/loyalty/earning-points#keeping-tiers-after-a-reset-grace-period), **Grace period ends** and the time remaining appears underneath. Click the tier to open its customer group. |
+| **Progress** | A progress bar with the points needed to reach the next tier (for example **250 points until Gold**), or **No tier above Gold** for customers in the top tier. |
+| **View transactions** | Opens the customer's points history. Only shown once they have a points balance record. |
+
+If the customer hasn't joined the programme, or has opted out, the card shows **This customer is not enrolled in the loyalty programme.** There's no option to enrol a customer from their profile — customers join from the shop, or are enrolled by the [Loyalty Member Import](#importing-loyalty-members) or the [API](#managing-loyalty-through-the-api).
+
+<Note>
+When a customer's tiers are being updated in the background, a spinner appears next to **Tier** with the tooltip **Tier update in progress.** The card refreshes itself until the update finishes.
+</Note>
+
+## Adjusting a Customer's Points
+
+Add or remove points to correct a balance, reward a customer for something that happened outside the platform, or apply a goodwill gesture. You need permission to edit the customer.
+
+1. Open the customer's profile.
+2. Click the **Loyalty points** figure on the loyalty card. The **Adjust loyalty points** panel opens.
+3. Choose **Add points** or **Remove points**.
+4. Enter the number of points in **Balance adjustment**. You can't remove more points than the customer has.
+5. Enter a reason in **Add a reason for this adjustment**. The reason is kept in the points history but isn't displayed to the customer.
+6. Click **Submit**.
+
+Manually adjusting loyalty points does not charge or refund the customer.
+
+### Previewing Tier Changes
+
+The panel shows a copy of the loyalty card that updates as you type, so you can see the effect before saving:
+
+| What you see | Meaning |
+|--------------|---------|
+| Points figure turns green or red | The balance after the adjustment, higher or lower than now |
+| **Will reach Gold after this adjustment** | The adjustment takes the customer into their next tier |
+| **Will leave Silver after this adjustment** | The adjustment drops the customer below their current tier's minimum |
+| **Will leave Silver when the grace period ends** | The customer drops below their tier's minimum, but a grace period keeps them in it until it ends |
+
+The progress bar also highlights the change towards or away from the next tier.
+
+<Note>
+Adjustments work for customers who haven't joined. In **Auto-enrol** mode, giving points to a customer who hasn't made a choice enrols them. Customers who have opted out keep any points you give them, but stay out of tiers until they rejoin.
+</Note>
+
+## Viewing Points History
+
+Click **View transactions** on the loyalty card to open the customer's points history. Each entry shows the points added or removed, the type, any reason, and — for order points — the order and item they came from.
+
+| Type | When it's recorded |
+|------|--------------------|
+| **Loyalty points awarded** | Points earned when an order completed |
+| **Loyalty points refund** | Points taken back when an order was refunded, modified or resold |
+| **Loyalty points reset** | The balance cleared at the end of a [points reset period](/user-manual/loyalty/earning-points#resetting-points-after-a-period), with the period it closed (for example **Points reset from 01/02/2026**) |
+| **Manual adjustment** | Points added or removed by an admin, the API, a [Loyalty Member Import](/user-manual/data-imports/import-types#loyalty-member-import) (reason **Loyalty import**) or a customer merge |
+
+Points are kept separately from account balances. They don't appear in the customer's account balance tabs and can't be cashed out.
+
+## Order Points Breakdown
+
+Orders show the points they've earned. On the admin order page, the order total card includes a **Loyalty points** row with the order's current points. If any have been refunded, a breakdown appears underneath — for example **48 awarded, 24 refunded**. Each order item's page shows the same for that item.
+
+Customers see the same **Loyalty points** row on their order confirmation page and on the order in their account.
+
+## Loyalty at the Box Office
+
+When a customer is assigned to a [box office](/user-manual/box-office/introduction) basket, the customer details show their tier (or **No tier**, or **This customer is not enrolled in the loyalty programme.**) and, if they're enrolled, their points.
+
+The basket summary also shows the points the order could earn:
+
+| What staff see | Meaning |
+|----------------|---------|
+| **Points awarded** | The assigned customer is enrolled and will earn these points |
+| **Points the customer could earn** — "If you assign a customer before completing checkout, this order could award them these points if they are enrolled in the loyalty programme." | No customer is assigned yet. An order without a customer earns no points. |
+| **Points the customer could earn** — "The customer could earn these points if they join the loyalty programme." | The assigned customer hasn't joined. Staff can't enrol them from the box office. |
+
+Nothing is shown when **Award points for box office purchases** is off, or the order wouldn't earn any points. See [Choosing Where Points Are Earned](/user-manual/loyalty/earning-points#choosing-where-points-are-earned).
+
+## Merging Customers
+
+When you [merge customers](/user-manual/customer-management/merging-customers) and either customer has points, the merge panel shows both customers' **Loyalty points**. All points are transferred to the customer you keep and their tier is recalculated. The deleted customer's current tier and benefits may be lost.
+
+The transferred points appear in the kept customer's points history as a **Manual adjustment** with the reason **Customer #1234 merged into #5678**. The kept customer keeps their own enrolment choice, or takes the deleted customer's if they had never made one.
+
+## Importing Loyalty Members
+
+The [Loyalty Member Import](/user-manual/data-imports/import-types#loyalty-member-import) enrols existing customers in bulk and can set their points, when their points reset period started, and a grace period tier. Use it when launching the programme with members from another system. Customers who have opted out are not re-enrolled by an import.
+
+## Managing Loyalty Through the API
+
+Integrations can manage loyalty without the admin area. Each endpoint requires permission to edit the customer:
+
+- [Enrol or opt out a customer](/api-reference/loyalty/enrol-or-opt-out-a-customer) — join a customer to the programme, or opt them out. Only enrol customers who have agreed to join.
+- [Adjust loyalty points](/api-reference/loyalty/adjust-loyalty-points) — add or remove points for activity outside the platform. Each change needs a unique ID, so retrying a request doesn't change the points twice.
+- [Retrieve Customer](/api-reference/customers/retrieve-customer) and [Retrieve Customers](/api-reference/customers/retrieve-customers) — add the `loyalty` include to return whether the customer has joined, their points, their current and next tiers, when their grace period ends and when their points next reset. It isn't returned for customers who haven't decided whether to join, or while loyalty is switched off.
+
+To react when customers join or leave a tier, use the [Loyalty tier changed](/user-manual/technical/webhooks#loyalty-tier-changed) webhook.
+
+## Reporting on Loyalty
+
+The **Loyalty transactions** report, under **Loyalty reports** on the reports page, lists every points transaction — points awarded, refunded, adjusted and reset — with the customer, the change and the balance before and after. See [Loyalty Reports](/user-manual/reporting/default-reports#loyalty-reports).
+
+## Related Pages
+
+- [Managing Customers](/user-manual/customer-management/managing-customers) -- The customer profile
+- [Earning Points](/user-manual/loyalty/earning-points) -- How points are awarded and refunded
+- [Tiers and Benefits](/user-manual/loyalty/tiers-and-benefits) -- How tiers follow points
+- [Data Imports](/user-manual/data-imports/overview) -- Running imports

@@ -21,27 +21,110 @@ Sales periods require the event sale periods feature to be enabled for your comp
 | **General Sale** | The main public sale window. One per event. Requires a start date; the end date is optional, allowing the sale to remain open indefinitely. |
 | **Presale** | A pre-sale window that typically precedes the general sale. Multiple presale periods can be defined. Both start and end dates are required. |
 
-Presale periods are commonly paired with [access codes](/user-manual/basket-codes/access-codes) or [customer groups](/user-manual/customer-management/customer-groups) to restrict early purchasing to a specific audience. For example, you might distribute an access code to newsletter subscribers, or restrict presale tickets to a customer group containing previous attendees.
+Presale periods are commonly used to give a specific audience early access. You can [restrict a presale to customer groups](#restricting-a-presale-to-customer-groups) so only customers in those groups can buy during it — for example, previous attendees or members — or distribute [access codes](/user-manual/basket-codes/access-codes), for example to newsletter subscribers.
 
-## Configuration
+## Managing Sales Periods
 
-Sales periods are managed from the event dashboard via the **Event Dates** panel. The panel displays a table with all periods alongside the event's own start and end dates.
+<Tip>Simplified sales period management added in Release 49</Tip>
+
+Sales periods are managed from the **Event dates** card on the event dashboard. Click **Edit** on the card to open the **Edit event dates** panel. The card shows a timeline of the event dates and every sales period, with a marker for the current time.
+
+The panel lists each period as a card, in this order:
+
+1. **Event dates** — the event's own start and end date and time.
+2. **General sale** — the general sale window. If no dates have been set, the card is outlined and reads **No general sale date configured. Click to edit.**
+3. **Presales** — each presale, latest start date first.
+4. **Add a presale** — a card for creating a new presale.
+
+Each card shows the period's **Start** and **End** date, and presales restricted to customer groups also show which groups can buy (for example **Restricted to Members only**). Once at least one sales period is configured, a timeline below the cards shows all periods relative to the event dates.
+
+### Editing a Period
+
+1. Click a period's card to edit it. Only one card can be edited at a time.
+2. Update the dates (and, for a presale, the **Name**). Dates are entered in the event's [timezone](/user-manual/core/timezones), which is shown alongside each date field.
+3. Click **Done** to keep the changes, or **Cancel** to discard them.
+4. Click **Save** at the bottom of the panel to apply all changes to the event.
+
+**Save** stays disabled while a card is being edited, while there are no changes to save, or while any presale is missing its name, start date or end date. Closing the panel without saving discards all changes.
 
 | Field | Description |
 |-------|-------------|
-| **Name** | A label for the period (e.g. "Members Presale", "General Sale"). Displayed to customers on the event page. |
+| **Name** | Presales only. A label for the presale (e.g. "Members Presale"). Displayed to customers on the event page. The general sale is always named **General sale**. |
 | **Start date** | When the period begins and tickets become available. |
-| **End date** | When the period ends. Optional for general sale periods. Required for presale periods. |
+| **End date** | When the period ends. Optional for the general sale, allowing it to remain open indefinitely. Required for presales. The end date can't be set until the general sale has a start date. |
 
-A visual timeline below the table shows all periods and their duration relative to the event dates, with a marker indicating the current time.
+<Note>
+If the general sale has no dates, the event goes on sale once it is published.
+</Note>
 
-### Adding a Presale Period
+The panel also contains:
 
-Click **Add sale period** to create a new presale period. Each presale period requires a name and both a start and end date.
+- **Default timezone** — shown when more than one timezone is available. Event dates and sales periods use this timezone so they start and end at the intended local time.
+- **Customise purchase messaging** — click **Customise** to change the buy button text shown during each sales period. This opens the event's [capacity signalling](/user-manual/event-management/event-page-customisations#capacity-signalling) settings in a new tab, so your changes in the panel aren't lost.
+
+### Adding a Presale
+
+1. Click the **Add a presale** card.
+2. Enter a **Name**, a start date and an end date.
+3. Optionally, [restrict the presale to customer groups](#restricting-a-presale-to-customer-groups).
+4. Click **Done**, then **Save**.
 
 ### Deleting a Period
 
-Sales periods can be deleted unless they are linked to a content block restriction. Remove the content block restriction first before deleting the period. See [content block visibility](#content-block-visibility) below.
+Click the delete icon on a presale's card and confirm to remove it. Deleting the general sale clears its dates rather than removing it, after confirming **Are you sure you want to reset the general sale dates?**. The delete icon isn't shown on a general sale that has no dates.
+
+Sales periods linked to a [content block restriction](#content-block-visibility) can't be deleted. Saving shows **Sale periods that are linked to content blocks cannot be deleted** — remove the content block restriction first.
+
+### Warnings in the Panel
+
+| Warning | Meaning |
+|---------|---------|
+| **On-sale dates only take effect after the event is published.** | The event is not published yet. |
+| **This event is currently off sale, so on-sale dates will not make it available to customers until you change the event status.** | The event is currently off sale and has no presale configured. |
+
+## Restricting a Presale to Customer Groups
+
+<Tip>Customer group restrictions added in Release 49</Tip>
+
+A presale can be limited to customers in one or more [customer groups](/user-manual/customer-management/customer-groups) — for example, giving members, season ticket holders or previous attendees first access before the general sale. Customers outside the selected groups can't buy during the presale; they see the event as unavailable until a period they can access opens.
+
+1. Click a presale's card (or the **Add a presale** card).
+2. Turn on **Restrict presale to customer groups**.
+3. Select one or more customer groups. The list can be searched, and shows each group's type (**Manual** or **Automatic**) and its expiry date (**Expires** followed by the date) where one is set.
+4. Click **Done**, then **Save**.
+
+A customer can buy during the presale if they belong to **any** of the selected groups. Turning the toggle off clears the selected groups. Restrictions are only available to presales — the general sale is always open to all customers.
+
+Use **Manage customer groups** to open the customer groups list in a new tab. When you return to the panel, the group list refreshes automatically, so newly created groups can be selected straight away.
+
+<Note>
+The **Restrict presale to customer groups** option only appears when customer groups are enabled for your company.
+</Note>
+
+<Warning>
+If a selected group is deleted or expires, the presale card shows **One or more selected customer groups have been deleted or expired, so this presale may not be available to buyers.** Deleted and expired groups no longer grant access. If none of the selected groups are still valid, nobody can buy during the presale in the shop.
+</Warning>
+
+### What Customers See
+
+During a restricted presale, the event page and event listings show a **Restricted presale** button in place of the buy button (unless another sales period the customer can access is also active):
+
+| Customer | Button | Default tooltip |
+|----------|--------|-----------------|
+| Not signed in | Links to the sign-in page, then returns the customer to the event | This presale is only available to eligible customers. Sign in to check your access. |
+| Signed in, not in a selected group | Disabled | This presale is only available to eligible customers. Your account does not currently qualify. |
+| Signed in, in a selected group | The normal presale buy button | — |
+
+The button text and tooltips can be changed per language in the event's [capacity signalling](/user-manual/event-management/event-page-customisations#capacity-signalling) settings, using the **Presale — sign-in required** and **Presale — customer not eligible** states.
+
+Customers who can't access a restricted presale also don't see its name, it is left out of the [sale periods display block](#sale-periods-display-block), and the [sale period countdown](#sale-period-countdown) only counts down to periods they can access.
+
+<Note>
+- Eligibility is also checked when items are added to the basket, against the customer who owns the basket.
+- Box office sales and admin rebookings aren't subject to presale customer group restrictions.
+- Content blocks restricted to a presale (see [Content Block Visibility](#content-block-visibility)) are shown to all customers while the presale is active, regardless of customer group.
+- Copying an event copies its presale customer group restrictions.
+</Note>
 
 ## Content Block Visibility
 
@@ -82,3 +165,4 @@ A sale periods template block can be added to the event page to show customers a
 - [Event Management Introduction](/user-manual/event-management/introduction)
 - [Event Page Customisations](/user-manual/event-management/event-page-customisations)
 - [Timezones](/user-manual/core/timezones)
+- [Customer Groups](/user-manual/customer-management/customer-groups)

@@ -5,9 +5,39 @@ description: "View, filter, group, sort, and export report data using the report
 
 ## Overview
 
-When you open a report, you see a three-panel interface: **filters** on the left, **fields** in the centre, and **data** on the right. Together, these controls let you shape exactly what data appears, how it is organised, and in what format you can take it away.
+A report is made up of three panels: **Filters** on the left, **Fields** in the centre, and the **data** on the right. Together, these controls let you shape exactly what data appears, how it is organised, and in what format you can take it away.
 
 This page covers the shared functionality available across all report types. For field and filter details specific to each report, see the [Report Reference](/user-manual/reporting/default-reports).
+
+## Opening a Report
+
+<Tip>Separate view and edit modes for reports added in Release 49</Tip>
+
+Each report on the reports listing page has two buttons: **View** opens the report to read its results, and **Edit** opens it to change its fields and filters. Clicking the report's name does the same as **View**.
+
+The **Edit** button appears on every default report. On a [custom report](/user-manual/reporting/custom-reports), it only appears if your role can edit custom reports — without that permission, custom reports open without the **Filters** and **Fields** panels.
+
+### Viewing a Report
+
+In view mode the report runs straight away and shows its results. The **Filters** and **Fields** panels are collapsed into narrow tabs at the side of the page, each showing a count of the active filters or fields. Click a tab to expand the panel if you want to adjust the report.
+
+### Editing a Report
+
+In edit mode the **Filters** and **Fields** panels open automatically, and the report does not fetch any data until you ask it to. Instead of results, the data area shows **Run report to preview your data**, so you can set up filters and fields first without waiting for the report to run with settings you are about to change — useful for large reports.
+
+1. Click **Edit** on the report in the listing.
+2. Adjust the [fields](#selecting-fields), [filters](#filtering-data), [grouping](#grouping-results), and [time interval](#time-intervals).
+3. Click **Run report** to load the results.
+
+Once the report has run, any further change to fields, filters, grouping, or interval marks the report as edited: the top bar shows **Report is edited**, the results are greyed out with a prompt to refresh, and the download button is disabled until you click **Refresh** to load results that match your new settings.
+
+### Starting Over on a Default Report
+
+After you run a default report with changes, the top bar shows **Clear all** and, if you can create custom reports, **Save custom report**. Click **Clear all** to discard every change you have made. A confirmation asks *Are you sure you want to clear all filters and fields from this report?* — confirm with **Clear all** and the report reopens in edit mode with its default fields and filters, ready for you to run again.
+
+<Note>
+Custom reports do not have **Clear all** in the top bar. To discard unsaved changes to a custom report, use **Undo changes** instead — see [Editing a Custom Report](/user-manual/reporting/custom-reports#editing-a-custom-report).
+</Note>
 
 ## Selecting Fields
 
@@ -21,7 +51,7 @@ Use the dropdowns above the active fields list to add columns:
 - **Add global DC field** — Responses to [data capture](/user-manual/data-capture/introduction) questions configured globally.
 - **Add assigned DC field** — Responses to data capture questions assigned to specific events or items.
 
-Each dropdown stays open after you pick a field, so you can add several fields in one go without reopening it. <Tip>Multiple selection in the data capture field dropdowns added in Release 47</Tip>
+Each dropdown stays open after you pick a field, so you can add several fields in one go without reopening it.
 
 Fields are organised into groups (such as **Purchaser fields**, **Order total fields**, **Event fields**, **Seating plan fields**) to help you find what you need. The available groups depend on the report type.
 
@@ -31,7 +61,7 @@ Drag fields using the handle on the left of each field to change the column orde
 
 ### Removing Fields
 
-Click the **X** button on any field to remove it from the report. Use **Clear All** to reset back to the report's default fields.
+Click the **X** button on any field to remove it from the report. Use **Clear all** next to **Active fields** to reset the field list back to the report's default fields — this only affects fields, not filters, and does not ask for confirmation.
 
 ### Field Configuration
 
@@ -111,7 +141,7 @@ These filters appear across many report types:
 | Filter | What it narrows |
 |--------|----------------|
 | **Date range** | Restricts results to a specific time period. Different reports offer different date dimensions (order completion date, event start date, transaction date, etc.). |
-| **Events** | Limits to specific events. Searchable by event name or ID, with pagination for large event catalogues. Events are listed by start date, earliest first — click **Sort** at the top of the list to show the latest events first. The order is kept as you page through the list. <Tip>Sort control added in Release 47</Tip> |
+| **Events** | Limits to specific events. Searchable by event name or ID, with pagination for large event catalogues. Events are listed by start date, earliest first — click **Sort** at the top of the list to show the latest events first. The order is kept as you page through the list. |
 | **Event schedules** | Limits to events within specific schedules. |
 | **Venues** | Limits to events at specific venues. |
 | **Companies** | Limits to specific companies (relevant in multi-company setups). |
@@ -280,3 +310,5 @@ By default, most reports honour the company's payment mode setting and only show
 ### Data Freshness
 
 Reports display a **synced** timestamp in the top bar showing when the data was last loaded. Click **Refresh** to reload the data with the latest information. Some reports use temporary tables that are regenerated periodically — if the data appears stale, refreshing will trigger a rebuild.
+
+While a report is being rebuilt, the data area shows **Your report is currently being generated.** and checks for results automatically. If nothing appears after a few minutes, click the **refreshing** link in the message below it to try again.

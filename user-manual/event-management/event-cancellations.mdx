@@ -5,15 +5,15 @@ description: "How to cancel events and manage the impact on orders, refunds, and
 
 ## Overview
 
-- Cancelling an event is an **irreversible** action that permanently changes the event's status to **Cancelled**.
+- Cancelling an event changes its status to **Cancelled**. If you cancel an event by mistake, or it goes ahead after all, you can [uncancel it](#uncancelling-an-event).
 - When an event is cancelled, it is immediately taken off sale and hidden from all listings.
 - Customers are **not** automatically refunded or notified when an event is cancelled — refunds and communications must be managed separately.
 - Existing orders remain intact after cancellation. Individual order items are not automatically cancelled or modified.
 - Cancellation requires the **Cancel** permission.
 
-<Warning>
-Once an event is cancelled, it cannot be put back on sale or published. This action cannot be undone.
-</Warning>
+<Note>
+While an event is cancelled, it can't be published or put on sale. To sell it again, [uncancel it](#uncancelling-an-event) first.
+</Note>
 
 ## What Happens When You Cancel
 
@@ -38,12 +38,12 @@ Cancelling an event applies the following changes in a single operation:
 
 Open the event dashboard for the event you want to cancel. Where the cancel option sits depends on whether the event has been published:
 
-- **Published events** — click **Change event status**, then click **Cancel event** under **Permanent status updates**.
-- **Draft events** — click **Cancel event** in the actions at the top of the dashboard. This lets you retire a draft that will never go on sale. <Tip>Cancelling drafts from the dashboard actions added in Release 47</Tip>
+- **Published events** — click **Change event status**, then click **Cancel event**.
+- **Draft events** — click **Cancel event** in the actions at the top of the dashboard. This lets you retire a draft that will never go on sale.
 
 A **Cancel event** button is also available at the bottom of the dashboard, next to **Issue refunds**, for any event that hasn't been cancelled.
 
-Each option opens the same confirmation. Review the help text — *"Cancelling the event will take it off sale, hide it from listings and update its status to cancelled. Customers will not be refunded or notified at this stage, this can be managed via the 'Issue refunds' section from the event dashboard."* — and the warning *"This action is irreversible and once cancelled, the event can no longer be put on sale."*, then click **Confirm** to cancel the event.
+Each option opens the same confirmation. Review the help text — *"Cancelling the event will take it off sale, hide it from listings and update its status to cancelled. Customers will not be refunded or notified at this stage, this can be managed via the 'Issue refunds' section from the event dashboard."* — then click **Confirm** to cancel the event.
 
 <Note>
 The cancel options are only available if the event has not already been cancelled and you have the Cancel permission.
@@ -59,6 +59,26 @@ Multiple events can be cancelled at once by selecting them from the event listin
 
 <Note>
 If your company has the **past events editing limitation** enabled, events that have already passed their end date cannot be cancelled. The cancel option will not appear for these events.
+</Note>
+
+## Uncancelling an Event
+
+<Tip>Uncancelling events added in Release 49</Tip>
+
+If an event was cancelled by mistake, or goes ahead after all, you can uncancel it from its event dashboard. Uncancelling doesn't put the event straight back on sale — it stays off sale and hidden, so you can check everything is ready before customers can see it and buy tickets again.
+
+1. Open the event dashboard and click **Uncancel event** — it's in the actions at the top of the dashboard, and at the bottom of the dashboard next to **Issue refunds**.
+2. Review the confirmation: *"Uncancelling the event will change its status back to published. It will stay off sale and hidden from listings, so you can decide when to put it back on sale and make it visible again via 'Change event status' on the event dashboard."*
+3. Click **Confirm**.
+
+The event's status changes to **Published** — even if it was a draft when it was cancelled — and a timestamped note is added to the event's internal notes (e.g. "Uncancelled 2025-01-16 09:15:00"). When you're ready, use **Change event status** to put the event back on sale and make it visible again.
+
+Uncancelling doesn't reverse anything you did after cancelling: refunded or cancelled tickets stay refunded or cancelled, and no emails are sent to customers.
+
+To uncancel an event you need both the **Cancel** and **Publish** permissions, and you must be able to edit the event's settings — otherwise the button is hidden or disabled. Events linked with DTCM must be synchronised with DTCM before they can be uncancelled.
+
+<Note>
+If your company uses [resale](/user-manual/resale/introduction), the confirmation also reminds you: *"This only pauses primary sales. Resale listings remain available unless you disable resale in the event's resale settings."*
 </Note>
 
 ## Managing Refunds

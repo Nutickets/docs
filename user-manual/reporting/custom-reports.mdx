@@ -11,16 +11,17 @@ Every custom report is based on one of the default report types. You start with 
 
 ## Creating a Custom Report
 
-1. Open any default report (or an existing custom report you want to base a new one on).
+1. On the reports listing page, click **Edit** on the default report you want to start from. The report opens in [edit mode](/user-manual/reporting/using-reports#editing-a-report).
 2. Adjust the report to your needs — select the fields you want, apply filters, set groupings and intervals, configure sort order.
-3. Click **Save as Custom Report** in the action bar.
-4. Enter a **name** for the report and an optional **description**.
-5. Click **Save**.
+3. Click **Run report** to check the results.
+4. Click **Save custom report** in the top bar.
+5. Enter a **Name** for the report and an optional **Description**.
+6. Click **Submit**.
 
 The report is saved with all of your current settings and appears in the **custom reports** section of the reports listing page.
 
 <Note>
-If you are viewing an existing custom report, you can also use the **Duplicate Custom Report** option from the dropdown menu. This creates a new custom report with all the same settings, which you can then modify independently.
+**Save custom report** only appears once you have run the default report with changes. If you are working in an existing custom report, use **Duplicate custom report** from the **Save changes** dropdown instead. This creates a new custom report with all the same settings, which you can then modify independently.
 </Note>
 
 ## What Gets Saved
@@ -46,31 +47,35 @@ Custom reports save filter *values*, not just filter types. If you save a report
 
 ## Editing a Custom Report
 
+<Tip>Editing from the reports listing and running reports on demand added in Release 49</Tip>
+
 To update a custom report's settings:
 
-1. Open the custom report.
+1. On the reports listing page, click **Edit** on the custom report. It opens in [edit mode](/user-manual/reporting/using-reports#editing-a-report), with the **Filters** and **Fields** panels open and no data loaded yet.
 2. Make your changes to fields, filters, groupings, or any other settings.
-3. Click **Save Changes** from the dropdown menu.
+3. Click **Run report** to preview the results.
+4. Click **Save changes** in the top bar.
+
+The saved report then reopens in view mode with its results. You can also make changes after opening the report with **View** — expand the **Filters** or **Fields** tab at the side of the page, then click **Save changes** in the same way.
 
 To rename a custom report or change its description:
 
-1. Open the custom report.
-2. Select **Edit Report** from the dropdown menu.
-3. Update the **name** or **description**.
-4. Click **Save**.
+1. Select **Edit information** from the **Save changes** dropdown on the report, or from the report's actions menu on the reports listing page.
+2. Update the **Name** or **Description**.
+3. Click **Submit**.
 
 <Note>
-After making changes to a custom report's fields, filters, or groupings, the export button is disabled until you save. This prevents exporting stale data that doesn't match what you see on screen. Save your changes first, then export.
+After changing a custom report's fields, filters, or groupings, the download button is disabled until you click **Refresh** to load results that match your changes. On custom reports the button reads **Save and Download** — if the report has unsaved changes, choosing a format saves them to the report first, then starts the export.
 </Note>
 
 ## Undoing Changes
 
-If you have modified a custom report but haven't saved yet, select **Undo Changes** from the dropdown menu to revert all unsaved modifications and return to the last saved state.
+If you have modified a custom report but haven't saved yet, select **Undo changes** from the **Save changes** dropdown to revert all unsaved modifications and return to the last saved state.
 
 ## Deleting a Custom Report
 
-1. Open the custom report.
-2. Select **Delete** from the dropdown menu.
+1. On the reports listing page, open the actions menu on the custom report.
+2. Select **Delete**.
 3. Confirm the deletion.
 
 Deleting a custom report removes the saved configuration only. No underlying business data (orders, transactions, customers, etc.) is affected. Any scheduled reports based on the deleted custom report will stop running.

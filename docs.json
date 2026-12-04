@@ -272,6 +272,16 @@
                 ]
               },
               {
+                "group": "Loyalty",
+                "pages": [
+                  "user-manual/loyalty/overview",
+                  "user-manual/loyalty/earning-points",
+                  "user-manual/loyalty/tiers-and-benefits",
+                  "user-manual/loyalty/managing-members",
+                  "user-manual/loyalty/customer-experience"
+                ]
+              },
+              {
                 "group": "Reporting",
                 "pages": [
                   "user-manual/reporting/fundamentals",

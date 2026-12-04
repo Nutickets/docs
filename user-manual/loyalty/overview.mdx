@@ -1,0 +1,112 @@
+---
+title: "Loyalty Programme"
+description: "Reward customers with points for their purchases, move them through tiers as their points grow, and unlock benefits such as discounts, exclusive tickets and early presale access."
+---
+
+## Overview
+
+<Tip>New in Release 49</Tip>
+
+The loyalty programme rewards customers with points when they buy from your shop or box office. As a customer's points grow they move up through **tiers**, and each tier can unlock benefits — an automatic discount, tickets only tier members can buy, or early access to a presale.
+
+You decide how customers join, how much they need to spend to earn a point, which sale items earn points, and whether points reset after a set period. Customers see their tier, benefits, points and progress to the next tier in their account, and are invited to join from the basket and checkout if they haven't already.
+
+<Note>
+Loyalty requires the **Loyalty** feature to be enabled for your company. If you don't see **Loyalty settings** in your settings, contact your account manager to request access. Tiers are built from [customer groups](/user-manual/customer-management/customer-groups), so you also need customer groups enabled to create tiers and use a [grace period](/user-manual/loyalty/earning-points#keeping-tiers-after-a-reset-grace-period).
+</Note>
+
+## Use Cases
+
+<Accordion title="Rewarding regular attendees">
+  Set an earning rate of 1 point per £1 and create Bronze, Silver and Gold tiers at 1,000, 5,000 and 25,000 points. Restrict an [auto-apply discount code](/user-manual/basket-codes/discount-codes#auto-apply-discount-codes) to the Gold tier so your best customers get their discount without entering a code.
+</Accordion>
+
+<Accordion title="Early access for top customers">
+  Restrict a [presale](/user-manual/event-management/sales-periods#restricting-a-presale-to-customer-groups) to your highest tiers so those customers can buy before general sale opens. Customers in lower tiers see the event as unavailable until a period they can access starts.
+</Accordion>
+
+<Accordion title="A season-based programme">
+  Set a **Points reset period** of 12 months so each customer's points go back to zero a year after they joined. Add a **Grace period** so customers keep the tier they earned while they build their points back up in the new season.
+</Accordion>
+
+<Accordion title="Bringing in members from another system">
+  Use the [Loyalty Member Import](/user-manual/data-imports/import-types#loyalty-member-import) to enrol existing customers with their current points, and keep points in step with activity outside the platform using the [Adjust loyalty points](/api-reference/loyalty/adjust-loyalty-points) API.
+</Accordion>
+
+## How It Works
+
+Loyalty connects four parts of the platform:
+
+| Part | What it does | Where it's configured |
+|------|--------------|-----------------------|
+| **Enrolment** | Decides whether customers join automatically or are invited to opt in. Only enrolled customers earn points and hold tiers. | **Settings > Loyalty settings** |
+| **Points** | Awarded when an order completes, based on what the customer paid for sale items that earn points. Refunds take points back. Points can optionally reset after a set period. | **Settings > Loyalty settings**, and each sale item's **Purchase settings** |
+| **Tiers** | Automatic [customer groups](/user-manual/customer-management/customer-groups) with a single **Loyalty points** rule. Customers move between tiers as their points change. | **Customer groups**, or **Create tier** in loyalty settings |
+| **Benefits** | Whatever you restrict to a tier — discount codes, sale items and presales. | The discount code, sale item or sales period itself |
+
+A typical customer journey looks like this:
+
+```
+1. Customer joins the programme
+   └── Automatically, or by opting in from their account, the basket or checkout
+
+2. Customer completes an order
+   └── Points awarded for qualifying items, at your earning rate
+
+3. Points cross a tier's minimum
+   └── Customer is added to the tier (welcome email and webhook, if configured)
+   └── Tier benefits now apply: discounts, restricted items, presales
+
+4. Points reset at the end of their period (optional)
+   └── Balance returns to zero
+   └── Customer keeps their tier until the grace period ends (optional)
+```
+
+## Setting Up Loyalty
+
+1. Navigate to **Settings > Loyalty settings**.
+2. Choose an **Enrolment mode** — **Auto-enrol** or **Opt-in**.
+3. Enable each currency customers should earn in, and set the **Spend needed to earn 1 point**.
+4. Decide whether **Sale items earn points by default**, and override individual sale items where needed.
+5. Optionally set a **Points reset period** and **Grace period**.
+6. Click **Submit**. When you switch loyalty on, you're prompted to create tiers.
+7. Create your tiers and add a description of each tier's benefits.
+8. Restrict discount codes, sale items or presales to your tiers to deliver the benefits.
+
+Each step is covered in detail on the following pages:
+
+- [Earning Points](/user-manual/loyalty/earning-points) — enrolment modes, earning rates, which items earn, and points resets
+- [Tiers and Benefits](/user-manual/loyalty/tiers-and-benefits) — creating tiers and turning them into rewards
+- [Managing Loyalty Members](/user-manual/loyalty/managing-members) — viewing and adjusting customers' points, importing members, reporting and the API
+- [Customer Experience](/user-manual/loyalty/customer-experience) — what customers see in the shop and their account
+
+## Switching Loyalty Off and On
+
+Setting the **Enrolment mode** to **Disabled** switches the programme off. While it's off:
+
+- No points are earned, and the loyalty prompts disappear from the basket, checkout and customer accounts.
+- Everyone is removed from their tiers, so tier benefits stop applying.
+- Customers keep their points balances, and their enrolment choices are remembered.
+
+Switching loyalty back on puts customers back into the tiers their points qualify for.
+
+<Warning>
+Switching loyalty off removes everyone from their tiers, and switching it on adds them back. Both send a [Loyalty tier changed](/user-manual/technical/webhooks#loyalty-tier-changed) webhook for every tier member, and switching on also sends tier welcome emails again. To avoid them, switch off each tier's **Send email when customer added** and disable any loyalty tier webhooks first.
+</Warning>
+
+## Related Pages
+
+<CardGroup cols={2}>
+  <Card title="Earning Points" icon="coins" href="/user-manual/loyalty/earning-points">
+    Configure enrolment, earning rates, qualifying items and points resets.
+  </Card>
+  <Card title="Tiers and Benefits" icon="ranking-star" href="/user-manual/loyalty/tiers-and-benefits">
+    Create tiers and reward the customers in them.
+  </Card>
+  <Card title="Managing Loyalty Members" icon="user-gear" href="/user-manual/loyalty/managing-members">
+    View and adjust customers' points, import members and report on activity.
+  </Card>
+  <Card title="Customer Experience" icon="user" href="/user-manual/loyalty/customer-experience">
+    How customers join, earn and track their progress in the shop.
+  </Card>
+</CardGroup>

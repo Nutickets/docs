@@ -26,8 +26,6 @@ One inventory item can be assigned to multiple events, creating a separate sale 
 
 ### Assigning an Existing Item to an Event
 
-<Tip>Search by ID added in Release 47</Tip>
-
 To reuse an item on another event, add it from that event's dashboard — for example with **Add tickets** — and choose the **Assign existing item** tab. The **Select existing item** list shows each item with its sale item ID (for example **#1234**), and not every match is listed at once. Search by name, sale item ID, or inventory item ID to find the one you need — an ID can be typed with or without the **#**.
 
 ### What's Shared
@@ -190,6 +188,11 @@ While any item in the basket has the setting turned on, the SZÉP card option is
 - **Where it appears** — The setting is shown once SimplePay is added to your account, before it's switched on, so items can be prepared ahead of time. It's available on tickets, products, bundles, season tickets, guest lists, and [donations](/user-manual/sale-items/donations), and on [resale fees](/user-manual/resale/resale-fees) and [refund protection fees](/user-manual/refund-protection/alternative-providers#creating-refund-protection-fee-items).
 - **Applying it to many items** — Like other purchase settings, it can be applied to related sale items when you save (see [Bulk Updates](#bulk-updates)). Copying an event, or assigning an existing item to another event, keeps the setting.
 - **Checking your setup** — The [Event sale item report](/user-manual/reporting/default-reports#event-sale-item-report) has a **Prohibits SZÉP payments** column and filter.
+- **Fee items when fees can't be paid by SZÉP** — If **Prevent fee collection via SZÉP** is turned on in your SimplePay settings, the setting is locked on fee items, with the message *"This setting currently has no impact, as fees are globally prohibited from being paid via SZÉP."* See [Collecting Fees Separately](/user-manual/payments/payment-processors#collecting-fees-separately).
+
+<Note>
+If you use [Számlázz](/user-manual/integrations/szamlazz), the same **Purchase settings** also include **Exclude from Szamlazz documents**, which leaves the item off Számlázz invoices and receipts. See [Excluding Items From Documents](/user-manual/integrations/szamlazz#excluding-items-from-documents).
+</Note>
 
 ## Add-Ons
 

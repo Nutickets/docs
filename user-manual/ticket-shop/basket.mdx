@@ -155,6 +155,20 @@ Access codes unlock items -- they do not apply a price discount. Once an access 
 
 For creating and managing access codes, see [Access Codes](/user-manual/basket-codes/access-codes).
 
+## Loyalty Points
+
+<Tip>New in Release 49</Tip>
+
+If your company runs a [loyalty programme](/user-manual/loyalty/overview), the basket's order summary shows how many points the order will earn:
+
+| What the customer sees | When |
+|------------------------|------|
+| **Points awarded** | The customer has joined the programme, or will be enrolled automatically |
+| **Points you could earn**, with a **Join the loyalty programme** button | The customer is signed in but hasn't joined. Joining before checking out means the order earns the points. |
+| **Points you could earn**, with "Sign in to your account, or create one, to claim these points. Guest checkouts do not earn points." | The customer isn't signed in |
+
+The points line only appears when the order would earn points. See [Seeing Points in the Basket and Checkout](/user-manual/loyalty/customer-experience#seeing-points-in-the-basket-and-checkout) for details.
+
 ## Upsell Wizard
 
 The upsell wizard turns an event's item selection into a series of steps, so customers are shown products and other non-ticket items before they add anything to their basket.
@@ -182,6 +196,7 @@ The basket page shows customers everything they need before checking out:
 - **Title:** "Your basket"
 - Each item with its name, quantity, and price
 - Running order total
+- Loyalty points the order will earn (if [loyalty](#loyalty-points) applies)
 - Discount code section (if enabled)
 - Countdown timer
 - **Checkout** button
@@ -216,4 +231,5 @@ A summary of all company settings that affect basket behaviour:
 - [Checkout](/user-manual/ticket-shop/checkout) -- The checkout flow after the basket
 - [Discount Codes](/user-manual/basket-codes/discount-codes) -- Creating and managing discount codes
 - [Access Codes](/user-manual/basket-codes/access-codes) -- Creating and managing access codes
+- [Loyalty Programme](/user-manual/loyalty/overview) -- Earning points and tiers
 - [Order Modifications](/user-manual/order-management/order-modifications) -- Modifying existing orders

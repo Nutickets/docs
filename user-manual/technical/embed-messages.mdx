@@ -1,6 +1,6 @@
 ---
 title: "Embed Messages"
-description: "Complete reference for the data an embedded ticket shop sends to the website hosting it — control messages, basket expiry, tracking events, and seating plan events."
+description: "Complete reference for the data an embedded ticket shop sends to the website hosting it — control messages, sign-in failures, basket expiry, tracking events, and seating plan events."
 ---
 
 ## Overview
@@ -10,6 +10,7 @@ When your ticket shop runs inside an iframe on another website, the two pages ar
 This page documents every message the shop sends, so you know exactly what a site embedding your shop can see and act on. It is the reference to hand to a developer who needs to:
 
 - Close or reset the embed when the customer finishes buying, or when their basket expires
+- Notice when a customer you signed in with a [customer token](/integrate/identity/pre-authentication#option-2-the-customer-token) was not signed in after all
 - Feed shop activity into analytics tools that run on the host website rather than in the shop
 - Build a custom seating experience alongside the embedded seating plan
 
@@ -55,14 +56,21 @@ window.addEventListener('message', (event) => {
 ```
 
 <Note>
-If you use the generated embed script, `close`, `visit` and all seating plan messages are already handled for you — the script closes and resets the modal, follows visit links, and re-dispatches seating events as DOM events on the host page. You only need your own listener for tracking messages and basket expiry.
+If you use the generated embed script, `close`, `visit`, sign-in failure and all seating plan messages are already handled for you — the script closes and resets the modal, follows visit links, and re-dispatches sign-in failures and seating events as DOM events on the host page. You only need your own listener for tracking messages and basket expiry.
 </Note>
 
-### Getting a Starter Listener from the Embed Wizard
+### Getting a Ready-Made Tracking Script
 
-On **Step 2: Modal settings** of the embed wizard there is an **Add cross-site tracking script** toggle. When enabled, the generated embed code includes a ready-made tracking listener alongside the embed script. The toggle is on by default if your company has a Google Tag Manager code configured.
+<Tip>Data layer forwarding added in Release 49</Tip>
 
-The same snippet is available on its own from the **Tracking in iframes** link in your cookies and tracking settings, under the heading **Cross-site tracking pixels & tag manager**.
+The platform provides a ready-made tracking listener. It accepts tracking messages only from your shop's origin, takes the Google Analytics shaped ones, and pushes each into the host page's `dataLayer` for a Google Tag Manager container running on the host site — clearing the previous event's values first, so details do not carry over from one event to the next. Pixel shaped messages are not forwarded; handle those in a listener of your own if you need them.
+
+There are two places to get it:
+
+- **The embed wizard.** On **Step 2: Modal settings**, the **Add cross-site tracking script** toggle appends the script to the generated embed code. It starts switched on when your company has no Google Tag Manager code, or when your container is not set to both load and send tracking events inside iframes. When the shop's own container already tracks inside the embed, it starts switched off.
+- **Your cookies and tracking settings.** Once a Google Tag Manager code is entered, the **Cross-site tracking pixels & tag manager** panel shows the script with a **Copy code** button whenever your container is not set to both load and send tracking events inside iframes.
+
+For the recommended Google Tag Manager setup to pair with the script, see [Tracking Customers In and Out of an Embedded Shop](/user-manual/integrations/google-tag-manager#tracking-customers-in-and-out-of-an-embedded-shop).
 
 ## Message Reference
 
@@ -75,6 +83,7 @@ Beyond that marker, each message is identified by a property on `event.data`. A 
 | Close | `close: true` | The embed should be closed or reset |
 | Visit | `visit` object | A link needs to open outside the iframe |
 | Home | `home: true` | The customer used the home control in the embedded header |
+| Sign-in failure | `customerTokenSignInFailed: true` | The frame was given a customer token that the shop refused |
 | Basket expiry | `event: 'expire'` | The customer's basket timed out |
 | Tracking | `nuTracker: true` | A customer action worth tracking occurred |
 | Seating plan | `planReady`, `seatSelected`, `seatUnselected`, `GASelected`, `GAUnselected`, `error` | Seating plan state changed |
@@ -93,7 +102,7 @@ The reply does more than unlock the identifier: the shop takes the origin from t
 
 ### Which Host Page Receives Each Message
 
-Close and visit messages are broadcast, so they reach the host page in every setup.
+Close, visit and sign-in failure messages are broadcast, so they reach the host page in every setup.
 
 Every other message — tracking, basket expiry, seating and the session identifier — is addressed to a specific host origin, and is only delivered if the shop has been able to work out what that origin is. The shop resolves it in this order:
 
@@ -151,9 +160,33 @@ Create a link with the supplied `href` and `target` and click it, as shown in th
 
 Sent when the customer clicks the home control in the embedded header. Like `close`, it reports the intent and does nothing on its own.
 
+The message is only sent while the theme's **iFrame home button link type** is **Send postMessage**, which is the default. If it's set to the logo link, a custom URL or no link, the home button follows that setting and this message isn't sent — see [Setting Up the Home Button](/user-manual/cms/theme-and-branding#setting-up-the-home-button).
+
 What the control does inside the frame depends on `iframe-origin`. With it set — the generated embed script always sets it, to the frame's starting URL — the icon is a link that takes the customer back to where the embed began, and this message tells you it happened. Without it the icon is a plain button, the frame does not navigate, and the message is the only outcome: use it to drive whatever "back to the start" means on your page.
 
 The control is hidden entirely with `hideHome=1`. Left unset it appears only where `iframe-origin` is set, so a hand-built frame gets no home icon until you ask for one with `hideHome=0`.
+
+## Sign-In Failure
+
+<Tip>Sign-in failure message added in Release 49</Tip>
+
+```js
+{ customerTokenSignInFailed: true }
+```
+
+Sent when the frame loads a page carrying a [customer token](/integrate/identity/pre-authentication#option-2-the-customer-token) that the shop refuses — because it has expired, is not recognised, belongs to another company, or arrives from a device it is not bound to. The token does not sign anyone in — the frame carries on with whatever session it already had, usually as a guest — and the shop shows the customer **Authentication failed, invalid or expired token.**
+
+It is not sent when the customer was already signed in as the token's customer, because the refusal changes nothing for them.
+
+Use it to recover without the customer having to sign in themselves: request a fresh token from [Customer Single Sign-On](/api-reference/authentication/customer-single-sign-on) and reload the frame with it. See [When a Token Is Refused](/integrate/identity/pre-authentication#when-a-token-is-refused).
+
+When you use the generated embed script, it is re-dispatched on the host page as a `customerTokenSignInFailed` DOM event on `document`:
+
+```js
+document.addEventListener('customerTokenSignInFailed', () => {
+	// Request a new customer token, then reload the frame with it
+});
+```
 
 ## Basket Expiry
 
@@ -183,9 +216,25 @@ Every tracking message carries `nuTracker: true` and an `event` name. These mess
 | Google Analytics shaped | Always — regardless of the customer's cookie choice, and regardless of whether a Google Tag Manager code is configured on the shop |
 | Pixel shaped (Meta, Spotify, TikTok, X) | Only when that pixel is enabled with a pixel ID for the event **and** the customer has accepted all cookies |
 
-This is reflected in the wizard's own guidance: these messages *"don't require you to add your GTM or tracking code to the shop, they will always fire."*
+This is reflected in the wizard's own guidance: these messages *"don't require you to add your GTM or tracking code to the shop, they will always fire."* They are also unaffected by the [loading conditions](/user-manual/integrations/google-tag-manager#choosing-where-the-container-loads) that control where your own container and pixels run in the shop — pixel shaped messages are still sent from an embed whose pixels are not allowed to load there.
 
 Both shapes describe the same customer action, so when pixels are active you will receive more than one message per action. Google Analytics shaped messages use the `event` property as the event name. Pixel shaped messages carry an `action` property naming the action, while their `event` property holds the ad platform's event ID — which can be remapped per event in the shop's [tracking pixel settings](/user-manual/integrations/tracking-and-analytics#mapping-checkout-events).
+
+### Telling the Shapes Apart
+
+<Tip>Message source added in Release 49</Tip>
+
+Every tracking message carries `nuTrackerSource`, naming the tracker that produced it:
+
+| `nuTrackerSource` | Shape |
+|-------------------|-------|
+| `GoogleAnalyticsFour` | Google Analytics |
+| `MetaPixel` | Meta pixel |
+| `SpotifyPixel` | Spotify pixel |
+| `TiktokPixel` | TikTok pixel |
+| `XPixel` | X pixel |
+
+Check it before handling a message, so that a listener feeding one tool only acts on the shape meant for it.
 
 <Warning>
 Google Analytics shaped tracking messages reach the host page even when the customer has declined cookies in the shop. The shop's own tracking honours that choice, but the host site receives the data either way and is responsible for applying consent before passing it to any analytics tool.
@@ -353,7 +402,7 @@ The shop could not resolve your site's origin. This happens with hand-built ifra
 </Accordion>
 
 <Accordion title="Close and visit messages arrive but nothing else does">
-Close and visit are broadcast to any host page, while every other message is addressed to a specific origin. Receiving only these two confirms the origin could not be resolved — see above.
+Close, visit and sign-in failure are broadcast to any host page, while every other message is addressed to a specific origin. Receiving only these confirms the origin could not be resolved — see above.
 </Accordion>
 
 <Accordion title="Messages arrive from scripts other than the shop">

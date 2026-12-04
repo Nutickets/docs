@@ -134,6 +134,14 @@ The profile page lets customers update their personal details:
 
 After saving, the customer sees a confirmation: "Your details have been saved."
 
+### Confirming Email and Password Changes
+
+<Tip>Password confirmation added in Release 49</Tip>
+
+When a customer changes their email address or sets a new password, a **Confirm password** dialog asks for their current password before anything is saved (**Please confirm your password before continuing.**). An incorrect password shows **The provided password was incorrect.** and nothing is changed. Other profile edits save without the dialog.
+
+Customers who don't have a password — such as guest accounts or customers who only sign in with a [social login provider](#social-login-providers) — aren't asked, and neither is anyone when [single sign-on](#single-sign-on-sso) is enabled for the shop.
+
 <Note>
 If the customer's account is linked to an external system via SSO and the update fails to sync, they see a more specific message: "Your details have been saved internally, but there was an issue updating them in an external system associated with this account." The local changes are still saved -- only the external sync failed.
 </Note>
@@ -154,6 +162,20 @@ When the wallet feature is enabled, customers have a dedicated area to manage th
 - **Claim gift vouchers** by entering a voucher code
 
 For full details on how balances, top-ups, and cash outs work, see the [Account Balances](/user-manual/account-balances/top-ups) documentation.
+
+## Loyalty
+
+<Tip>New in Release 49</Tip>
+
+If your company runs a [loyalty programme](/user-manual/loyalty/overview), signed-in customers have a **Loyalty** item in their account menu. The **Loyalty** page shows their tier and its benefits, their points, how many points they need to reach the next tier, when their points reset, and their full points history. Customers in a tier also see a loyalty card on their account overview, with a **View more info** link to the page.
+
+Depending on how customers join, they are either enrolled automatically or asked whether they want to collect points the first time they open their account. They can opt out, or rejoin, from **Account details** > **Settings** under **Loyalty programme**.
+
+See [Loyalty: Customer Experience](/user-manual/loyalty/customer-experience) for everything customers see.
+
+<Note>
+Guest users can't join the loyalty programme or earn points.
+</Note>
 
 ## Guest Users
 
@@ -193,5 +215,6 @@ Restricted content is commonly used alongside [customer groups](/user-manual/cus
 - [Customer Management](/user-manual/customer-management/managing-customers) -- Admin-side customer management
 - [Customer Groups](/user-manual/customer-management/customer-groups) -- Grouping customers for access control and pricing
 - [Account Balances](/user-manual/account-balances/top-ups) -- Top-ups and balance management
+- [Loyalty Programme](/user-manual/loyalty/overview) -- Points, tiers and rewards for customers
 - [Item Transfers](/user-manual/event-management/item-transfers) -- Transferring tickets between customers
 - [Marketing Preferences](/user-manual/notifications/email-settings) -- Email notification settings

@@ -63,9 +63,11 @@ For orders with more than a few items, the refund form offers a **Bulk** toggle 
 For orders paid with [split payments](/user-manual/payments/split-payments), the refund is automatically distributed proportionately across the original payment transactions. For example, if a customer paid 60% by card and 40% by wallet, a refund of any item is split 60/40 across those payment methods.
 </Note>
 
-### Refunding Cancelled or Partially Refunded Items
+<Note>
+For orders created through an [order modification](/user-manual/order-management/order-modifications), an online refund also returns the **Previous order balance carried forward** to the card or other online payment that originally paid for it. See [How the Balance from Previous Order is Treated](/user-manual/order-management/order-modifications#how-the-balance-from-previous-order-is-treated).
+</Note>
 
-<Tip>New in Release 47</Tip>
+### Refunding Cancelled or Partially Refunded Items
 
 A cancelled item is no longer a dead end. If an item still has money attached to it, you can issue a refund against it even after it has been cancelled or after part of its value has already been refunded. This supports several common situations:
 
@@ -225,6 +227,7 @@ For situations where you need to refund or cancel many orders at once — such a
 
 | Filter | Description |
 |--------|-------------|
+| **Order type** | **All orders** (the default), **Primary** (leaves out orders bought through resale), **Resale** (only orders bought through resale), or **Modified** (only orders created through an [order modification](/user-manual/order-management/order-modifications)). <Tip>Order type filter added in Release 49</Tip> |
 | **Payment method** | Only show orders paid with a specific payment method |
 | **Sales channels** | Only show orders from a specific channel (online, box office, import, API, invoice, kiosk) |
 | **Cancelled orders** | **Show** (the default) lists every order. **Show only** lists orders whose items for the event have all been cancelled — a refund also cancels items, so refunded orders are included. **Hide** lists only orders that still have live items for the event. See [Cancelling Now, Refunding Later](#cancelling-now-refunding-later). <Tip>New in Release 48</Tip> |
@@ -267,7 +270,7 @@ Each order in the list shows badges so you can see where it stands before you se
 | **Protected** | The customer bought refund protection for the order. |
 | **Claimed** | A refund protection claim has been paid out on the order. |
 
-The **Protected** and **Claimed** badges only appear when [Protect Group](/user-manual/refund-protection/protect-group) or [manual refund protection](/user-manual/refund-protection/alternative-providers) is enabled. Orders containing resale tickets are also labelled **Resale**, and orders created through an [order modification](/user-manual/order-management/order-modifications) are labelled **Modified**.
+The **Protected** and **Claimed** badges only appear when [Protect Group](/user-manual/refund-protection/protect-group) or [manual refund protection](/user-manual/refund-protection/alternative-providers) is enabled. Orders containing resale tickets are also labelled **Resale**, and orders created through an [order modification](/user-manual/order-management/order-modifications) are labelled **Modified**. Modified orders can be refunded in bulk like any other order — with **Refund online**, the balance carried forward from the original order goes back to the payments that originally paid for it (see [Refunding a Modified Order](/user-manual/order-management/order-modifications#how-the-balance-from-previous-order-is-treated)). <Tip>Bulk refunds of modified orders added in Release 49</Tip>
 
 Which orders you can select depends on the refund type. Orders that can't be selected are shown struck through, and switching the refund type automatically deselects any orders the new type can't act on.
 
@@ -286,7 +289,6 @@ The page loads up to 500 orders at a time. Orders that still have live tickets f
 Some orders can be selected but fail when processed, with the reason shown on the [Bulk Refund Status](#following-a-bulk-refund-in-real-time) page:
 
 - Orders containing resale tickets can only be processed with **Cancel items** — any other refund type fails with **We're currently unable to refund resale order items.** When your selection includes resale orders, the page reminds you that cancelling voids the tickets without returning any money. With **Cancel items** and restocking selected, their places are released back onto the primary market. See [Cancelling Resale Tickets](#cancelling-resale-tickets).
-- Tickets carried over through an order modification can't be refunded or cancelled in bulk — the order fails with **We're currently unable to refund modified order items.** Process these orders individually from the order page.
 </Note>
 
 ### Cancelling Now, Refunding Later
@@ -305,8 +307,6 @@ Stock is only adjusted when items are first cancelled, so decide on **Restock it
 </Note>
 
 ### Following a Bulk Refund in Real Time
-
-<Tip>Real-time status page added in Release 47</Tip>
 
 Every bulk refund has its own **Bulk Refund Status** page, reached automatically after you submit or from the **View status** link on the Bulk refund page. The page refreshes itself while the batch is running, so you can leave it open and watch orders resolve. You can also return to it later using the same link — the URL is tied to the batch.
 

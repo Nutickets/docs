@@ -31,6 +31,29 @@ As you select products, a footer shows how many items are selected and their tot
 Quantities can't go above the product's remaining stock — the **+** button greys out at the limit, and typing a higher number in the **Quantity** sheet shows the remaining amount instead of applying it.
 </Note>
 
+### Entering a Custom Price
+
+<Tip>Custom price entry added in Release 49</Tip>
+
+Products with **Custom price** turned on in the [admin panel](/user-manual/epos/shops-products-users#pricing) can be sold at a price staff enter at the till, rather than at their set price. These products show a pencil icon next to their price on **Select products**.
+
+1. Tap the price (or the pencil icon) on the product
+2. A sheet titled with the product name opens, with the **Unit price** field filled in with the product's current price
+3. Type the price for one unit and confirm with the keyboard's done key
+
+The price you enter is the price of each unit, so a quantity of three at a custom price of £4.00 adds £12.00 to the total. If the product wasn't selected yet, confirming the price adds one of it to the selection; if it was, the quantity stays the same and only the price changes. You can tap the price again to change it at any time while selecting.
+
+The custom price carries through to the selection footer total, the [basket](#the-basket), the [customer display](/mobile-apps/epos-pro/introduction#second-screen-support), and the order sent to the platform. Changing the quantity with **+** / **−** or the **Quantity** sheet keeps the custom price, but reducing the product to zero removes it — adding the product again starts from its set price.
+
+| Message in the sheet | What it means |
+|----------------------|---------------|
+| *"Enter a valid price"* | The price is empty, zero, or too large — it must be more than zero. The field only accepts as many decimal places as the currency allows. |
+| *"Exceeds the customer's available credit"* | A customer has tapped their tag on **Select products** to check their balance (see below), and the new price would take the selection over that balance. |
+
+<Note>
+The pencil icon isn't shown for products that have no price in the EPOS currency, are out of stock, or are outside their sale dates. It's also hidden while [Auto Sale](#auto-sale) is on — auto sale always sells the product at its set price. Prices can only be changed on **Select products**; the basket shows the custom price but doesn't let you edit it.
+</Note>
+
 ### Which Products Can Be Sold
 
 | What you see | What it means |

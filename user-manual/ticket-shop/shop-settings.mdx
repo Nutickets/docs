@@ -44,6 +44,19 @@ In partial mode, choose the pages to block under **Disabled pages**, then click 
 
 Disabled pages are also hidden from your shop's [menus](/user-manual/cms/menus), so customers aren't shown links they can't use. Event pages, checkout, and customer accounts stay available, so customers can still buy through direct event links or your [website integration](/user-manual/technical/iframe-embeds).
 
+### Links to a Disabled Events Listing
+
+<Tip>Hiding links to a disabled events listing added in Release 49</Tip>
+
+Disabling **Events listing** blocks the browse page and the [schedule listing pages](/user-manual/event-management/schedules#schedule-listing-page) built on it, so the shop also stops pointing customers there:
+
+- **Back to event listing page**, **Continue shopping** and **Search for events** buttons are removed from the basket, checkout, order confirmation and account pages.
+- **View more dates** links in the basket, and links from an event to its schedule's listing page, are removed.
+- The basket's event search no longer offers a **View all *n* events** link to the browse page.
+- Event cards for scheduled events link to the event page instead of the schedule listing page. See [Schedules](/user-manual/event-management/schedules#how-scheduled-events-appear-on-event-cards).
+
+Inside an [embedded checkout](/user-manual/technical/iframe-embeds#links-back-to-your-events) these links are handled differently whatever your visibility settings, because the customer browses events on your own website.
+
 ### Sending Customers Somewhere Else
 
 Use **Discovery URL** to choose where customers go when they reach a disabled page, such as your main website's events page.
@@ -52,6 +65,24 @@ Use **Discovery URL** to choose where customers go when they reach a disabled pa
 - **Without one**, customers see a **Page disabled** screen reading *"This shop page has been disabled."* In partial mode, the screen has a **Back** button.
 
 Inside an embedded checkout, the discovery URL opens in the whole browser window rather than inside the frame. Without a discovery URL, the **Page disabled** screen offers **Close** instead.
+
+### Focused Mode
+
+<Tip>Focused mode added in Release 49</Tip>
+
+Focused mode strips the shop down to the buying journey. Turn on **Focused mode** (*"Hide the shop's header and footer."*) and click **Submit**. It suits a shop that customers only reach from your own website, where your header, menus and footer belong to that site rather than the ticket shop.
+
+Focused mode is only offered in partial mode. With it on:
+
+- The shop's top bar, main navigation and footer are hidden on every page, so customers no longer see your shop's menus, search or footer links.
+- The [checkout header](/user-manual/cms/theme-and-branding#checkout-header) takes their place: a compact bar with a back button, a home button, the basket countdown and a profile menu. Click **Checkout header options** under the toggle to configure it in your theme settings.
+- In your [theme settings](/user-manual/cms/theme-and-branding), **Menu options** and **Footer options** can't be edited and show *"When focus mode is enabled these settings are unavailable."*, with a **Focused mode** button that brings you back here.
+
+With focused mode off, the shop shows its normal header and footer, and the checkout header only appears inside embedded checkouts.
+
+<Note>
+Focused mode doesn't apply to [box office](/user-manual/box-office/introduction), which keeps its usual layout. If the checkout header's **Show checkout header** setting is **In iFrame** or **Hide**, focused mode still hides the header and footer but no checkout header is shown in their place.
+</Note>
 
 <Note>
 If your company is a child of another company, fully disabling the shop works differently. With global login enabled, customers are redirected to the parent company's shop, and the page notes that you should *"configure your parent shop's visibility settings"*. With global login disabled, the shop can't be fully disabled, because customers would no longer be able to sign in, so the page recommends partial mode. In both cases the settings can't be changed here. Contact your account manager to change the mode.

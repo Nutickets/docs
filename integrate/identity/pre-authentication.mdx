@@ -160,6 +160,28 @@ It is shown in whichever of the shop's languages best matches the visitor's brow
 That message is customer-facing, so a token bug is visible to the people using your site rather than only to you. Check `customerTokenExpiresAt` before appending a token, and stop appending one you know to be stale rather than letting the shop reject it.
 </Warning>
 
+### Detecting a Refusal in a Frame
+
+<Tip>Refusal message to the host page added in Release 49</Tip>
+
+A frame is isolated from your page, so the message above is the only sign inside it that sign-in did not take. To let your page react too, the frame tells it: when it loads with a token the shop refuses, it posts `{ customerTokenSignInFailed: true }` to the page hosting it. It is sent in exactly the cases where the customer sees the message, so not when they were already signed in as that customer.
+
+Some refusals, such as a customer changing network or device, cannot be foreseen from `customerTokenExpiresAt`. Listen for the message and treat it as the cue to call [Customer Single Sign-On](/api-reference/authentication/customer-single-sign-on) again and reload the frame with the new token. Limit this to one retry, so a token that keeps being refused cannot reload the frame indefinitely.
+
+```js
+window.addEventListener('message', (event) => {
+	if (event.origin !== 'https://tickets.example.com') {
+		return;
+	}
+
+	if (event.data.customerTokenSignInFailed) {
+		// Ask your server for a fresh customer token, then reload the frame with it
+	}
+});
+```
+
+The message is sent to any page hosting the frame, with no setup on your side. With the generated embed script you can listen for the `customerTokenSignInFailed` DOM event on `document` instead. See [Sign-In Failure](/user-manual/technical/embed-messages#sign-in-failure) in the embed message reference.
+
 ### Revoking a Token
 
 Signing out of the shop does not revoke the token and does not notify you. If your site continues appending the same token afterwards, the customer is signed back in.

@@ -43,7 +43,7 @@ Each customer in the list has quick-access buttons and a dropdown menu:
 
 ## Viewing a Customer Profile
 
-Click a customer's name to open their profile page. The profile is split into a main content area showing personal information and a sidebar with action cards and quick links.
+Click a customer's name to open their profile page. Actions for the customer sit at the top of the page, next to their name. Below them, the profile is split into a main content area showing personal information and a sidebar with the customer's loyalty points (if loyalty is switched on) and account balances.
 
 ### Personal Information
 
@@ -76,29 +76,47 @@ A notes section allows admins to add free-text annotations to a customer record.
 
 If marketing data capture questions are configured, the profile shows the customer's responses in a grid. Each answer includes when it was last updated. If a question's text has changed since the customer answered, an info icon shows the original question text they responded to.
 
-### Sidebar Actions
+### Profile Actions
 
-The sidebar provides quick access to related features and data. Each card links to a panel, page, or action:
+<Tip>Profile actions simplified in Release 49</Tip>
 
-| Action | Description |
+The buttons at the top of the profile cover what you'll most often do with a customer:
+
+| Button | Description |
 |--------|-------------|
+| **Merge customer** | Opens the [merge workflow](/user-manual/customer-management/merging-customers). Only available if the merge feature is enabled. Disabled with a tooltip if the customer belongs to a different company. |
 | **Edit** | Opens the customer edit form. |
-| **View Data Capture** | Opens a panel showing the customer's responses to data capture questions. Only appears if data capture fields exist. |
-| **Check Email Logs** | Opens a panel listing emails sent to this customer. |
-| **Create Order** | Opens box office mode to start a new order for this customer. |
-| **Merge Customer** | Opens the [merge workflow](/user-manual/customer-management/merging-customers). Only available if the merge feature is enabled. Disabled with a tooltip if the customer belongs to a different company. |
-| **Orders** | Opens a panel listing the customer's orders, with export options. Disabled if the customer has no orders. |
-| **Transactions** | Opens a panel listing payment transactions. Disabled if no transactions exist. |
-| **Customer Groups** | Opens a panel showing which [customer groups](/user-manual/customer-management/customer-groups) this customer belongs to, with a button to force re-sync membership. Only appears if customer groups are enabled. |
-| **Tickets** | Opens a panel listing purchased tickets with barcode, timeslot, status, and export options. |
-| **Products** | Opens a panel listing purchased products. Only appears if product sales are enabled. |
-| **Guest Lists** | Opens a panel listing guest list entries. Only appears if guest list sales are enabled. |
-| **Donations** | Opens a panel listing donations. Only appears if charities are configured. |
-| **EPOS Products** | Opens a panel listing EPOS purchases. Only appears if EPOS is enabled. |
+| **View** | Opens a menu of the customer's records and activity (see below). |
+| **Create order** | Opens box office mode to start a new order for this customer. Only shown to users who can sell in box office mode. |
+
+**Edit** and **Create order** are disabled, with the tooltip "This record is not accessible via the current company.", when the customer can't be edited from the company you're working in.
+
+The **View** menu opens a panel for each type of record:
+
+| Menu item | Description |
+|-----------|-------------|
+| **View data capture** | The customer's responses to data capture questions. Only appears if data capture fields exist. |
+| **View email log** | Emails sent to this customer. Only appears if you have permission to view email logs. |
+| **Orders** | The customer's orders, with export options. |
+| **Transactions** | Payment transactions. |
+| **Customer groups** | Which [customer groups](/user-manual/customer-management/customer-groups) this customer belongs to, with a **Re-sync all groups** button. Only appears if customer groups are enabled. |
+| **Tickets** | Purchased tickets with barcode, timeslot, status, and export options. |
+| **Products** | Purchased products. Only appears if product sales are enabled. |
+| **Guest lists** | Guest list entries. Only appears if guest list sales are enabled. |
+| **Donations** | Donations. Only appears if charities are configured. |
+| **Epos products** | EPOS purchases. Only appears if EPOS is enabled. |
 
 <Note>
-Action cards that reference data (Orders, Tickets, etc.) are disabled when the customer has no records of that type, so you can quickly see what activity exists at a glance.
+Menu items that reference data (Orders, Transactions, Tickets, etc.) are disabled when the customer has no records of that type, so you can quickly see what activity exists at a glance.
 </Note>
+
+### Loyalty
+
+<Tip>Loyalty added in Release 49</Tip>
+
+If your company runs a [loyalty programme](/user-manual/loyalty/overview), the top of the sidebar shows the customer's loyalty points, their tier, any points reset or grace period date, and their progress to the next tier. Click the points to add or remove points, with a preview of how the change affects their tier, or click **View transactions** to see their full points history. Loyalty points are kept separately from account balances and don't appear in the account balance tabs.
+
+See [Managing Loyalty Members](/user-manual/loyalty/managing-members) for full details.
 
 ### Account Balances
 
@@ -126,7 +144,7 @@ Data capture questions can also be configured at the event, schedule, or item le
 
 ## Editing a Customer
 
-Click **Edit** from the customer profile sidebar to open the edit form. The form is organised into sections, with some fields appearing conditionally based on your company's settings.
+Click **Edit** at the top of the customer profile to open the edit form. The form is organised into sections, with some fields appearing conditionally based on your company's settings.
 
 ### Profile Fields
 
@@ -169,7 +187,19 @@ Click **Submit** to save. The form validates all fields before submitting. If va
 Editing a customer's name or email updates their user account — this affects how they log in and how their name appears on all existing orders and purchases.
 </Note>
 
+## Managing Customers Through the API
+
 For programmatic customer management, use the [Customers](/api-reference/customers/retrieve-customers) API to create, retrieve, update, and delete customer records.
+
+### Creating Guest Customers
+
+<Tip>Guest customer creation added in Release 49</Tip>
+
+The [Create Customer](/api-reference/customers/create-customer) API can create a customer as a guest, so they can still check out as a guest in the shop. A guest only needs an email address — name and date of birth are optional, even if your company requires a date of birth, and a guest created without a name is named "Guest Customer". Guests can't log in, so no password can be set. The profile shows them with **Guest Customer** set.
+
+<Note>
+Updating a guest through the [Update Customer](/api-reference/customers/update-customer) API still needs a date of birth when your company requires one, as it does for any customer.
+</Note>
 
 ## Related Pages
 
@@ -179,6 +209,9 @@ For programmatic customer management, use the [Customers](/api-reference/custome
   </Card>
   <Card title="Customer Groups" icon="users" href="/user-manual/customer-management/customer-groups">
     Segment customers to control access to sale items and discount codes.
+  </Card>
+  <Card title="Loyalty" icon="coins" href="/user-manual/loyalty/managing-members">
+    View and adjust customers' loyalty points and tiers.
   </Card>
   <Card title="Account Balances" icon="wallet" href="/user-manual/account-balances/top-ups">
     Manage customer account balances, top-ups, and cash-outs.

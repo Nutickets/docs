@@ -87,6 +87,14 @@ Treat the identifier as short-lived and specific to the journey in progress: use
   Writing your own `<iframe>` means adding `parent-origin` set to your site's origin to the frame URL, and replying to the shop's handshake message. The same requirement governs tracking and seating plan messages. See [Embed Messages](/user-manual/technical/embed-messages).
 </Accordion>
 
+<Accordion title="Analytics need carrying too">
+  <Tip>Loading conditions for Google Tag Manager and pixels added in Release 49</Tip>
+
+  Moving the basket does not move the customer's analytics session. Inside our frame, browsers restrict the cross-site storage that Google Tag Manager and tracking pixels rely on, so tracking that runs there may miss events or fail to start, and the part of the journey spent in the frame can go unrecorded.
+
+  The company's **Cookies & tracking** settings can keep the journey in one piece: the shop's container can be set to load only when the shop is visited directly, while your pages run the same container and receive the frame's activity through a ready-made script. See [Tracking Customers In and Out of an Embedded Shop](/user-manual/integrations/google-tag-manager#tracking-customers-in-and-out-of-an-embedded-shop).
+</Accordion>
+
 <Accordion title="A basket link is single use">
   Once its order completes the link is spent, and it becomes invalid if the basket expires or contains an item for a cancelled event. [Basket Links](/user-manual/technical/basket-links#restrictions) lists every restriction.
 </Accordion>

@@ -27,7 +27,7 @@ These approaches can be combined: standalone events can be attached to existing 
 
 On a repeating events schedule, **Add events** opens the **Schedule repeats** modal instead — see [Creating Repeating Events](#creating-repeating-events).
 
-Only events that haven't ended and aren't already in a schedule are listed. Each is shown with its start and end date and time, so events on the same day — such as a matinee and an evening performance — can be told apart. <Tip>Event times added to the event list in Release 47</Tip>
+Only events that haven't ended and aren't already in a schedule are listed. Each is shown with its start and end date and time, so events on the same day — such as a matinee and an evening performance — can be told apart.
 
 ### Removing Events from a Schedule
 
@@ -45,6 +45,27 @@ Every schedule has a type that determines how events are displayed to customers:
 <Note>
   Mixed event schedules always have a listing page. Repeating event schedules
   can optionally enable a listing page.
+</Note>
+
+## How Scheduled Events Appear on Event Cards
+
+<Tip>View event information link added in Release 49</Tip>
+
+When scheduled events are grouped together — with **Group by event schedule** on an [event block](/user-manual/cms/blocks), or the **Group together** filter on the [browse page](/user-manual/ticket-shop/browsing-and-search) — a single card stands in for the schedule. Instead of one date, it shows how many dates are available (for example **12 dates available**), followed by two links that separate finding out about the event from booking it:
+
+| Link | Where it takes the customer |
+|------|-----------------------------|
+| **View dates & book** | For a mixed events schedule, or a repeating events schedule with a listing page: the [schedule listing page](#schedule-listing-page). For a repeating events schedule without a listing page: the event page, with the date picker and ticket selection already open. |
+| **View event information** | The event's page, to read about the event before choosing a date |
+
+**View dates & book** is shown whether or not the event is currently on sale, so customers can always reach the schedule's dates.
+
+<Note>
+If the events listing is disabled in [Shop visibility](/user-manual/ticket-shop/shop-settings#links-to-a-disabled-events-listing), schedule listing pages can't be reached, so **View dates & book** opens the event page instead — with ticket selection open if the event is on sale.
+</Note>
+
+<Note>
+**View event information** isn't shown when **Skip event listing page** is turned on in the **Event page options** of your [theme settings](/user-manual/cms/theme-and-branding), or when an [embed](/user-manual/technical/iframe-embeds) opens the sale item modal by default, because the event page would go straight to ticket selection. It isn't shown in [box office](/user-manual/box-office/introduction) either.
 </Note>
 
 ## Schedule Listing Page

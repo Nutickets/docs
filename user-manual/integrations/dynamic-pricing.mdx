@@ -38,8 +38,6 @@ The **Dynamic pricing** card only appears for companies on a plan that includes 
 
 ## Supported Events
 
-<Tip>Seated and timeslot events added in Release 47</Tip>
-
 Dynamic pricing works across the platform's main event shapes. The setup requirements differ by shape, and the dynamic pricing card shows the requirements that apply to your event before you enable it.
 
 | Event shape | What's required |
@@ -84,8 +82,6 @@ Changes saved in the dashboard apply on the next pricing run. While a ticket typ
 
 ## Keeping the Event in Sync
 
-<Tip>Background sync added in Release 47</Tip>
-
 Event changes are sent to DynamO automatically by a background task that runs **every 10 minutes** — there's no need to push updates manually after each edit.
 
 If you've changed an event's configuration and need those changes reflected sooner than the next automatic run, use **Re-sync** on the **Dynamic pricing** card. A confirmation explains when this is appropriate:
@@ -98,15 +94,11 @@ Because syncs are queued and processed in the background, a manual **Re-sync** c
 
 ### Fixing Missing Price Updates
 
-<Tip>Fix button added in Release 47</Tip>
-
 New prices reach the platform through a price update subscription with DynamO, which is set up automatically the first time an event in your account is synced. If that setup didn't complete, no price updates are received, and the **Dynamic pricing** card shows the warning *"There is currently an issue preventing DynamO price updates from being received."*
 
 Click **Fix** next to the warning to set up the subscription again. When it succeeds, you'll see *"DynamO price updates will now be received."* and the warning disappears. If it doesn't, you'll see *"We could not fix the issue. Please try again later."* **Fix** requires permission to edit events.
 
 ## Seated Events and Holds
-
-<Tip>New in Release 47</Tip>
 
 For [seated events](/user-manual/event-management/seated-events), [holds](/user-manual/seating-plans/holds) are taken into account when the available capacity for each price band is calculated. Seats placed on hold are treated as unavailable, so the demand the engine reacts to reflects only the seats customers can actually buy — held inventory doesn't inflate or distort the picture. Releasing a hold returns those seats to the available capacity at the next sync.
 
@@ -126,8 +118,6 @@ The next time the pricing strategy runs, it may adjust the price again. To preve
 
 ## Showing Customers a Demand-Based Badge
 
-<Tip>New in Release 47</Tip>
-
 When a ticket is dynamically priced, customers see a **Demand based price** badge throughout the shop and checkout, so they understand the price reflects demand and may change. The badge carries a tooltip that adapts to the customer's stage:
 
 | When | Tooltip |
@@ -144,8 +134,6 @@ When viewing an order that contains an item purchased at a dynamically calculate
 Clicking the badge opens the [pricing history](/user-manual/sale-items/pricing-history) panel scoped to that ticket type and currency, with the price record that applied at the time of purchase highlighted.
 
 ## Reporting on Revenue Impact
-
-<Tip>New in Release 47</Tip>
 
 To measure what dynamic pricing is contributing, use the **Dynamic pricing uplift** preset report. It surfaces per-event revenue uplift and adds columns comparing base and gross totals before and after dynamic pricing, along with the resulting change and percentage uplift (derived from [pricing history](/user-manual/sale-items/pricing-history)). A **Pricing type** filter and grouping (Static / Dynamic) lets you separate or contrast sales by pricing method. See [default reports](/user-manual/reporting/default-reports#sales-reports) for the full column and filter reference.
 

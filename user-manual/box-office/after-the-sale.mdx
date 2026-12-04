@@ -99,6 +99,10 @@ Staff with refund permissions can initiate a refund directly from the success pa
 Refunds to account balance are not available for box office orders that were completed without a customer. The system prevents this with the message: **"Refund to balance is not available for box office orders without a customer"**.
 </Note>
 
+<Note>
+For an order created through an [order modification](/user-manual/order-management/order-modifications) and paid with more than one payment — for example, the balance carried forward from the original order plus a card payment for the difference — **Refund online** is disabled when you open the refund from here. Open the order in admin and refund it from there instead. See [Refunding a Modified Order](/user-manual/order-management/order-modifications#refunding-a-modified-order).
+</Note>
+
 ## Order Modification
 
 When **Enable order modification in box office** is active in company settings, staff can re-open completed orders for modifications. The setting description reads: **"Allow staff to use box office to modify existing orders"**.
@@ -109,7 +113,7 @@ This allows:
 - Removing items (with appropriate refund handling)
 - Changing quantities
 
-A modification cutoff can also be configured to limit how long after the original purchase an order can be modified.
+A **Cutoff period** limits how close to an event's start its orders can still be modified, and can be set differently for individual events and schedules. Staff can also be allowed to modify orders for cancelled events or timeslots, or after an event has started — see [How the Cutoff Works](/user-manual/order-management/order-modifications#how-the-cutoff-works).
 
 <Note>
 During order modification, the customer cannot be changed. The system displays: **"You cannot change the customer during box office order modification."** For full details on the order modification flow, see [Order Modification](/user-manual/order-management/order-modifications).

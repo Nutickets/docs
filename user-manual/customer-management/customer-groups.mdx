@@ -7,7 +7,9 @@ description: "Segment customers into manual or automatic groups to control acces
 
 Customer groups let you segment your customer base and use that segmentation to control who can purchase specific [sale items](/user-manual/sale-items/core-concepts) or apply specific [discount codes](/user-manual/basket-codes/discount-codes). A customer who isn't in a required group won't see the restricted item on the event page and won't be able to apply the restricted discount.
 
-Groups come in two types. **Manual** groups are curated by admins who add and remove members directly. **Automatic** groups use rules based on purchase history — the system evaluates the rules periodically and adjusts membership to match.
+Groups come in two types. **Manual** groups are curated by admins who add and remove members directly. **Automatic** groups use rules based on purchase history or loyalty points — the system evaluates the rules periodically and adjusts membership to match.
+
+Customer groups are also the building blocks of [loyalty tiers](/user-manual/loyalty/tiers-and-benefits): a tier is an automatic group with a single loyalty points rule.
 
 Both types support time-limited membership, group-level expiry dates, and optional welcome emails when a customer is added.
 
@@ -18,7 +20,7 @@ Customer groups require the customer groups feature to be enabled for your compa
 ## Use Cases
 
 <Accordion title="Presale access for previous attendees">
-  Create an automatic group that includes customers who purchased tickets to a previous event or schedule. Restrict presale tickets to this group so only returning customers can purchase during the [presale period](/user-manual/event-management/sales-periods).
+  Create an automatic group that includes customers who purchased tickets to a previous event or schedule. Then [restrict the presale to this group](/user-manual/event-management/sales-periods#restricting-a-presale-to-customer-groups) so only returning customers can buy during it. Everyone else can't buy until a sales period they can access opens.
 </Accordion>
 
 <Accordion title="Member-only tickets">
@@ -27,6 +29,10 @@ Customer groups require the customer groups feature to be enabled for your compa
 
 <Accordion title="Loyalty discounts">
   Create an automatic group for customers who have made a minimum number of purchases within a time window. Restrict a [discount code](/user-manual/basket-codes/discount-codes) to this group so only qualifying customers can apply the discount.
+</Accordion>
+
+<Accordion title="Loyalty programme tiers">
+  Create automatic groups with a **Loyalty points** rule — for example Bronze, Silver and Gold at increasing points thresholds — to turn them into [loyalty tiers](/user-manual/loyalty/tiers-and-benefits). Customers move between them as they earn points, and each tier's restrictions become its benefits.
 </Accordion>
 
 <Accordion title="Exclusive access for repeat buyers">
@@ -44,22 +50,25 @@ Customer groups require the customer groups feature to be enabled for your compa
     Select **Manual** — customers must be added and removed by an admin.
   </Tab>
   <Tab title="Automatic">
-    Select **Automatic** — customers are added and removed based on purchase history rules that you configure.
+    Select **Automatic** — customers are added and removed based on purchase history or loyalty points rules that you configure.
   </Tab>
 </Tabs>
 
 4. Enter a **Name** for the group. This is visible to admins and included in the welcome email if enabled.
 5. Configure optional settings (see [Configuration](#configuration) below).
-6. For automatic groups, define the [purchase rules](#automatic-rules).
+6. For automatic groups, define the [rules](#automatic-rules).
 7. Click **Submit** to create the group.
 
 The group type is set at creation and cannot be changed afterwards.
 
 ## Configuration
 
+<Tip>Description added in Release 49</Tip>
+
 | Field | Description |
 |-------|-------------|
 | **Name** | The group name. Visible to admins and included in welcome emails sent to customers. |
+| **Description** | An optional, translatable rich-text description of the benefits of being in the group. If your company has [loyalty](/user-manual/loyalty/overview), customers see a tier's description in their account. |
 | **Customer list lifetime** | How long a customer remains in the group after being added, in days or weeks. Leave blank for indefinite membership. You can switch between days and weeks using the toggle next to the input. |
 | **Customer group expiry date** | An optional date after which the group expires entirely. Once expired, new members cannot be added, automatic syncing stops, and the group no longer grants access to restricted items or discounts. |
 | **Send email when customer added** | When enabled, customers receive a welcome email the first time they are added to the group. Available when editing an existing group. |
@@ -74,7 +83,9 @@ Automatic groups use a rule engine to determine membership. Rules are evaluated 
 
 ### Rule Types
 
-Each rule checks whether a customer has purchased a minimum quantity from a specific entity:
+<Tip>Loyalty points rule added in Release 49</Tip>
+
+Most rules check whether a customer has purchased a minimum quantity from a specific entity. The **Loyalty points** rule checks their loyalty points balance instead:
 
 | Rule Type | What It Checks |
 |-----------|---------------|
@@ -82,6 +93,9 @@ Each rule checks whether a customer has purchased a minimum quantity from a spec
 | **Sale item** | Whether the customer has purchased a minimum number of a specific sale item. |
 | **Inventory item** | Whether the customer has purchased a minimum number of a specific inventory item. |
 | **Schedule** | Whether the customer has purchased a minimum number of sale items from any event in a specific schedule. |
+| **Loyalty points** | Whether the customer is enrolled in the [loyalty programme](/user-manual/loyalty/overview) and their points balance is within a range. Only available if your company has loyalty. |
+
+An automatic group with a single **Loyalty points** rule and nothing else is a [loyalty tier](/user-manual/loyalty/tiers-and-benefits). A group that combines a loyalty points rule with other rules still uses customers' points, but isn't treated as a tier. While loyalty is switched off, loyalty points rules match no one.
 
 ### Configuring a Rule
 
@@ -92,7 +106,13 @@ For each rule, you specify:
 3. **Minimum purchases required** — The minimum number of qualifying purchases. For example, "at least 2 tickets from Festival 2025".
 4. **Must purchase within** (optional) — A time window in days or weeks. If set, only purchases made within this period count. If left blank, all purchases from any time qualify.
 
+For a **Loyalty points** rule, enter the **Minimum points** and, optionally, the **Maximum points** (which must be higher than the minimum) instead. The rule previews as, for example, "Customers with 1,000 to 4,999 loyalty points", or "Customers with at least 25,000 loyalty points" if no maximum is set.
+
 Click **Confirm** to lock in the rule. You can edit it later using the pencil icon.
+
+<Warning>
+Changing the rules or points range of a group that uses loyalty points can add or remove many customers at once. Customers added get its welcome email, if switched on, and changes to tiers send [loyalty tier webhooks](/user-manual/technical/webhooks#loyalty-tier-changed). To avoid them, switch off welcome emails and disable any loyalty tier webhooks first.
+</Warning>
 
 ### Combining Rules
 
@@ -182,7 +202,7 @@ Use **Resync group** to immediately re-evaluate membership against the current r
 
 ### From the Customer Profile
 
-You can also view and manage a customer's group memberships from their [profile page](/user-manual/customer-management/managing-customers). The **Customer Groups** card in the sidebar shows which groups the customer belongs to, with a button to **Force re-sync of customer list** — this re-evaluates the customer's membership across all their automatic groups.
+You can also view and manage a customer's group memberships from their [profile page](/user-manual/customer-management/managing-customers). Open the **View** menu and select **Customer groups** to see which groups the customer belongs to, with a **Re-sync all groups** button that re-evaluates the customer's membership across all their automatic groups.
 
 ### Exporting
 
@@ -226,7 +246,13 @@ Each group in the list displays:
 
 ### Deleting and Restoring Groups
 
-Groups can be deleted using the delete button. Deleted groups no longer grant access to restricted items or discounts. Deleted groups can be restored using the **Restore** button, which reactivates the group and its memberships.
+<Tip>Deleted groups keep their restrictions from Release 49</Tip>
+
+Groups can be deleted using the delete button. Deleted groups no longer grant access to restricted items or discounts — but their restrictions stay in place on discount codes, sale items and inventory items. An item or discount code restricted only to a deleted group therefore becomes unavailable to every customer, and one restricted to several groups stays available only to members of the groups that remain. The delete confirmation warns about this, and a discount code's restrictions show a deleted group with a **Deleted** badge. To make a restricted item or discount code available again, remove the deleted group from its restrictions.
+
+Deleted groups can be restored using the **Restore** button, which reactivates the group, its memberships and the access its restrictions grant.
+
+Deleting or restoring a [loyalty tier](/user-manual/loyalty/tiers-and-benefits) re-checks every customer's tiers.
 
 ## Expired Groups
 
@@ -255,5 +281,8 @@ When a group passes its expiry date:
   </Card>
   <Card title="Managing Customers" icon="user" href="/user-manual/customer-management/managing-customers">
     View and edit customer profiles, including group membership.
+  </Card>
+  <Card title="Loyalty Tiers" icon="ranking-star" href="/user-manual/loyalty/tiers-and-benefits">
+    Turn automatic groups into loyalty tiers based on customers' points.
   </Card>
 </CardGroup>

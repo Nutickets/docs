@@ -57,8 +57,6 @@ Zones are created from the **Zones** tab on the event dashboard. The zone form i
 
 ### The Default Entry Zone
 
-<Tip>Editable default entry zone added in Release 47</Tip>
-
 Every event is created with a default zone named **Entry**. This is the zone attendees pass through at the main gate, and it cannot be deleted — it always exists so that every event has somewhere to scan attendees.
 
 New events create the **Entry** zone with **In/Out Manual** scanning and single access, so attendees can be scanned both **in** and **out** of the main entry without any extra setup.
@@ -228,8 +226,6 @@ Bulk scanning is supported — multiple barcodes can be submitted in a single re
 Admin admission requires either permission to edit the event or permission to edit the specific zone.
 
 Admission can also be performed via the API. Use the [Retrieve Entry Tickets](/api-reference/access-control/retrieve-entry-tickets) endpoint to look up ticket details, and [Admit Entry Tickets](/api-reference/access-control/admit-entry-tickets) to process scans programmatically. For guest list management, use the [Retrieve](/api-reference/access-control/retrieve-guest-list-attendees) and [Update](/api-reference/access-control/update-guest-list-attendees) Guest List Attendees endpoints.
-
-<Tip>Scan-out support added in Release 47</Tip>
 
 When admitting tickets through the API, each scan can specify a direction. Omitting the direction records a scan **in**; setting it to **out** records the attendee leaving. This allows the [Entry](#the-default-entry-zone) zone and other in/out zones to be scanned out programmatically, with visit duration calculated from the matching scan-in. A scan **out** of any zone also triggers the [Attendee check out](/user-manual/technical/webhooks#webhook-events) webhook.
 

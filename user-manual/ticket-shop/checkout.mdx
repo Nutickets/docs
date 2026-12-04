@@ -192,6 +192,18 @@ Some payments require asynchronous processing -- for example, 3D Secure card ver
 
 If a payment fails, the customer sees an error message and can return to the basket to try again or select a different payment method. The basket contents are preserved so the customer does not need to start over.
 
+## Loyalty Points
+
+<Tip>New in Release 49</Tip>
+
+If your company runs a [loyalty programme](/user-manual/loyalty/overview), loyalty appears at three points in checkout:
+
+- **Before checkout starts** — when the programme invites customers to opt in, a signed-in customer who hasn't decided yet is asked whether to **Collect points when making a purchase** before they continue to checkout. Their choice is remembered, so they're only asked once. When the programme enrols customers automatically, they're enrolled at this point instead.
+- **During checkout** — the order summary on each step shows the points the order will earn, as in the [basket](/user-manual/ticket-shop/basket#loyalty-points). Customers who haven't joined can click **Join the loyalty programme** to earn points for this order.
+- **After payment** — the order confirmation page shows a **Loyalty points** row with the points the order earned.
+
+Guest checkouts don't earn points. See [Loyalty: Customer Experience](/user-manual/loyalty/customer-experience) for the full customer journey.
+
 ## Customer Feedback
 
 After completing a purchase, customers may be shown a feedback widget on the order confirmation page. This collects a quick satisfaction rating about their checkout experience.

@@ -323,8 +323,6 @@ Provide one of these methods to identify the sale item:
 
 #### Named Orders Without an Email
 
-<Tip>Named orders from a name and barcode added in Release 47</Tip>
-
 A row doesn't need a **Customer Email**. With just a **Customer Name** — and a **Barcode**, if the ticket should keep one it already has — the row imports as a named ticket, the same way a [box office](/user-manual/box-office/introduction) order can be sold without a customer:
 
 - **No customer account is created.** The order is recorded against the admin user who ran the import, and shows the first row's **Customer Name** as its name — in the order list, and under **Name** on the order page, where it can be changed like a box office order's [named purchaser](/user-manual/box-office/after-the-sale#rename-order).
@@ -640,6 +638,37 @@ Shops with internal questions will also show dynamic fields for each configured 
 
 ---
 
+## Loyalty Member Import
+
+<Tip>New in Release 49</Tip>
+
+Enrol existing customers in the [loyalty programme](/user-manual/loyalty/overview) and set their points, points reset period and grace period. Use it to bring members across from another loyalty system when you launch the programme. Requires the **Loyalty** feature, and loyalty must be switched on in [loyalty settings](/user-manual/loyalty/earning-points).
+
+Each row enrols an existing customer, found by their external ID, unless they have chosen to opt out of the loyalty programme. Leave a column blank to keep what's already set for that customer.
+
+### Fields
+
+| Field | Values Required | Description |
+|-------|-----------------|-------------|
+| **External ID** | Yes | The external ID of an existing customer. Rows fail with "A customer with this external ID was not found." if there's no match |
+| **Points** | No | The customer's points balance, as a whole number of 0 or more. The balance is set to this value — the difference is recorded in their points history as a **Manual adjustment** with the reason **Loyalty import** |
+| **Enrolment date** | No | When the customer joined the programme. Can't be in the future. If left blank, customers who aren't members yet are enrolled today |
+| **Points reset period start** | Conditional | When the customer's current points reset period started. Required if you've set a **Points reset period** in loyalty settings. Can't be in the future, and must be less than one points reset period ago, so their points aren't reset straight after the import. If left blank, the customer's existing period start is kept, or their period starts from their enrolment date |
+| **Grace period tier ID** | Conditional | The ID of a tier the customer keeps during their grace period, whatever their points. Tier IDs are shown next to each tier in loyalty settings. Required with **Grace period ends**. Rows fail with "A loyalty tier with this ID was not found." if the ID isn't a current tier |
+| **Grace period ends** | Conditional | When the grace period ends. Must be in the future, and no later than the customer's next points reset. After this, their tier depends on their points again. Required with **Grace period tier ID** |
+
+All dates use the `YYYY-MM-DD HH:MM:SS` format, in your company's local time.
+
+<Warning>
+Importing sends welcome emails to customers placed in a tier, and loyalty tier webhooks for every customer whose tier changes. To avoid them, switch off tier welcome emails and disable any loyalty tier webhooks before importing.
+</Warning>
+
+<Note>
+Customers who have opted out are not re-enrolled, but the import still updates their points and dates. Customers are placed in their tiers shortly after each row is processed, even if their points didn't change.
+</Note>
+
+---
+
 ## Related Pages
 
 <CardGroup cols={2}>
@@ -648,5 +677,8 @@ Shops with internal questions will also show dynamic fields for each configured 
   </Card>
   <Card title="Roles and Permissions" icon="shield" href="/user-manual/system-access/roles-and-permissions">
     Configure user permissions including data import access.
+  </Card>
+  <Card title="Loyalty Programme" icon="coins" href="/user-manual/loyalty/overview">
+    Reward customers with points and tiers.
   </Card>
 </CardGroup>

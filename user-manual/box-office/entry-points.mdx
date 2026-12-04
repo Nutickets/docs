@@ -43,7 +43,7 @@ Starting a new box office session clears any existing box office basket. If you 
 
 In box office mode, the events page lists events as compact rows built for quick selection. Each row shows the event's name, date, and venue, with a capacity bar showing how many tickets (and season tickets, where used) have sold. Use the search and filters at the top of the page to narrow the list, then click an event to open its ticket selection.
 
-When events are grouped into [schedules](/user-manual/event-management/schedules), a schedule appears as a single row with two buttons instead: **View next event** opens the ticket selection for the schedule's next event, and **View schedule** lists the schedule's events so staff can pick a different date. <Tip>**View schedule** button added in Release 47</Tip>
+When events are grouped into [schedules](/user-manual/event-management/schedules), a schedule appears as a single row with two buttons instead: **View next event** opens the ticket selection for the schedule's next event, and **View schedule** lists the schedule's events so staff can pick a different date.
 
 ### Availability Badges
 
@@ -58,6 +58,16 @@ A badge on an event's row flags events that can't be sold as normal, so staff ca
 | **Off Sale** | The event isn't currently on sale |
 
 Only one badge is shown per event — **Sold Out** takes priority. Badges are informational: staff can still open the event, but selling beyond its stock or outside its on-sale dates requires the relevant [validation bypass permissions](/user-manual/box-office/discounts-and-overrides#validation-bypass-permissions). Schedule rows don't show availability badges.
+
+### Searching for Events from the Basket
+
+<Tip>Event ID search and viewing all matches added in Release 49</Tip>
+
+To jump to another event without leaving the page you're on, open the basket side panel and click **Search events**. Type an event's name, or its ID, into the **Search by event name or ID** box — results update as you type.
+
+Up to six matching events are listed, best match first, each showing its name, its date and start time, and its venue (or **Online only** for events without one). Click an event to open its ticket selection. Only upcoming, published events that you're allowed to sell are included, and every date of a [schedule](/user-manual/event-management/schedules) is listed separately rather than grouped. If nothing matches, the panel shows **No events found**.
+
+When more than six events match, a **View all [number] events** link opens the events page filtered by your search, so you can see every match there. Click the **×** to close the search and return to the panel's other actions.
 
 ## Deep Link Parameters
 

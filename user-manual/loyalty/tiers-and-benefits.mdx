@@ -1,0 +1,120 @@
+---
+title: "Tiers and Benefits"
+description: "Create loyalty tiers from customer groups, move customers between them as their points change, and reward each tier with discounts, exclusive tickets and early presale access."
+---
+
+## Overview
+
+<Tip>New in Release 49</Tip>
+
+Tiers turn points into rewards. Each tier covers a range of points — for example Bronze from 1,000 points, Silver from 5,000 and Gold from 25,000 — and customers move into and out of tiers automatically as their points change.
+
+Tiers are [customer groups](/user-manual/customer-management/customer-groups), so anything you can restrict to a customer group can become a tier benefit: a discount code, tickets only tier members can buy, or early access to a presale. You describe each tier's benefits in its description, and customers see it in their account.
+
+<Note>
+Tiers require customer groups to be enabled for your company, and creating tiers requires permission to create customer groups.
+</Note>
+
+## How Tiers Work
+
+A tier is an **automatic** customer group with a single **Loyalty points** rule — "Customers with 1,000 to 4,999 loyalty points", for example. Membership follows the rule:
+
+- Only customers who are enrolled in the programme are placed in tiers. Customers who opt out, and all customers while loyalty is switched off, have no tier.
+- Customers are added when their points reach the tier's **Minimum points**, and removed when their points leave the range — unless a [grace period](/user-manual/loyalty/earning-points#keeping-tiers-after-a-reset-grace-period) is keeping them in it.
+- Tiers are ranked by their minimum points. The tier with the next-highest minimum is the customer's "next tier", which their account and profile show progress towards.
+- A tier that has passed its **Customer group expiry date** no longer counts as a tier.
+
+<Note>
+An automatic group that combines a **Loyalty points** rule with other rules — for example, "at least 5,000 points **and** bought a ticket to Festival 2026" — still includes customers by their points, but isn't a tier. It doesn't appear in loyalty settings or in customers' accounts, and grace periods don't apply to it.
+</Note>
+
+## Creating Tiers
+
+### After Switching Loyalty On
+
+When you save loyalty settings after switching loyalty on from **Disabled**, a **Next step** prompt suggests creating tiers, with **Example tiers** for Bronze (1,000 points), Silver (5,000 points) and Gold (25,000 points). Click **Create tiers** to create your first tier, or **Skip** to do it later.
+
+### From Loyalty Settings
+
+1. Navigate to **Settings > Loyalty settings**.
+2. Click **Create tier** (shown in the **Loyalty tiers** section, or in the **No loyalty tiers configured** message if you have none yet).
+3. Enter a **Name** for the tier, such as "Gold".
+4. Enter a **Description** of the tier's benefits. Customers see this in their account.
+5. In the **Loyalty points** rule, enter the **Minimum points**, and optionally the **Maximum points**, then click **Confirm**. The rule previews as, for example, "Customers with at least 25,000 loyalty points".
+6. Click **Submit**. You're returned to loyalty settings, where the new tier appears in the list.
+
+The group type is fixed to **Automatic** and the rule can't be changed or added to while creating a tier — hovering over the locked options explains that loyalty tiers must be automatic and have only one loyalty points rule.
+
+You can also create a tier from **Customer groups** by creating an automatic group with a single rule of type **Loyalty points** (Customers whose loyalty points balance is within a range will be included in this group). The **Loyalty points** rule type only appears when loyalty is available for your company.
+
+### Choosing Points Ranges
+
+**Maximum points** is optional and must be higher than **Minimum points**. Leave it blank on your top tier so it covers any number of points above its minimum.
+
+Set a maximum on every other tier so the ranges don't overlap — for example, Bronze 1,000 to 4,999, Silver 5,000 to 24,999 and Gold 25,000 or more. If ranges overlap, a customer is a member of every tier their points fall within and receives all of those tiers' benefits, while their account shows the highest of them.
+
+## Viewing Your Tiers
+
+The **Loyalty tiers** section of loyalty settings lists every tier from lowest to highest. Each entry shows:
+
+- The tier name and its ID (for example **Gold #12**) — the ID is used by the [Loyalty Member Import](/user-manual/data-imports/import-types#loyalty-member-import)
+- Its points range, such as **1,000 to 4,999 points** or **25,000 points or more**, with **(Expired** and when) added if the tier has expired
+- How many customers are currently in it
+
+Click a tier to open it. **Manage customer groups** opens the full customer groups list, with a link back to loyalty settings.
+
+## Delivering Tier Benefits
+
+A tier's benefits are whatever you restrict to its customer group. Customers need to be signed in for these restrictions to recognise their tier.
+
+| Benefit | How to set it up |
+|---------|------------------|
+| **Automatic discount** | Restrict a [discount code](/user-manual/basket-codes/discount-codes) to the tier and turn on **Auto apply**, so tier members get the discount without entering a code. |
+| **Discount code for members** | Restrict a discount code to the tier without auto apply, and share the code with your members. Customers outside the tier can't use it. |
+| **Exclusive tickets or products** | Restrict a [sale item](/user-manual/customer-management/customer-groups#restricting-sale-items) or inventory item to the tier. Only tier members see and can buy it. |
+| **Early presale access** | [Restrict a presale](/user-manual/event-management/sales-periods#restricting-a-presale-to-customer-groups) to one or more tiers so their members can buy before general sale. |
+
+To give a higher tier everything a lower tier gets, select both tiers in the restriction.
+
+### Describing Benefits to Customers
+
+When loyalty is available, the **Description** help text on customer groups reads "Describe the benefits of being part of this group. Customers will see this description in their account." A tier's description appears:
+
+- On the customer's account overview and **Loyalty** page while they're in the tier
+- On the **Loyalty** page as a preview of the next tier, which customers can expand to see what they're working towards
+
+The description supports rich text and can be translated. See [Customer Experience](/user-manual/loyalty/customer-experience#tracking-progress-in-the-account) for how it appears.
+
+## How Customers Move Between Tiers
+
+A customer's tiers are updated in the background shortly after anything changes their points or enrolment:
+
+- An order completing, or being refunded, modified or resold
+- A manual adjustment, a [Loyalty Member Import](/user-manual/data-imports/import-types#loyalty-member-import), or the [API](/api-reference/loyalty/adjust-loyalty-points)
+- A [points reset](/user-manual/loyalty/earning-points#resetting-points-after-a-period)
+- The customer joining, opting out or rejoining
+- [Merging](/user-manual/customer-management/merging-customers) another customer into them
+
+Tiers are also re-checked in the daily sync that all automatic customer groups receive, which is when a customer whose grace period has ended leaves the tier it was keeping (unless something else updates their tiers sooner). You can also use **Resync group** on a tier to re-check its members straight away.
+
+While an update is pending, the customer's profile in admin shows a spinner next to **Tier** with the tooltip **Tier update in progress.**
+
+Editing a tier's rule or points range, deleting or restoring a tier, or switching loyalty off and on re-checks every customer's tiers at once.
+
+<Warning>
+Changing a tier's rules or points range can add or remove many customers at once. Customers added get its welcome email, if switched on, and tier changes send loyalty tier webhooks. To avoid them, switch off welcome emails and disable any loyalty tier webhooks first.
+</Warning>
+
+## Welcoming Customers to a Tier
+
+Because tiers are customer groups, you can send a welcome email when a customer joins one. Edit the tier and turn on **Send email when customer added**, then configure the email content — see [Welcome Emails](/user-manual/customer-management/customer-groups#welcome-emails). Customers receive it the first time they're added to the tier.
+
+To tell another system when a customer joins or leaves a tier, set up a **Loyalty tier changed** [webhook](/user-manual/technical/webhooks#loyalty-tier-changed). A customer moving from Silver to Gold triggers two: one for leaving Silver and one for joining Gold.
+
+## Related Pages
+
+- [Customer Groups](/user-manual/customer-management/customer-groups) -- How the groups behind tiers work
+- [Discount Codes](/user-manual/basket-codes/discount-codes) -- Restricting and auto-applying discounts
+- [Sales Periods](/user-manual/event-management/sales-periods) -- Restricting presales to customer groups
+- [Earning Points](/user-manual/loyalty/earning-points) -- How customers earn the points that place them in tiers
+- [Customer Experience](/user-manual/loyalty/customer-experience) -- How customers see their tier and progress
